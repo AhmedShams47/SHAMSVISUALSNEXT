@@ -65,7 +65,7 @@ export default function AboutPage() {
 
           <Reveal delay={0.1} className="w-full max-w-xs mx-auto lg:mx-0 lg:w-72 xl:w-80 flex-shrink-0">
             <div className="relative rounded-3xl overflow-hidden border border-white/8" style={{ aspectRatio: '9/16' }}>
-              <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop rootMargin="300px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
+              <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop={false} rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                 <p className="font-display text-sm font-bold text-white">Visual Verse</p>
                 <p className="text-[0.65rem] text-white/60 tracking-[0.2em]">CREATIVE MOTION STUDY</p>
@@ -76,7 +76,7 @@ export default function AboutPage() {
       </section>
 
       <section className="relative py-24 overflow-hidden" aria-labelledby="process">
-        <LazyVideo mp4Src="/videos/ambient-process.mp4" poster="/images/poster-1080.jpg" loop rootMargin="500px" pauseWhenHidden objectFit="cover" playbackRate={0.6} videoFilter="brightness(0.2) saturate(1.2)" className="absolute inset-0 w-full h-full" />
+        <div className="sv-live-surface" aria-hidden="true" />
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, hsl(270 12% 4% / 0.92) 0%, hsl(270 12% 4% / 0.6) 30%, hsl(270 12% 4% / 0.6) 70%, hsl(270 12% 4% / 0.95) 100%)' }} />
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <Reveal className="mb-12">
