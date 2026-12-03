@@ -53,7 +53,7 @@ const LazyVideo = ({
   webmSrc,
   mp4Src,
   poster,
-  loop            = true,
+  loop            = false,
   rootMargin      = '400px',
   className       = '',
   style           = {},
@@ -64,6 +64,9 @@ const LazyVideo = ({
   'aria-hidden': ariaHidden = true,
 }: LazyVideoProps) => {
   const videoRef      = useRef<HTMLVideoElement>(null);
+  const inView = useRef(false);
+  const playedToEnd = useRef(false);
+  const [hasEnded, setHasEnded] = useState(false);
   const [srcLoaded,   setSrcLoaded]   = useState(false);
   const [isPlaying,   setIsPlaying]   = useState(false);
   const [hasError,    setHasError]    = useState(false);
@@ -114,7 +117,8 @@ const LazyVideo = ({
 
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        inView.current = entry.isIntersecting;
+        if (entry.isIntersecting && !playedToEnd.current && !document.hidden) {
           video.play().catch(() => { /* autoplay blocked */ });
         } else {
           video.pause();
@@ -133,7 +137,7 @@ const LazyVideo = ({
     if (!video) return;
     const onVisibility = () => {
       if (document.hidden) video.pause();
-      else if (isPlaying) video.play().catch(() => {});
+      else if (inView.current && !playedToEnd.current) video.play().catch(() => {});
     };
     document.addEventListener('visibilitychange', onVisibility);
     return () => document.removeEventListener('visibilitychange', onVisibility);
@@ -163,7 +167,7 @@ const LazyVideo = ({
           className="absolute inset-0 w-full h-full"
           style={{
             objectFit,
-            opacity: isPlaying && !hasError ? 0 : 1,
+            opacity: (isPlaying || hasEnded) && !hasError ? 0 : 1,
             transition: 'opacity 0.6s ease',
           }}
         />
@@ -183,7 +187,7 @@ const LazyVideo = ({
         className="w-full h-full"
         style={{
           objectFit,
-          opacity: isPlaying && !hasError ? 1 : 0,
+          opacity: (isPlaying || hasEnded) && !hasError ? 1 : 0,
           transition: 'opacity 0.6s ease',
           filter: videoFilter,
         }}
@@ -191,9 +195,10 @@ const LazyVideo = ({
           const video = videoRef.current;
           if (!video) return;
           video.playbackRate = playbackRate;
-          video.play().then(() => setIsPlaying(true)).catch(() => {});
+          if (inView.current && !playedToEnd.current && !document.hidden) video.play().catch(() => {});
         }}
         onError={() => setHasError(true)}
+        onEnded={() => { if (!loop) { playedToEnd.current = true; setHasEnded(true); } }}
         onPause={() => setIsPlaying(false)}
         onPlay={() => setIsPlaying(true)}
       />
