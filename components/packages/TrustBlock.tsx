@@ -1,4 +1,5 @@
 'use client';
+import LocalText from '@/components/LocalText';
 
 import { motion } from 'framer-motion';
 import { Clock, MessageSquare, RefreshCw, TrendingUp, Handshake } from 'lucide-react';
@@ -23,7 +24,7 @@ const TrustBlock = () => {
           className="glass-card p-8 sm:p-10 rounded-3xl text-center"
         >
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">
-            Built on <span className="text-primary">Trust</span>
+            <LocalText text={"Built on"}/> <span className="text-primary"><LocalText text={"Trust"}/></span>
           </h2>
 
           <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
@@ -37,7 +38,7 @@ const TrustBlock = () => {
                 className="flex items-center gap-2.5 text-sm text-foreground"
               >
                 <item.icon className="w-4 h-4 text-primary flex-shrink-0" />
-                <span>{item.label}</span>
+                <span><LocalText text={item.label}/></span>
               </motion.div>
             ))}
           </div>
