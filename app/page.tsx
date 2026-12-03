@@ -25,7 +25,7 @@ const services = ['web', 'ui', 'brand', 'motion'];
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-28 overflow-hidden" aria-label="Introduction">
+      <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
         <LivingScene scene="dragon" />
 
 
@@ -33,12 +33,12 @@ export default function HomePage() {
           <Reveal trigger="hero" delay={0.08}>
             <div className="flex items-center gap-3 mb-7">
               <img src="/images/v-logo.webp" alt="" width={42} height={42} className="w-10 h-10 object-contain" />
-              <p className="text-primary text-[0.6rem] font-display tracking-[0.35em] sm:tracking-[0.55em] uppercase">Ahmed Shams · Shams Visuals</p>
+              <p className="text-primary text-xs font-display tracking-[0.16em] sm:tracking-[0.25em] uppercase">Ahmed Shams · Shams Visuals</p>
             </div>
           </Reveal>
 
           <Reveal trigger="hero" delay={0.18}>
-            <h1 className="font-display font-medium leading-[0.96] tracking-tight mb-8 sm:mb-10 text-foreground" style={{ fontSize: 'clamp(2.65rem, 7.6vw, 7.6rem)' }}>
+            <h1 className="font-display font-semibold leading-[1.02] tracking-tight mb-8 sm:mb-10 text-foreground" style={{ fontSize: 'clamp(2.65rem, 7.6vw, 7.6rem)' }}>
               <T k="hero.title1" />
               <br />
               <span className="prime-text prime-glow"><T k="hero.title2" /></span>
@@ -46,8 +46,8 @@ export default function HomePage() {
           </Reveal>
 
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8 md:gap-12">
-            <Reveal trigger="hero" delay={0.3} className="flex flex-col gap-6 max-w-lg">
-              <p className="text-foreground/80 text-base leading-relaxed [text-shadow:0_1px_14px_rgba(0,0,0,0.7)]"><T k="hero.desc" /></p>
+            <Reveal trigger="hero" delay={0.3} className="flex flex-col gap-6 max-w-xl">
+              <p className="text-foreground/95 text-lg md:text-xl font-medium leading-relaxed [text-shadow:0_1px_14px_rgba(0,0,0,0.7)]"><T k="hero.desc" /></p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/projects" className="cinematic-btn-primary" data-cursor="hover">
                   <T k="hero.viewProjects" /> <ArrowUpRight className="w-4 h-4 ml-1.5 opacity-80" aria-hidden="true" />
