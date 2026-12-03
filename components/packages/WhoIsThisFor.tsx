@@ -1,4 +1,5 @@
 'use client';
+import LocalText from '@/components/LocalText';
 
 import { motion } from 'framer-motion';
 import { Rocket, ShoppingBag, Store, Users, User } from 'lucide-react';
@@ -23,7 +24,7 @@ const WhoIsThisFor = () => {
           className="text-center mb-10"
         >
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
-            Who Is This <span className="text-primary">For</span>?
+            <LocalText text={"Who Is This"}/> <span className="text-primary"><LocalText text={"For"}/></span>?
           </h2>
         </motion.div>
 
@@ -39,7 +40,7 @@ const WhoIsThisFor = () => {
             >
               <item.icon className="w-5 h-5 text-primary" />
               <span className="font-display text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                {item.label}
+                <LocalText text={item.label}/>
               </span>
             </motion.div>
           ))}
