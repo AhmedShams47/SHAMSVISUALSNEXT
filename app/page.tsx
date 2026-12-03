@@ -66,7 +66,7 @@ export default function HomePage() {
         </FadeIn>
       </section>
 
-      <CanvasScrubber frameCount={60} framePath="/frames/cinematic-square/frame" poster="/frames/cinematic-square/frame-001.jpg" scrubHeight="200vh" aspectRatio={1} lowEndFrameStep={3} loadingText={false}>
+      <CanvasScrubber frameCount={60} framePath="/frames/cinematic-square/frame" poster="/frames/cinematic-square/frame-001.jpg" scrubHeight="175vh" aspectRatio={1} lowEndFrameStep={4} loadingText={false}>
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent pointer-events-none"/>
         <div className="absolute inset-x-0 bottom-0 p-6 md:p-16 pb-24 md:pb-24 max-w-4xl">
           <p className="text-sm font-semibold tracking-widest text-primary mb-3"><T k="v3.vision.kicker"/></p>
