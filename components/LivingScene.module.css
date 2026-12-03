@@ -27,3 +27,9 @@
 .dragon .media{inset:0;opacity:.94;transform:none}.dragon .media video,.dragon .media img{object-position:center 48%}.dragon .shade{background:linear-gradient(90deg,rgba(8,5,13,.92),rgba(8,5,13,.38) 52%,rgba(8,5,13,.05)),linear-gradient(0deg,#0b0910,transparent 30%)}
 .portrait .media,.gallery .media{inset:0;opacity:.85;transform:none}.portrait .art,.gallery .art{object-fit:contain;object-position:center 65%}.portrait .shade,.gallery .shade{background:linear-gradient(0deg,#0b0910,transparent 48%,rgba(11,9,16,.25)),linear-gradient(90deg,rgba(11,9,16,.65),transparent 35%,transparent 65%,rgba(11,9,16,.65))}.orbit:nth-child(2){border-style:solid;opacity:.25}
 @media(max-width:767px){.dragon .media{opacity:.84}.dragon .media video,.dragon .media img{object-position:60% center}.dragon .shade{background:linear-gradient(0deg,#0b0910 4%,rgba(11,9,16,.88) 32%,transparent 85%)}.portrait .art,.gallery .art{object-position:center 50%}}
+
+/* Landing focal point: verified purple eye, separate from character sequence. */
+.dragon .media{inset:0;transform:translate3d(calc(var(--sx)*-6px),calc(var(--sy)*-4px),0) scale(1.025);background:#08050e}.dragon .art{object-fit:cover;object-position:65% 48%}.dragon .shade{background:linear-gradient(90deg,rgba(8,5,13,.94),rgba(8,5,13,.44) 45%,transparent 83%),linear-gradient(0deg,#0b0910,transparent 35%)}
+@media(min-width:900px){.dragon .media{left:30%}.dragon .art{object-fit:cover;object-position:center 49%}}
+@media(max-width:767px){.dragon .media{inset:0;opacity:.9}.dragon .art{object-position:58% center}.dragon .shade{background:linear-gradient(0deg,#0b0910 4%,rgba(11,9,16,.88) 35%,transparent 85%)}}
+@media(prefers-reduced-motion:reduce){.dragon .media{transform:none}}
