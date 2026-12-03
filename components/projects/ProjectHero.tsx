@@ -1,4 +1,4 @@
-import LazyVideo from '@/components/LazyVideo';
+import LivingScene from '@/components/LivingScene';
 import { projects } from '@/lib/projects-data';
 
 /** Stats come straight from the project data, rendered into the server HTML as real numbers. */
@@ -10,8 +10,8 @@ const stats = [
 
 export default function ProjectHero() {
   return (
-    <section className="pt-28 sm:pt-32 pb-14 sm:pb-16 px-4 sm:px-6 relative overflow-hidden" aria-labelledby="projects-title">
-      <LazyVideo mp4Src="/videos/hero-scroll.mp4" poster="/images/poster-hero.jpg" loop rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.6} videoFilter="brightness(0.3) blur(2px) saturate(1.1)" className="absolute inset-0 w-full h-full opacity-40" />
+    <section className="pt-28 sm:pt-32 pb-14 sm:pb-16 px-4 sm:px-6 relative isolate overflow-hidden min-h-[60svh] flex flex-col justify-center" aria-labelledby="projects-title">
+      <LivingScene scene="gallery" />
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 30%, transparent 20%, hsl(270 12% 4% / 0.78) 75%)' }} />
 
       <div className="max-w-5xl mx-auto text-center relative z-10">
@@ -20,7 +20,7 @@ export default function ProjectHero() {
           Selected works &amp; <span className="prime-text prime-glow">case studies</span>
         </h1>
         <p className="hero-rise text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed" style={{ animationDelay: '0.18s' }}>
-          Every project here is a self-directed build — designed and coded by me to show how I approach a brief in each industry. Each one has a live demo and its own case study.
+          I design and develop independent digital concepts to explore how different businesses can communicate, present products and turn interest into action. Explore the individual case studies to see the brief, design decisions and features behind each build.
         </p>
         <dl className="hero-rise flex flex-wrap justify-center gap-8 sm:gap-12 md:gap-20 mt-10" style={{ animationDelay: '0.28s' }}>
           {stats.map((s) => (
