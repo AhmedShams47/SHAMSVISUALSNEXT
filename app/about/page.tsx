@@ -98,6 +98,23 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="py-20 px-6" aria-labelledby="location-title">
+        <div className="max-w-5xl mx-auto">
+          <Reveal className="mb-8">
+            <p className="text-primary text-xs font-bold tracking-widest uppercase"><T k="location.kicker" /></p>
+            <h2 id="location-title" className="font-display text-3xl md:text-5xl font-bold mt-3"><T k="location.title" /></h2>
+            <p className="text-muted-foreground mt-3"><T k="location.desc" /></p>
+          </Reveal>
+          <div className="glass-card p-3 md:p-5">
+            <iframe title="Interactive map of Dhaka, Bangladesh" src="https://www.openstreetmap.org/export/embed.html?bbox=90.325%2C23.686%2C90.475%2C23.875&amp;layer=mapnik&amp;marker=23.8103%2C90.4125" loading="lazy" referrerPolicy="no-referrer" className="w-full h-[340px] md:h-[460px] rounded-xl border-0" />
+            <div className="flex flex-wrap items-center justify-between gap-4 p-4">
+              <span className="font-semibold">Dhaka, Bangladesh</span>
+              <a href="https://www.openstreetmap.org/?mlat=23.8103&amp;mlon=90.4125#map=12/23.8103/90.4125" target="_blank" rel="noopener noreferrer" className="cinematic-btn-glass"><T k="location.open" /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="py-20 px-6" aria-labelledby="contact">
         <div className="max-w-4xl mx-auto">
           <Reveal className="glass-card p-8 md:p-12 rounded-3xl text-center">
