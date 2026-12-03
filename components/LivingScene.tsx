@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import styles from './LivingScene.module.css';
+import LazyVideo from '@/components/LazyVideo';
 
 type Scene = 'dragon' | 'portrait' | 'gallery' | 'studio' | 'contact' | 'case';
 const scenes = {
@@ -42,12 +43,13 @@ export default function LivingScene({ scene, poster, image }: { scene: Scene; po
     parent?.addEventListener('pointerleave',reset);
     return () => {observer.disconnect();media.removeEventListener('change',update);parent?.removeEventListener('pointermove',move);parent?.removeEventListener('pointerleave',reset);cancelAnimationFrame(frame);};
   },[]);
-  const [, fallback] = scenes[scene];
+  const [video, fallback] = scenes[scene];
   return (
     <div ref={root} aria-hidden="true" className={`${styles.scene} ${styles[scene]}`} data-active={enabled && visible ? 'true' : 'false'}>
       <div className={styles.media}>
         {image && <img src={image} alt="" className={styles.art} />}
-        {!image && <img src={poster || fallback} alt="" className={styles.art} fetchPriority={scene === 'dragon' ? 'high' : 'auto'} />}
+        {!image && <img src={poster || (scene === 'dragon' ? '/images/poster-1080.jpg' : fallback)} alt="" className={styles.art} fetchPriority={scene === 'dragon' ? 'high' : 'auto'} />}
+        {scene === 'dragon' && enabled && !image && <LazyVideo mp4Src={video} poster={poster || '/images/poster-1080.jpg'} loop={false} rootMargin="0px" pauseWhenHidden playbackRate={0.85} className="absolute inset-0 w-full h-full" />}
       </div>
       <div className={styles.space}><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.glint}/></div>
       <div className={styles.shade}/>
