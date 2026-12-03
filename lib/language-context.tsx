@@ -8,8 +8,9 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLang] = useState<Lang>('en');
+  useEffect(() => { try { const saved = localStorage.getItem('sv-language'); if (saved === 'bn' || saved === 'en') setLang(saved); } catch {} }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  const toggleLang = useCallback(() => setLang((p) => (p === 'en' ? 'bn' : 'en')), []);
+  const toggleLang = useCallback(() => { const next = lang === 'en' ? 'bn' : 'en'; setLang(next); try { localStorage.setItem('sv-language', next); } catch {} }, [lang]);
   const t = useCallback((key: string) => translations[key]?.[lang] ?? translations[key]?.en ?? key, [lang]);
   return <LanguageContext.Provider value={{ lang, toggleLang, t }}>{children}</LanguageContext.Provider>;
 };
