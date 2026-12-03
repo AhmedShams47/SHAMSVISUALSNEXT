@@ -164,7 +164,7 @@ export default function CanvasScrubber({
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-center"
           style={{ opacity: isReady ? 1 : 0, transition: 'opacity 0.4s ease' }}
           data-aspect={aspectRatio}
         />
