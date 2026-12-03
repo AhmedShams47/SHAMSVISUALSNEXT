@@ -23,10 +23,11 @@ const CinematicScrollSection = () => {
       frameCount={70}
       framePath="/frames/cinematic-4k/frame"
       frameExt="jpg"
-      poster="/images/dragon-face.jpg"
-      scrubHeight="300vh"
+      poster="/frames/cinematic-4k/frame-001.jpg"
+      scrubHeight="220vh"
       aspectRatio={16 / 9}
-      loadingText
+      lowEndFrameStep={3}
+      loadingText={false}
     >
       {/* ── Depth overlays ───────────────────────────────── */}
       {/* Cool palette — intentionally different from hero (warm purple) */}
@@ -58,31 +59,22 @@ const CinematicScrollSection = () => {
         {/* Chapter label */}
         <div className="flex items-center gap-3 mb-6">
           <div className="h-px w-8 bg-sky-400/50" />
-          <span className="text-sky-400/70 text-[0.55rem] font-display tracking-[0.6em] uppercase">
-            <T k="v3.vision.kicker"/>
+          <span className="text-sky-400/70 text-xs font-display tracking-[0.18em] uppercase">
+            <T k="v3.motion.kicker"/>
           </span>
         </div>
 
         {/* Headline */}
         <h2
-          className="font-display font-bold leading-[0.88] tracking-tight text-white mb-6"
+          className="font-display font-bold leading-tight tracking-tight text-white mb-6"
           style={{ fontSize: 'clamp(2.6rem, 6vw, 6rem)' }}
         >
-          <T k="v3.vision.title1"/>
-          <br />
-          <span
-            className="bg-clip-text text-transparent"
-            style={{
-              backgroundImage:
-                'linear-gradient(135deg, hsl(200 80% 72%) 0%, hsl(220 85% 68%) 40%, hsl(258 78% 72%) 100%)',
-            }}
-          >
-            <T k="v3.vision.title2"/>
-          </span>
+          <T k="v3.motion.title"/>
+
         </h2>
 
-        <p className="text-white/50 text-sm md:text-base leading-relaxed max-w-xs">
-          <T k="v3.vision.desc"/>
+        <p className="text-white/90 text-base md:text-lg leading-relaxed max-w-xs">
+          <T k="v3.motion.desc"/>
         </p>
       </div>
     </CanvasScrubber>
