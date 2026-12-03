@@ -1,0 +1,24 @@
+.scene{position:absolute;inset:0;overflow:hidden;pointer-events:none;isolation:isolate;--sx:0;--sy:0;--tone:150,94,217;background:#0b0910}
+.media{position:absolute;inset:-3%;transform:translate3d(calc(var(--sx)*-12px),calc(var(--sy)*-9px),0) scale(1.035);transition:transform .5s cubic-bezier(.2,.7,.2,1);opacity:.6}
+.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dragon .media{left:34%;opacity:.94}
+.dragon .media video,.dragon .media img{object-position:50% 35%}
+.portrait{--tone:187,108,167}
+.gallery{--tone:102,125,231}
+.studio{--tone:191,139,95}
+.contact{--tone:135,111,241}
+.case{--tone:121,144,210}
+.case .media{opacity:.32;filter:blur(5px)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#0b0910 0%,rgba(11,9,16,.88) 24%,rgba(11,9,16,.38) 67%,rgba(11,9,16,.28)),linear-gradient(0deg,#0b0910 0%,transparent 40%,rgba(11,9,16,.3) 100%)}
+.gallery .shade,.contact .shade,.studio .shade,.portrait .shade,.case .shade{background:linear-gradient(0deg,#0b0910,rgba(11,9,16,.56) 52%,rgba(11,9,16,.72)),linear-gradient(90deg,rgba(11,9,16,.6),transparent,rgba(11,9,16,.6))}
+.space{position:absolute;inset:0;perspective:1000px;transform-style:preserve-3d;transform:translate3d(calc(var(--sx)*17px),calc(var(--sy)*12px),0);transition:transform .55s ease-out}
+.orbit{position:absolute;width:min(62vw,770px);aspect-ratio:1;top:50%;left:68%;border:1px solid rgba(var(--tone),.36);border-radius:50%;transform:translate(-50%,-50%) rotateX(64deg) rotateZ(0deg);animation:sv-orbit 22s linear infinite;animation-play-state:paused}
+.orbit:nth-child(2){width:min(52vw,650px);animation-duration:31s;animation-delay:-10s;border-style:dashed;opacity:.5}
+.orbit:nth-child(3){width:min(72vw,880px);animation-duration:40s;animation-direction:reverse;opacity:.25}
+.glint{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 42%,rgba(var(--tone),.17),transparent 54%);animation:sv-breathe 9s ease-in-out infinite;animation-play-state:paused}
+.grid{position:absolute;inset:0;opacity:.1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,transparent,#000)}
+.scene[data-active=true] .orbit,.scene[data-active=true] .glint{animation-play-state:running}
+@keyframes sv-orbit{from{transform:translate(-50%,-50%) rotateX(64deg) rotateY(18deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(64deg) rotateY(18deg) rotateZ(360deg)}}
+@keyframes sv-breathe{0%,100%{opacity:.5;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
+@media(max-width:640px){.dragon .media{left:0;opacity:.73}.dragon .shade{background:linear-gradient(0deg,#0b0910 4%,rgba(11,9,16,.85) 25%,transparent 80%)}.orbit{left:58%;width:90vw}.grid{display:none}}
+@media(prefers-reduced-motion:reduce){.orbit,.glint{animation:none!important}.media,.space{transform:none!important;transition:none!important}}
