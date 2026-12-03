@@ -437,3 +437,10 @@ body { overflow-x: clip; }
 @media(hover:hover) and (pointer:fine) { .sv-work-art:hover img {transform:scale(1.045)} }
 @media(max-width:640px) {.glass-card{backdrop-filter:none;-webkit-backdrop-filter:none}.grain-overlay{display:none}.cinematic-btn-primary,.cinematic-btn-glass{padding-inline:1.15rem}.sv-live-surface::after{animation:none}}
 @media(prefers-reduced-motion:reduce){.sv-live-surface::after{animation:none}.sv-work-art img{transition:none}}
+
+/* V4: readable editorial system and glass controls */
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:clamp(16px,1.2vw,19px);line-height:1.7;font-weight:450}
+h1,h2,h3,h4,h5,h6{font-weight:650;line-height:1.2;overflow-wrap:anywhere}html[lang=bn] body,html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3,html[lang=bn] .font-display{font-family:system-ui,"Noto Sans Bengali",sans-serif;letter-spacing:normal;line-height:1.45}
+main p.text-sm{font-size:clamp(.95rem,1.2vw,1.05rem);line-height:1.7}main p.text-base{font-size:clamp(1rem,1.25vw,1.15rem)}main .text-muted-foreground{color:#c8c0d0}
+.cinematic-btn-primary,.cinematic-btn-glass,.sv-social-glass{border:1px solid rgba(196,153,239,.32);background:linear-gradient(145deg,rgba(88,48,123,.80),rgba(20,13,32,.92));box-shadow:0 9px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(14px);color:#f5ecff;font-weight:600;letter-spacing:.02em}.cinematic-btn-glass,.sv-social-glass{background:linear-gradient(145deg,rgba(60,41,83,.77),rgba(13,10,21,.91))}.sv-social-glass{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:14px}.sv-social-glass:hover{border-color:#b78ce2;box-shadow:0 8px 25px rgba(110,62,165,.4)}
+@media(max-width:640px){main p.text-xs{font-size:.82rem}main p.text-sm{font-size:.95rem}.cinematic-btn-primary,.cinematic-btn-glass{font-size:.9rem;min-height:48px}.sv-social-glass{backdrop-filter:none}}
