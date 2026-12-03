@@ -38,7 +38,7 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden min-h-[68svh] md:min-h-[78svh] flex items-end justify-center pt-40 pb-16 px-6"><LivingScene scene="portrait" poster="/images/poster-hero.jpg" />
+      <section className="relative isolate overflow-hidden min-h-[68svh] md:min-h-[78svh] flex items-end justify-center pt-40 pb-16 px-6"><LivingScene scene="portrait" image="/images/poster-1080.jpg" />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <Reveal trigger="hero">
             <p className="text-primary text-xs font-display tracking-[0.35em] mb-4 uppercase"><LocalText text={"About"}/></p>
@@ -77,8 +77,8 @@ export default function AboutPage() {
       </section>
 
       <section className="relative py-24 overflow-hidden" aria-labelledby="process">
-        <div className="sv-live-surface" aria-hidden="true" />
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, hsl(270 12% 4% / 0.92) 0%, hsl(270 12% 4% / 0.6) 30%, hsl(270 12% 4% / 0.6) 70%, hsl(270 12% 4% / 0.95) 100%)' }} />
+        <LazyVideo mp4Src="/videos/ambient-process.mp4" poster="/images/poster-1080.jpg" loop={false} rootMargin="0px" pauseWhenHidden playbackRate={0.8} objectFit="cover" videoFilter="brightness(0.6) saturate(0.95)" className="absolute inset-0 w-full h-full" />
+        <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, hsl(270 12% 4% / 0.92) 0%, hsl(270 12% 4% / 0.45) 30%, hsl(270 12% 4% / 0.45) 70%, hsl(270 12% 4% / 0.95) 100%)' }} />
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <Reveal className="mb-12">
             <p className="text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-4"><LocalText text={"How a project runs"}/></p>
