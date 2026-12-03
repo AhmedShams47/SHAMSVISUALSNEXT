@@ -11,7 +11,7 @@ const stats = [
 
 export default function ProjectHero() {
   return (
-    <section className="pt-28 sm:pt-32 pb-14 sm:pb-16 px-4 sm:px-6 relative isolate overflow-hidden min-h-[60svh] flex flex-col justify-center" aria-labelledby="projects-title">
+    <section className="pt-40 sm:pt-32 pb-14 sm:pb-16 px-4 sm:px-6 relative isolate overflow-hidden min-h-[75svh] flex flex-col justify-center" aria-labelledby="projects-title">
       <LivingScene scene="gallery" />
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 30%, transparent 20%, hsl(270 12% 4% / 0.78) 75%)' }} />
 
@@ -20,7 +20,7 @@ export default function ProjectHero() {
         <h1 id="projects-title" className="hero-rise font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-[0.95] tracking-tight" style={{ animationDelay: '0.08s' }}>
           <LocalText text="Selected works &"/> <span className="prime-text prime-glow"><LocalText text={"case studies"}/></span>
         </h1>
-        <p className="hero-rise text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed" style={{ animationDelay: '0.18s' }}>
+        <p className="hero-rise text-lg sm:text-xl font-medium text-muted-foreground max-w-2xl mx-auto leading-relaxed" style={{ animationDelay: '0.18s' }}>
           <LocalText text={"I design and develop independent digital concepts to explore how different businesses can communicate, present products and turn interest into action. Explore the individual case studies to see the brief, design decisions and features behind each build."}/>
         </p>
         <dl className="hero-rise flex flex-wrap justify-center gap-8 sm:gap-12 md:gap-20 mt-10" style={{ animationDelay: '0.28s' }}>
