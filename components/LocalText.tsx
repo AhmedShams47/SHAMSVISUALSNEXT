@@ -120,4 +120,4 @@ const words: Record<string,string> = {
   "Tell me what you're building. WhatsApp is the fastest way; every message comes straight to me.": "আপনি কী তৈরি করছেন জানান। WhatsApp-এ সরাসরি আমার সঙ্গে দ্রুত যোগাযোগ করতে পারবেন।",
   "View packages": "প্যাকেজ দেখুন"
 };
-export default function LocalText({text}:{text:string}){const {lang}=useLanguage();return <>{lang==='bn'?(words[text]||text):text}</>}
+export default function LocalText({text}:{text:string}){const {lang}=useLanguage();return <>{(lang==='bn'?(words[text]||text):text).replace(/\s+[—–]\s+/g, ', ')}</>}
