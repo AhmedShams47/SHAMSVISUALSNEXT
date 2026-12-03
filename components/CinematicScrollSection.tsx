@@ -3,19 +3,7 @@
 import T from '@/components/T';
 import CanvasScrubber from '@/components/CanvasScrubber';
 
-/**
- * CinematicScrollSection — Dragon 02 / 4K Canvas Scrub
- *
- * Uses 70 pre-decoded JPEG frames extracted from the 4K source
- * (cinematic-4k.mp4 → 3840×2160 → downscaled to 1280×720).
- *
- * Zero-lag because frames are HTMLImageElement objects already decoded
- * in GPU memory. drawImage() per RAF tick, no codec seek.
- *
- * 300vh scroll container = 300px scroll per frame ≈ 4.3px/frame.
- * That's smooth enough for casual scroll AND precise enough for
- * deliberate frame inspection.
- */
+/** Personal character reveal using the original 4K frame sequence, not the dragon asset. */
 const CinematicScrollSection = () => {
 
   return (
@@ -24,9 +12,9 @@ const CinematicScrollSection = () => {
       framePath="/frames/cinematic-4k/frame"
       frameExt="jpg"
       poster="/frames/cinematic-4k/frame-001.jpg"
-      scrubHeight="220vh"
+      scrubHeight="180vh"
       aspectRatio={16 / 9}
-      lowEndFrameStep={3}
+      lowEndFrameStep={4}
       loadingText={false}
     >
       {/* ── Depth overlays ───────────────────────────────── */}
