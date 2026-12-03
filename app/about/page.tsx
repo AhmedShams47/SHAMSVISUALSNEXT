@@ -108,8 +108,8 @@ export default function AboutPage() {
           <div className="glass-card p-3 md:p-5">
             <iframe title="Interactive map of Dilu Road, Moghbazar, Dhaka (approximate area)" src="https://www.openstreetmap.org/export/embed.html?bbox=90.3975%2C23.7455%2C90.4075%2C23.7545&amp;layer=mapnik" loading="lazy" referrerPolicy="no-referrer" className="sv-dark-map w-full h-[340px] md:h-[460px] rounded-xl border-0" />
             <div className="flex flex-wrap items-center justify-between gap-4 p-4">
-              <div><span className="font-semibold">Dilu Road, Moghbazar, Dhaka</span><p className="text-sm text-muted-foreground"><T k="location.approx" /></p></div>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=348%20Dilu%20Road%2C%20Moghbazar%2C%20Dhaka%201217%2C%20Bangladesh" target="_blank" rel="noopener noreferrer" className="cinematic-btn-glass"><T k="location.open" /></a>
+              <div><span className="font-semibold">Alauddin Dell, 348/2–349 Dilu Road, Moghbazar, Dhaka</span><p className="text-sm text-muted-foreground"><T k="location.approx" /></p></div>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Alauddin%20Dell%2C%20348%2F2%20Dilu%20Road%2C%20Moghbazar%2C%20Dhaka%2C%20Bangladesh" target="_blank" rel="noopener noreferrer" className="cinematic-btn-glass"><T k="location.open" /></a>
             </div>
           </div>
         </div>
