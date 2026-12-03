@@ -4,8 +4,7 @@ import { Reveal, FadeIn } from '@/components/motion/Reveal';
 import T from '@/components/T';
 import LivingScene from '@/components/LivingScene';
 import CinematicScrollSection from '@/components/CinematicScrollSection';
-import Image from 'next/image';
-import { projects } from '@/lib/projects-data';
+import ScrollShowcase from '@/components/ScrollShowcase';
 import LazyVideo from '@/components/LazyVideo';
 import { SITE } from '@/lib/site';
 
@@ -95,18 +94,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="sv-showcase py-24 px-6 md:px-14" aria-labelledby="selected-work">
-        <div className="max-w-6xl mx-auto">
-          <Reveal className="mb-14"><p className="text-primary text-xs tracking-widest uppercase"><T k="v3.work.kicker"/></p><h2 id="selected-work" className="font-display text-4xl md:text-6xl mt-4"><T k="v3.work.title"/></h2><p className="text-muted-foreground mt-4 max-w-lg"><T k="v3.work.desc"/></p></Reveal>
-          {projects.slice(0, 5).map((project, i) => (
-            <article key={project.id} className="grid gap-6 md:gap-12 md:grid-cols-[1.5fr_1fr] items-center py-8 md:py-16 border-t border-white/10">
-              <Reveal className="sv-work-art"><Image src={project.image} alt={project.title} sizes="(max-width: 768px) 100vw, 60vw" /></Reveal>
-              <Reveal><p className="text-primary text-xs tracking-widest">{String(i+1).padStart(2,'0')} / {project.industry}</p><h3 className="font-display text-2xl md:text-4xl mt-4 mb-6">{project.title}</h3><Link href={'/projects/'+project.id} className="cinematic-btn-glass"><T k="v3.work.case"/> <ArrowUpRight className="w-4 h-4 ml-2"/></Link></Reveal>
-            </article>
-          ))}
-          <Link href="/projects" className="cinematic-btn-primary mt-8"><T k="hero.viewProjects"/> <ArrowUpRight className="w-4 h-4 ml-2"/></Link>
-        </div>
-      </section>
+      <ScrollShowcase />
 
       <section className="relative py-24 sm:py-28 overflow-hidden" aria-labelledby="services">
         <div className="sv-live-surface" aria-hidden="true" />
