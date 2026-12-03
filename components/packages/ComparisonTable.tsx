@@ -1,4 +1,5 @@
 'use client';
+import LocalText from '@/components/LocalText';
 
 import { motion } from 'framer-motion';
 import { CheckCircle2, X } from 'lucide-react';
@@ -32,10 +33,10 @@ const ComparisonTable = () => {
           className="text-center mb-10"
         >
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
-            Compare <span className="text-primary">Plans</span>
+            <LocalText text={"Compare"}/> <span className="text-primary"><LocalText text={"Plans"}/></span>
           </h2>
           <p className="text-muted-foreground">
-            See exactly what's included in each package.
+            <LocalText text={"See exactly what's included in each package."}/>
           </p>
         </motion.div>
 
@@ -51,16 +52,16 @@ const ComparisonTable = () => {
               <thead>
                 <tr className="border-b border-border/50">
                   <th className="text-left p-3 sm:p-4 md:p-5 font-display text-xs sm:text-sm tracking-wider text-muted-foreground">
-                    Feature
+                    <LocalText text={"Feature"}/>
                   </th>
                   <th className="p-3 sm:p-4 md:p-5 font-display text-xs sm:text-sm tracking-wider text-muted-foreground text-center">
-                    Starter
+                    <LocalText text={"Starter"}/>
                   </th>
                   <th className="p-3 sm:p-4 md:p-5 font-display text-xs sm:text-sm tracking-wider text-primary text-center">
-                    Growth
+                    <LocalText text={"Growth"}/>
                   </th>
                   <th className="p-3 sm:p-4 md:p-5 font-display text-xs sm:text-sm tracking-wider text-muted-foreground text-center">
-                    Premium
+                    <LocalText text={"Premium"}/>
                   </th>
                 </tr>
               </thead>
@@ -73,7 +74,7 @@ const ComparisonTable = () => {
                     }`}
                   >
                     <td className="p-3 sm:p-4 md:p-5 text-xs sm:text-sm text-foreground">
-                      {feature.name}
+                      <LocalText text={feature.name}/>
                     </td>
                     <td className="p-3 sm:p-4 md:p-5 text-center">
                       {feature.starter ? (
