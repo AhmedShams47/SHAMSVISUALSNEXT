@@ -106,10 +106,10 @@ export default function AboutPage() {
             <p className="text-muted-foreground mt-3"><T k="location.desc" /></p>
           </Reveal>
           <div className="glass-card p-3 md:p-5">
-            <iframe title="Interactive map of Dhaka, Bangladesh" src="https://www.openstreetmap.org/export/embed.html?bbox=90.325%2C23.686%2C90.475%2C23.875&amp;layer=mapnik&amp;marker=23.8103%2C90.4125" loading="lazy" referrerPolicy="no-referrer" className="w-full h-[340px] md:h-[460px] rounded-xl border-0" />
+            <iframe title="Interactive map of Dilu Road, Moghbazar, Dhaka (approximate area)" src="https://www.openstreetmap.org/export/embed.html?bbox=90.3975%2C23.7455%2C90.4075%2C23.7545&amp;layer=mapnik" loading="lazy" referrerPolicy="no-referrer" className="sv-dark-map w-full h-[340px] md:h-[460px] rounded-xl border-0" />
             <div className="flex flex-wrap items-center justify-between gap-4 p-4">
-              <span className="font-semibold">Dhaka, Bangladesh</span>
-              <a href="https://www.openstreetmap.org/?mlat=23.8103&amp;mlon=90.4125#map=12/23.8103/90.4125" target="_blank" rel="noopener noreferrer" className="cinematic-btn-glass"><T k="location.open" /></a>
+              <div><span className="font-semibold">Dilu Road, Moghbazar, Dhaka</span><p className="text-sm text-muted-foreground"><T k="location.approx" /></p></div>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=348%20Dilu%20Road%2C%20Moghbazar%2C%20Dhaka%201217%2C%20Bangladesh" target="_blank" rel="noopener noreferrer" className="cinematic-btn-glass"><T k="location.open" /></a>
             </div>
           </div>
         </div>
