@@ -424,3 +424,10 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hero-rise, .hero-fade, .page-enter, .nav-enter { animation: none; }
 }
+
+/* Cinematic editorial refinement */
+:root { --background: 267 18% 5%; --foreground: 38 24% 94%; --primary: 270 65% 73%; --muted-foreground: 265 12% 72%; --glass-bg: 270 18% 10%; --glass-border: 272 20% 26%; }
+body { font-size: 1.125rem; }
+.glass-card { border-radius: 1.15rem; background: linear-gradient(145deg,rgba(32,24,43,.78),rgba(15,12,22,.88)); border: 1px solid rgba(213,192,242,.15); box-shadow: 0 12px 35px rgba(0,0,0,.20), inset 0 1px rgba(255,255,255,.035); }
+.cinematic-btn-primary,.cinematic-btn-glass { min-height: 46px; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {.glass-card { transition: border-color .35s, box-shadow .35s; }.glass-card:hover{border-color:rgba(213,192,242,.36);box-shadow:0 18px 45px rgba(0,0,0,.32);}}
