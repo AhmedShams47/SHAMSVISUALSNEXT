@@ -1,4 +1,5 @@
 'use client';
+import LocalText from '@/components/LocalText';
 
 import { motion } from 'framer-motion';
 import { Palette, Search, Settings, FileText, Megaphone } from 'lucide-react';
@@ -23,13 +24,13 @@ const AddOns = () => {
           className="text-center mb-10"
         >
           <span className="text-primary text-sm font-display tracking-[0.3em] mb-4 block">
-            EXTRAS
+            <LocalText text={"EXTRAS"}/>
           </span>
           <h2 className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">
-            Optional <span className="text-primary">Add Ons</span>
+            <LocalText text={"Optional"}/> <span className="text-primary"><LocalText text={"Add Ons"}/></span>
           </h2>
           <p className="text-muted-foreground">
-            Enhance your project with additional services.
+            <LocalText text={"Enhance your project with additional services."}/>
           </p>
         </motion.div>
 
@@ -46,11 +47,11 @@ const AddOns = () => {
               <div className="flex items-center gap-2 sm:gap-3 mb-2">
                 <addon.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0" />
                 <h3 className="font-display text-xs sm:text-sm font-bold text-foreground group-hover:text-primary transition-colors">
-                  {addon.name}
+                  <LocalText text={addon.name}/>
                 </h3>
               </div>
               <p className="text-[11px] sm:text-xs text-muted-foreground">
-                {addon.desc}
+                <LocalText text={addon.desc}/>
               </p>
             </motion.div>
           ))}
