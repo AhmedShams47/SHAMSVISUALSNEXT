@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Palette, Share2, Globe, Sparkles } from 'lucide-react';
 import { Reveal, FadeIn } from '@/components/motion/Reveal';
 import T from '@/components/T';
-import HeroDragonVideo from '@/components/HeroDragonVideo';
+import LivingScene from '@/components/LivingScene';
 import VideoSectionDivider from '@/components/VideoSectionDivider';
 import CinematicScrollSection from '@/components/CinematicScrollSection';
 import CanvasScrubber from '@/components/CanvasScrubber';
@@ -26,12 +26,12 @@ const services = ['web', 'ui', 'brand', 'motion'];
 export default function HomePage() {
   return (
     <>
-      <section className="relative min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-28 overflow-hidden" aria-label="Introduction">
-        <HeroDragonVideo />
+      <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-28 overflow-hidden" aria-label="Introduction">
+        <LivingScene scene="dragon" />
 
-        <FadeIn trigger="hero" delay={0.3} className="hidden sm:block absolute right-[6%] top-1/2 -translate-y-1/2 z-[2] pointer-events-none" style={{ mixBlendMode: 'screen' }}>
+        <FadeIn trigger="hero" delay={0.3} className="hidden sm:block absolute right-[8%] top-[24%] -translate-y-1/2 z-[2] pointer-events-none" style={{ mixBlendMode: 'screen' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/v-logo.webp" alt="" aria-hidden="true" width={384} height={384} className="w-40 h-40 sm:w-72 sm:h-72 md:w-96 md:h-96 object-contain select-none opacity-90" />
+          <img src="/images/v-logo.webp" alt="" aria-hidden="true" width={384} height={384} className="w-24 h-24 sm:w-32 sm:h-32 md:w-44 md:h-44 object-contain select-none opacity-90" />
         </FadeIn>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto">
@@ -43,7 +43,7 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal trigger="hero" delay={0.18}>
-            <h1 className="font-display font-bold leading-[0.9] tracking-tight mb-8 sm:mb-10 text-foreground" style={{ fontSize: 'clamp(2.75rem, 8.5vw, 8.5rem)' }}>
+            <h1 className="font-display font-medium leading-[0.96] tracking-tight mb-8 sm:mb-10 text-foreground" style={{ fontSize: 'clamp(2.65rem, 7.6vw, 7.6rem)' }}>
               <T k="hero.title1" />
               <br />
               <span className="prime-text prime-glow"><T k="hero.title2" /></span>
@@ -69,6 +69,11 @@ export default function HomePage() {
         </FadeIn>
       </section>
 
+      <section className="relative isolate min-h-[70svh] flex items-end px-6 md:px-20 py-20 overflow-hidden" aria-label="Creative motion">
+        <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop rootMargin="100px" pauseWhenHidden className="absolute inset-0 w-full h-full" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent pointer-events-none" />
+        <div className="relative z-10 max-w-3xl"><p className="text-xs tracking-[.35em] uppercase text-primary mb-4">Visual Verse / Motion studies</p><h2 className="font-display text-4xl md:text-6xl text-white mb-5">Every frame has a purpose.</h2><p className="max-w-lg text-lg text-white/80">I explore the space between film, visual identity and interactive development. The movement you see here is part of my creative practice, not a decorative template.</p></div>
+      </section>
       <VideoSectionDivider />
       <CinematicScrollSection />
 
@@ -101,7 +106,7 @@ export default function HomePage() {
         <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-10 md:p-16">
           <div className="flex items-center gap-3 mb-5">
             <div className="h-px w-8 bg-indigo-400/50" />
-            <p className="text-indigo-300/80 text-[0.55rem] font-display tracking-[0.6em] uppercase">Chapter 03 — The Work</p>
+            <p className="text-indigo-300/80 text-[0.55rem] font-display tracking-[0.6em] uppercase">Chapter 03 / The Work</p>
           </div>
           <h2 className="font-display font-bold text-white leading-[0.9] mb-4" style={{ fontSize: 'clamp(2rem, 5vw, 4.5rem)' }}>
             Thirteen builds.<br />
