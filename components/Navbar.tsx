@@ -16,10 +16,10 @@ const navItems = [
 ];
 
 const pill = {
-  background: 'linear-gradient(135deg, hsl(var(--glass-bg) / 0.95) 0%, hsl(var(--glass-bg) / 0.8) 100%)',
+  background: 'linear-gradient(145deg, rgba(68,45,94,.82), rgba(13,10,22,.92))',
   backdropFilter: 'blur(24px)',
   WebkitBackdropFilter: 'blur(24px)',
-  border: '1px solid hsl(var(--glass-border) / 0.3)',
+  border: '1px solid rgba(192,151,231,.28)',
   boxShadow: '0 4px 24px hsl(var(--prime) / 0.08), inset 0 1px 0 hsl(var(--prime-shine) / 0.05)',
 };
 
@@ -46,10 +46,10 @@ export default function Navbar() {
               key={item.key}
               href={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={`relative px-3 sm:px-5 py-3 text-[11px] sm:text-sm font-display font-medium rounded-xl whitespace-nowrap transition-colors duration-300  ${isActive(item.path) ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`relative px-2.5 sm:px-5 py-3 text-[13px] sm:text-sm font-semibold rounded-xl whitespace-nowrap transition-colors duration-300  ${isActive(item.path) ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
             >
               {isActive(item.path) && (
-                <motion.div layoutId="navbar-active" className="absolute inset-0 rounded-xl" style={{ background: 'linear-gradient(135deg, hsl(var(--prime) / 0.9), hsl(var(--accent) / 0.7))', boxShadow: '0 0 20px hsl(var(--prime) / 0.3)' }} transition={{ type: 'spring', stiffness: 380, damping: 28 }} />
+                <motion.div layoutId="navbar-active" className="absolute inset-0 rounded-xl" style={{ background: 'linear-gradient(145deg, rgba(107,65,155,.9), rgba(48,24,73,.9))', boxShadow: '0 0 20px hsl(var(--prime) / 0.3)' }} transition={{ type: 'spring', stiffness: 380, damping: 28 }} />
               )}
               <span className="relative z-10">{t(item.key)}</span>
             </Link>
@@ -61,7 +61,7 @@ export default function Navbar() {
             <Languages className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" aria-hidden="true" />
             <span className="absolute -bottom-1 -right-1 text-[9px] font-display font-bold text-primary-foreground rounded-full px-1 border border-primary/30" style={{ background: 'hsl(var(--prime))' }}>{lang === 'en' ? 'BN' : 'EN'}</span>
           </button>
-          <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-6 md:px-8 py-3 text-sm font-display font-semibold text-primary-foreground rounded-2xl hover:scale-[1.03] transition-transform hidden sm:block" style={{ background: 'linear-gradient(135deg, hsl(var(--prime)) 0%, hsl(var(--accent)) 100%)', boxShadow: '0 4px 24px hsl(var(--prime) / 0.25)' }}>
+          <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="px-6 md:px-8 py-3 text-sm font-display font-semibold text-primary-foreground rounded-2xl hover:scale-[1.03] transition-transform hidden sm:block" style={{ background: 'linear-gradient(145deg, #63428b, #281839)', boxShadow: '0 4px 24px hsl(var(--prime) / 0.25)' }}>
             {t('nav.connect')}
           </a>
         </div>
