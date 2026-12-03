@@ -38,7 +38,7 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden min-h-[48svh] flex items-end justify-center pt-32 pb-16 px-6"><LivingScene scene="portrait" />
+      <section className="relative isolate overflow-hidden min-h-[68svh] md:min-h-[78svh] flex items-end justify-center pt-40 pb-16 px-6"><LivingScene scene="portrait" poster="/images/poster-hero.jpg" />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <Reveal trigger="hero">
             <p className="text-primary text-xs font-display tracking-[0.35em] mb-4 uppercase"><LocalText text={"About"}/></p>
@@ -52,19 +52,19 @@ export default function AboutPage() {
       <section className="py-10 px-6 max-w-6xl mx-auto" aria-labelledby="who">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
           <Reveal className="flex-1 glass-card p-8 md:p-12 rounded-3xl">
-            <h2 id="who" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-6">
+            <h2 id="who" className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
               <T k="about.who.title" /> <span className="text-primary"><T k="about.who.title2" /></span>
             </h2>
-            <p className="text-lg leading-relaxed text-muted-foreground mb-6"><T k="about.who.p1" /></p>
-            <p className="text-base leading-relaxed text-muted-foreground"><T k="about.who.p2" /></p>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground"><LocalText text={"My work begins with understanding what a brand needs to communicate. I bring together interface design, responsive development, visual storytelling and motion so that the experience feels coherent from the first impression to the final interaction."}/></p><p className="mt-4 text-base leading-relaxed text-muted-foreground"><LocalText text={"I use Figma for interface exploration, React and Next.js for development, and motion tools to make ideas tangible. The portfolio includes independent concept projects that show my approach to different industries."}/></p><dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
+            <p className="text-lg font-medium leading-relaxed text-muted-foreground mb-6"><T k="about.who.p1" /></p>
+            <p className="text-lg font-medium leading-relaxed text-muted-foreground"><T k="about.who.p2" /></p>
+            <p className="mt-6 text-lg font-medium leading-relaxed text-muted-foreground"><LocalText text={"My work begins with understanding what a brand needs to communicate. I bring together interface design, responsive development, visual storytelling and motion so that the experience feels coherent from the first impression to the final interaction."}/></p><p className="mt-4 text-lg font-medium leading-relaxed text-muted-foreground"><LocalText text={"I use Figma for interface exploration, React and Next.js for development, and motion tools to make ideas tangible. The portfolio includes independent concept projects that show my approach to different industries."}/></p><dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
               {facts.map(([k, v]) => (
                 <div key={k}><dt className="text-[0.6rem] font-display tracking-[0.3em] uppercase text-muted-foreground mb-1"><LocalText text={k}/></dt><dd className="text-foreground"><LocalText text={v}/></dd></div>
               ))}
             </dl>
           </Reveal>
 
-          <Reveal delay={0.1} className="w-full max-w-xs mx-auto lg:mx-0 lg:w-72 xl:w-80 flex-shrink-0">
+          <Reveal delay={0.1} className="w-full max-w-sm mx-auto lg:mx-0 lg:w-80 xl:w-96 flex-shrink-0">
             <div className="relative rounded-3xl overflow-hidden border border-white/8" style={{ aspectRatio: '9/16' }}>
               <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop={false} rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
@@ -90,7 +90,7 @@ export default function AboutPage() {
                 <Reveal delay={i * 0.06} className="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[5rem_1fr_2fr] gap-x-4 gap-y-1 py-6 border-t border-white/10 items-baseline">
                   <span className="font-display text-2xl sm:text-3xl text-primary/70">{s.n}</span>
                   <h3 className="font-display text-lg font-bold text-foreground"><LocalText text={s.t}/></h3>
-                  <p className="col-start-2 sm:col-start-3 text-sm sm:text-base text-muted-foreground leading-relaxed"><LocalText text={s.d}/></p>
+                  <p className="col-start-2 sm:col-start-3 text-base md:text-lg font-medium text-muted-foreground leading-relaxed"><LocalText text={s.d}/></p>
                 </Reveal>
               </li>
             ))}
