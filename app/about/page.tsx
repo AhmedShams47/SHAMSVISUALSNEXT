@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Instagram, Facebook, Mail, Phone } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
 import T from '@/components/T';
+import LivingScene from '@/components/LivingScene';
 import LazyVideo from '@/components/LazyVideo';
 import { SITE } from '@/lib/site';
 
@@ -36,8 +37,8 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <section className="pt-32 pb-12 px-6">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="relative isolate overflow-hidden min-h-[48svh] flex items-end justify-center pt-32 pb-16 px-6"><LivingScene scene="portrait" />
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <Reveal trigger="hero">
             <p className="text-primary text-xs font-display tracking-[0.35em] mb-4 uppercase">About</p>
             <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground mb-6">
@@ -55,7 +56,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-lg leading-relaxed text-muted-foreground mb-6"><T k="about.who.p1" /></p>
             <p className="text-base leading-relaxed text-muted-foreground"><T k="about.who.p2" /></p>
-            <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">My work begins with understanding what a brand needs to communicate. I bring together interface design, responsive development, visual storytelling and motion so that the experience feels coherent from the first impression to the final interaction.</p><p className="mt-4 text-base leading-relaxed text-muted-foreground">I use Figma for interface exploration, React and Next.js for development, and motion tools to make ideas tangible. The portfolio includes independent concept projects that show my approach to different industries.</p><dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
               {facts.map(([k, v]) => (
                 <div key={k}><dt className="text-[0.6rem] font-display tracking-[0.3em] uppercase text-muted-foreground mb-1">{k}</dt><dd className="text-foreground">{v}</dd></div>
               ))}
@@ -64,10 +65,10 @@ export default function AboutPage() {
 
           <Reveal delay={0.1} className="w-full max-w-xs mx-auto lg:mx-0 lg:w-72 xl:w-80 flex-shrink-0">
             <div className="relative rounded-3xl overflow-hidden border border-white/8" style={{ aspectRatio: '9/16' }}>
-              <LazyVideo mp4Src="/videos/about-portrait.mp4" poster="/images/poster-about.jpg" loop rootMargin="300px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
+              <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop rootMargin="300px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-                <p className="font-display text-sm font-bold text-white">Ahmed Shams</p>
-                <p className="text-[0.65rem] text-white/60 tracking-[0.2em]">SHAMS VISUALS</p>
+                <p className="font-display text-sm font-bold text-white">Visual Verse</p>
+                <p className="text-[0.65rem] text-white/60 tracking-[0.2em]">CREATIVE MOTION STUDY</p>
               </div>
             </div>
           </Reveal>
