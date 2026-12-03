@@ -1,3 +1,4 @@
+import LocalText from '@/components/LocalText';
 import Link from 'next/link';
 import { Instagram, Facebook, Mail, Phone } from 'lucide-react';
 import { Reveal } from '@/components/motion/Reveal';
@@ -40,7 +41,7 @@ export default function AboutPage() {
       <section className="relative isolate overflow-hidden min-h-[48svh] flex items-end justify-center pt-32 pb-16 px-6"><LivingScene scene="portrait" />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <Reveal trigger="hero">
-            <p className="text-primary text-xs font-display tracking-[0.35em] mb-4 uppercase">About</p>
+            <p className="text-primary text-xs font-display tracking-[0.35em] mb-4 uppercase"><LocalText text={"About"}/></p>
             <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground mb-6">
               <T k="about.title" /> <span className="prime-text prime-glow">Ahmed Shams</span>
             </h1>
@@ -56,9 +57,9 @@ export default function AboutPage() {
             </h2>
             <p className="text-lg leading-relaxed text-muted-foreground mb-6"><T k="about.who.p1" /></p>
             <p className="text-base leading-relaxed text-muted-foreground"><T k="about.who.p2" /></p>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">My work begins with understanding what a brand needs to communicate. I bring together interface design, responsive development, visual storytelling and motion so that the experience feels coherent from the first impression to the final interaction.</p><p className="mt-4 text-base leading-relaxed text-muted-foreground">I use Figma for interface exploration, React and Next.js for development, and motion tools to make ideas tangible. The portfolio includes independent concept projects that show my approach to different industries.</p><dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground"><LocalText text={"My work begins with understanding what a brand needs to communicate. I bring together interface design, responsive development, visual storytelling and motion so that the experience feels coherent from the first impression to the final interaction."}/></p><p className="mt-4 text-base leading-relaxed text-muted-foreground"><LocalText text={"I use Figma for interface exploration, React and Next.js for development, and motion tools to make ideas tangible. The portfolio includes independent concept projects that show my approach to different industries."}/></p><dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
               {facts.map(([k, v]) => (
-                <div key={k}><dt className="text-[0.6rem] font-display tracking-[0.3em] uppercase text-muted-foreground mb-1">{k}</dt><dd className="text-foreground">{v}</dd></div>
+                <div key={k}><dt className="text-[0.6rem] font-display tracking-[0.3em] uppercase text-muted-foreground mb-1"><LocalText text={k}/></dt><dd className="text-foreground"><LocalText text={v}/></dd></div>
               ))}
             </dl>
           </Reveal>
@@ -68,7 +69,7 @@ export default function AboutPage() {
               <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop={false} rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                 <p className="font-display text-sm font-bold text-white">Visual Verse</p>
-                <p className="text-[0.65rem] text-white/60 tracking-[0.2em]">CREATIVE MOTION STUDY</p>
+                <p className="text-[0.65rem] text-white/60 tracking-[0.2em]"><LocalText text={"CREATIVE MOTION STUDY"}/></p>
               </div>
             </div>
           </Reveal>
@@ -80,16 +81,16 @@ export default function AboutPage() {
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, hsl(270 12% 4% / 0.92) 0%, hsl(270 12% 4% / 0.6) 30%, hsl(270 12% 4% / 0.6) 70%, hsl(270 12% 4% / 0.95) 100%)' }} />
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <Reveal className="mb-12">
-            <p className="text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-4">How a project runs</p>
-            <h2 id="process" className="font-display text-3xl md:text-4xl font-bold text-foreground">From first message to <span className="text-primary">launch</span></h2>
+            <p className="text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-4"><LocalText text={"How a project runs"}/></p>
+            <h2 id="process" className="font-display text-3xl md:text-4xl font-bold text-foreground"><LocalText text={"From first message to"}/> <span className="text-primary"><LocalText text={"launch"}/></span></h2>
           </Reveal>
           <ol className="p-0">
             {steps.map((s, i) => (
               <li key={s.n} className="list-none">
                 <Reveal delay={i * 0.06} className="grid grid-cols-[3.5rem_1fr] sm:grid-cols-[5rem_1fr_2fr] gap-x-4 gap-y-1 py-6 border-t border-white/10 items-baseline">
                   <span className="font-display text-2xl sm:text-3xl text-primary/70">{s.n}</span>
-                  <h3 className="font-display text-lg font-bold text-foreground">{s.t}</h3>
-                  <p className="col-start-2 sm:col-start-3 text-sm sm:text-base text-muted-foreground leading-relaxed">{s.d}</p>
+                  <h3 className="font-display text-lg font-bold text-foreground"><LocalText text={s.t}/></h3>
+                  <p className="col-start-2 sm:col-start-3 text-sm sm:text-base text-muted-foreground leading-relaxed"><LocalText text={s.d}/></p>
                 </Reveal>
               </li>
             ))}
@@ -100,19 +101,19 @@ export default function AboutPage() {
       <section className="py-20 px-6" aria-labelledby="contact">
         <div className="max-w-4xl mx-auto">
           <Reveal className="glass-card p-8 md:p-12 rounded-3xl text-center">
-            <h2 id="contact" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4">Let&apos;s talk about your <span className="text-primary">project</span></h2>
-            <p className="text-lg leading-relaxed mb-8 max-w-2xl mx-auto text-muted-foreground">Tell me what you&apos;re building. WhatsApp is the fastest way; every message comes straight to me.</p>
+            <h2 id="contact" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-4"><LocalText text={"Let's talk about your"}/> <span className="text-primary"><LocalText text={"project"}/></span></h2>
+            <p className="text-lg leading-relaxed mb-8 max-w-2xl mx-auto text-muted-foreground"><LocalText text={"Tell me what you're building. WhatsApp is the fastest way; every message comes straight to me."}/></p>
             <ul className="grid sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-8 p-0">
               {contacts.map((c) => (
                 <li key={c.label} className="list-none">
                   <a href={c.href} target="_blank" rel="noopener noreferrer" data-cursor="hover" className={`flex flex-col items-center gap-2 p-5 glass-card rounded-xl text-muted-foreground ${c.hover} transition-all duration-300 hover:border-primary/50 hover:-translate-y-0.5`}>
                     <span className="flex items-center gap-2"><c.icon className="w-4 h-4" aria-hidden="true" /><span className="font-display font-semibold text-foreground">{c.label}</span></span>
-                    <span className="text-xs text-muted-foreground">{c.note}</span>
+                    <span className="text-xs text-muted-foreground"><LocalText text={c.note}/></span>
                   </a>
                 </li>
               ))}
             </ul>
-            <Link href="/packages" className="cinematic-btn-primary inline-flex" data-cursor="hover">View packages</Link>
+            <Link href="/packages" className="cinematic-btn-primary inline-flex" data-cursor="hover"><LocalText text={"View packages"}/></Link>
           </Reveal>
         </div>
       </section>
