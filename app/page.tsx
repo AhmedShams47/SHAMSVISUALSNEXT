@@ -3,10 +3,8 @@ import { ArrowUpRight, Palette, Share2, Globe, Sparkles } from 'lucide-react';
 import { Reveal, FadeIn } from '@/components/motion/Reveal';
 import T from '@/components/T';
 import LivingScene from '@/components/LivingScene';
-import DragonIntro from '@/components/DragonIntro';
 import CinematicScrollSection from '@/components/CinematicScrollSection';
 import ScrollShowcase from '@/components/ScrollShowcase';
-import CanvasScrubber from '@/components/CanvasScrubber';
 import { SITE } from '@/lib/site';
 
 export const metadata = {
@@ -26,7 +24,6 @@ const services = ['web', 'ui', 'brand', 'motion'];
 export default function HomePage() {
   return (
     <>
-      <DragonIntro />
       <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
         <LivingScene scene="dragon" image="/images/poster-square.jpg" />
 
@@ -40,7 +37,7 @@ export default function HomePage() {
           </Reveal>
 
           <Reveal trigger="hero" delay={0.18}>
-            <h1 className="font-display font-semibold leading-[1.02] tracking-tight mb-8 sm:mb-10 text-foreground" style={{ fontSize: 'clamp(2.65rem, 7.6vw, 7.6rem)' }}>
+            <h1 className="font-display font-bold leading-[1.02] tracking-tight mb-8 sm:mb-10 text-foreground" style={{ fontSize: 'clamp(2.65rem, 7.6vw, 7.6rem)' }}>
               <T k="hero.title1" />
               <br />
               <span className="prime-text prime-glow"><T k="hero.title2" /></span>
@@ -66,14 +63,6 @@ export default function HomePage() {
         </FadeIn>
       </section>
 
-      <CanvasScrubber frameCount={60} framePath="/frames/cinematic-square/frame" poster="/frames/cinematic-square/frame-001.jpg" scrubHeight="175vh" aspectRatio={1} lowEndFrameStep={4} loadingText={false}>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent pointer-events-none"/>
-        <div className="absolute inset-x-0 bottom-0 p-6 md:p-16 pb-24 md:pb-24 max-w-4xl">
-          <p className="text-sm font-semibold tracking-widest text-primary mb-3"><T k="v3.vision.kicker"/></p>
-          <h2 className="font-display text-3xl md:text-6xl font-bold text-white mb-4"><T k="v3.vision.title1"/> <T k="v3.vision.title2"/></h2>
-          <p className="text-lg text-white/90 max-w-lg"><T k="v3.vision.desc"/></p>
-        </div>
-      </CanvasScrubber>
       <CinematicScrollSection />
 
       <section className="py-24 sm:py-28 px-6" aria-labelledby="disciplines">
