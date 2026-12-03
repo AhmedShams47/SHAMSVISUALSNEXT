@@ -1,4 +1,5 @@
 'use client';
+import LocalText from '@/components/LocalText';
 
 import { motion } from 'framer-motion';
 import { Sparkles, Rocket, Crown, CheckCircle2 } from 'lucide-react';
@@ -81,7 +82,7 @@ const PricingCards = () => {
               {plan.badge && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2">
                   <span className="px-4 py-1.5 text-xs font-display tracking-widest metallic-prime text-primary-foreground rounded-full shadow-[0_0_20px_hsl(var(--prime)/0.3)]">
-                    {plan.badge}
+                    <LocalText text={plan.badge}/>
                   </span>
                 </div>
               )}
@@ -92,20 +93,20 @@ const PricingCards = () => {
                   <plan.icon className="w-5 h-5" />
                 </div>
                 <h3 className="font-display text-xl sm:text-2xl font-bold text-foreground">
-                  {plan.name}
+                  <LocalText text={plan.name}/>
                 </h3>
               </div>
 
               {/* Tagline */}
               <p className="text-sm text-muted-foreground mb-6">
-                {plan.tagline}
+                <LocalText text={plan.tagline}/>
               </p>
 
               {/* Price */}
               <div className="mb-6">
                 {plan.startingFrom && (
                   <span className="text-xs text-muted-foreground font-display tracking-wider">
-                    Starting from
+                    <LocalText text={"Starting from"}/>
                   </span>
                 )}
                 <div className="flex items-baseline gap-1">
@@ -126,7 +127,7 @@ const PricingCards = () => {
                     className="flex items-center gap-2.5 text-sm text-foreground"
                   >
                     <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />
-                    <span>{feature}</span>
+                    <span><LocalText text={feature}/></span>
                   </div>
                 ))}
               </div>
@@ -142,7 +143,7 @@ const PricingCards = () => {
                     : 'glass-card text-primary border border-primary/30 hover:border-primary/60'
                 }`}
               >
-                Get Started
+                <LocalText text={"Get Started"}/>
               </a>
             </motion.div>
           ))}
@@ -157,14 +158,14 @@ const PricingCards = () => {
           className="text-center mt-10"
         >
           <p className="text-sm text-muted-foreground">
-            Need something custom?{' '}
+            <LocalText text={"Need something custom?"}/>{' '}
             <a
               href="https://wa.me/8801629580476?text=Hi%20Ahmed!%20I%20need%20a%20custom%20quote%20for%20my%20project."
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary font-semibold hover:underline"
             >
-              Request a tailored quote →
+              <LocalText text={"Request a tailored quote →"}/>
             </a>
           </p>
         </motion.div>
