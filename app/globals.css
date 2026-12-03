@@ -397,14 +397,7 @@ html.lenis, html.lenis body { height: auto; }
   .grain-overlay { animation: none; }
 }
 
-/* ─── Custom cursor: hide default ────────────────────────── */
-/* Applied only on devices that support custom cursor */
-@media (pointer: fine) {
-  *, *::before, *::after { cursor: none !important; }
-  /* Restore cursor inside iframes and external embeds */
-  iframe { cursor: auto !important; }
-}
-
+/* Native pointer stays visible on every device. */
 /* ─── Scrollbar hide utility ─────────────────────────────── */
 .scrollbar-none {
   scrollbar-width: none;
@@ -431,3 +424,16 @@ body { font-size: 1.125rem; }
 .glass-card { border-radius: 1.15rem; background: linear-gradient(145deg,rgba(32,24,43,.78),rgba(15,12,22,.88)); border: 1px solid rgba(213,192,242,.15); box-shadow: 0 12px 35px rgba(0,0,0,.20), inset 0 1px rgba(255,255,255,.035); }
 .cinematic-btn-primary,.cinematic-btn-glass { min-height: 46px; }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {.glass-card { transition: border-color .35s, box-shadow .35s; }.glass-card:hover{border-color:rgba(213,192,242,.36);box-shadow:0 18px 45px rgba(0,0,0,.32);}}
+
+/* V3: responsive, restrained interactive surfaces */
+:focus-visible { outline: 2px solid hsl(var(--primary)); outline-offset: 5px; }
+body { overflow-x: clip; }
+.sv-live-surface { position:absolute; inset:0; pointer-events:none; overflow:hidden; background:radial-gradient(ellipse at 75% 25%,#392448 0%,transparent 55%),radial-gradient(ellipse at 10% 85%,#1a223b 0%,transparent 50%),#100d15; }
+.sv-live-surface::after { content:"";position:absolute;inset:-10%;background:conic-gradient(from 100deg at 65% 40%,transparent 0%,rgba(194,150,240,.13) 12%,transparent 24%,transparent 80%,rgba(120,160,220,.09) 95%,transparent);animation:sv-light 18s ease-in-out infinite alternate; }
+@keyframes sv-light { from{transform:translate3d(-3%,0,0) rotate(-8deg)}to{transform:translate3d(3%,2%,0) rotate(8deg)} }
+.sv-showcase { position:relative; isolation:isolate; }
+.sv-work-art { aspect-ratio:16/10;overflow:hidden;border-radius:1.25rem;border:1px solid rgba(255,255,255,.15);background:#15111c;box-shadow:0 28px 70px #0008; }
+.sv-work-art img { width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1); }
+@media(hover:hover) and (pointer:fine) { .sv-work-art:hover img {transform:scale(1.045)} }
+@media(max-width:640px) {.glass-card{backdrop-filter:none;-webkit-backdrop-filter:none}.grain-overlay{display:none}.cinematic-btn-primary,.cinematic-btn-glass{padding-inline:1.15rem}.sv-live-surface::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.sv-live-surface::after{animation:none}.sv-work-art img{transition:none}}
