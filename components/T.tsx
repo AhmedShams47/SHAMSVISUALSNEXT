@@ -9,5 +9,5 @@ import { useLanguage } from '@/lib/language-context';
  */
 export default function T({ k }: { k: string }) {
   const { t } = useLanguage();
-  return <>{t(k)}</>;
+  return <>{t(k).replace(/\s+[—–]\s+/g, ' · ')}</>;
 }
