@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, ArrowLeft, Check } from 'lucide-react';
+import LivingScene from '@/components/LivingScene';
 import { Reveal } from '@/components/motion/Reveal';
 import { projects } from '@/lib/projects-data';
 import { SITE } from '@/lib/site';
@@ -58,13 +59,13 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
     <article className="pb-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="pt-32 pb-10 px-6">
-        <div className="max-w-5xl mx-auto">
+      <header className="relative isolate overflow-hidden pt-32 pb-16 px-6"><LivingScene scene="case" image={project.image.src} />
+        <div className="relative z-10 max-w-5xl mx-auto">
           <nav aria-label="Breadcrumb" className="mb-8 text-xs font-display tracking-[0.2em] uppercase text-muted-foreground">
             <Link href="/projects" className="inline-flex items-center gap-2 hover:text-primary transition-colors" data-cursor="hover"><ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" /> All projects</Link>
           </nav>
           <Reveal trigger="hero">
-            <p className="text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-4">{project.industry} · Self-directed build</p>
+            <p className="text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-4">{project.industry} · Independent concept</p>
             <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-[0.95] mb-6">{project.title}</h1>
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">{project.caseStudy.solution}</p>
           </Reveal>
@@ -86,7 +87,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           <Reveal>
             <dl className="glass-card p-6 rounded-2xl space-y-5 text-sm lg:sticky lg:top-28">
               <div><dt className={label}>Built for</dt><dd className="text-foreground">{project.caseStudy.clientType}</dd></div>
-              <div><dt className={label}>Type</dt><dd className="text-foreground">Self-directed capability build — not a client commission</dd></div>
+              <div><dt className={label}>Type</dt><dd className="text-foreground">Independent concept project, not a client commission</dd></div>
               <div><dt className={label}>My role</dt><dd className="text-foreground">Design and development</dd></div>
               <div><dt className={label}>Live demo</dt><dd><a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">{project.demoUrl.replace('https://', '')}</a></dd></div>
             </dl>
