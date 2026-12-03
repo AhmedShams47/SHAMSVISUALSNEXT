@@ -3,9 +3,9 @@ import { ArrowUpRight, Palette, Share2, Globe, Sparkles } from 'lucide-react';
 import { Reveal, FadeIn } from '@/components/motion/Reveal';
 import T from '@/components/T';
 import LivingScene from '@/components/LivingScene';
-import VideoSectionDivider from '@/components/VideoSectionDivider';
 import CinematicScrollSection from '@/components/CinematicScrollSection';
-import CanvasScrubber from '@/components/CanvasScrubber';
+import Image from 'next/image';
+import { projects } from '@/lib/projects-data';
 import LazyVideo from '@/components/LazyVideo';
 import { SITE } from '@/lib/site';
 
@@ -29,15 +29,11 @@ export default function HomePage() {
       <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-28 overflow-hidden" aria-label="Introduction">
         <LivingScene scene="dragon" />
 
-        <FadeIn trigger="hero" delay={0.3} className="hidden sm:block absolute right-[8%] top-[24%] -translate-y-1/2 z-[2] pointer-events-none" style={{ mixBlendMode: 'screen' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/v-logo.webp" alt="" aria-hidden="true" width={384} height={384} className="w-24 h-24 sm:w-32 sm:h-32 md:w-44 md:h-44 object-contain select-none opacity-90" />
-        </FadeIn>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto">
           <Reveal trigger="hero" delay={0.08}>
             <div className="flex items-center gap-3 mb-7">
-              <div className="h-px w-10 bg-primary/60" />
+              <img src="/images/v-logo.webp" alt="" width={42} height={42} className="w-10 h-10 object-contain" />
               <p className="text-primary text-[0.6rem] font-display tracking-[0.35em] sm:tracking-[0.55em] uppercase">Ahmed Shams · Shams Visuals</p>
             </div>
           </Reveal>
@@ -64,17 +60,16 @@ export default function HomePage() {
         </div>
 
         <FadeIn trigger="hero" delay={0.7} className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-2 opacity-50 pointer-events-none">
-          <span className="text-[0.55rem] text-muted-foreground font-display tracking-[0.5em] uppercase">Scroll</span>
+          <span className="text-[0.55rem] text-muted-foreground font-display tracking-[0.5em] uppercase"><T k="v3.scroll"/></span>
           <div className="w-px h-10 bg-gradient-to-b from-primary/70 to-transparent" />
         </FadeIn>
       </section>
 
       <section className="relative isolate min-h-[70svh] flex items-end px-6 md:px-20 py-20 overflow-hidden" aria-label="Creative motion">
-        <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop rootMargin="100px" pauseWhenHidden className="absolute inset-0 w-full h-full" />
+        <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop={false} rootMargin="0px" playbackRate={0.85} pauseWhenHidden className="absolute inset-0 w-full h-full" />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent pointer-events-none" />
-        <div className="relative z-10 max-w-3xl"><p className="text-xs tracking-[.35em] uppercase text-primary mb-4">Visual Verse / Motion studies</p><h2 className="font-display text-4xl md:text-6xl text-white mb-5">Every frame has a purpose.</h2><p className="max-w-lg text-lg text-white/80">I explore the space between film, visual identity and interactive development. The movement you see here is part of my creative practice, not a decorative template.</p></div>
+        <div className="relative z-10 max-w-3xl"><p className="text-xs tracking-[.35em] uppercase text-primary mb-4"><T k="v3.motion.kicker"/></p><h2 className="font-display text-4xl md:text-6xl text-white mb-5"><T k="v3.motion.title"/></h2><p className="max-w-lg text-lg text-white/80"><T k="v3.motion.desc"/></p></div>
       </section>
-      <VideoSectionDivider />
       <CinematicScrollSection />
 
       <section className="py-24 sm:py-28 px-6" aria-labelledby="disciplines">
@@ -100,25 +95,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CanvasScrubber frameCount={60} framePath="/frames/cinematic-square/frame" frameExt="jpg" poster="/images/poster-square.jpg" scrubHeight="240vh" aspectRatio={1} loadingText>
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center, transparent 25%, hsl(240 35% 3% / 0.8) 100%)' }} />
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, hsl(240 35% 3% / 0.6) 0%, transparent 30%, transparent 68%, hsl(240 35% 3% / 0.95) 100%)' }} />
-        <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-10 md:p-16">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="h-px w-8 bg-indigo-400/50" />
-            <p className="text-indigo-300/80 text-[0.55rem] font-display tracking-[0.6em] uppercase">Chapter 03 / The Work</p>
-          </div>
-          <h2 className="font-display font-bold text-white leading-[0.9] mb-4" style={{ fontSize: 'clamp(2rem, 5vw, 4.5rem)' }}>
-            Thirteen builds.<br />
-            <span className="bg-clip-text text-transparent" style={{ backgroundImage: 'linear-gradient(135deg, #818cf8 0%, #a5b4fc 50%, #c7d2fe 100%)' }}>One standard.</span>
-          </h2>
-          <p className="text-white/70 text-sm max-w-sm mb-5">Self-directed projects across nine industries, each built to show how I design and ship.</p>
-          <Link href="/projects" className="cinematic-btn-glass inline-flex" data-cursor="hover">Browse the projects <ArrowUpRight className="w-4 h-4 ml-1.5" aria-hidden="true" /></Link>
+      <section className="sv-showcase py-24 px-6 md:px-14" aria-labelledby="selected-work">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="mb-14"><p className="text-primary text-xs tracking-widest uppercase"><T k="v3.work.kicker"/></p><h2 id="selected-work" className="font-display text-4xl md:text-6xl mt-4"><T k="v3.work.title"/></h2><p className="text-muted-foreground mt-4 max-w-lg"><T k="v3.work.desc"/></p></Reveal>
+          {projects.slice(0, 5).map((project, i) => (
+            <article key={project.id} className="grid gap-6 md:gap-12 md:grid-cols-[1.5fr_1fr] items-center py-8 md:py-16 border-t border-white/10">
+              <Reveal className="sv-work-art"><Image src={project.image} alt={project.title} sizes="(max-width: 768px) 100vw, 60vw" /></Reveal>
+              <Reveal><p className="text-primary text-xs tracking-widest">{String(i+1).padStart(2,'0')} / {project.industry}</p><h3 className="font-display text-2xl md:text-4xl mt-4 mb-6">{project.title}</h3><Link href={'/projects/'+project.id} className="cinematic-btn-glass"><T k="v3.work.case"/> <ArrowUpRight className="w-4 h-4 ml-2"/></Link></Reveal>
+            </article>
+          ))}
+          <Link href="/projects" className="cinematic-btn-primary mt-8"><T k="hero.viewProjects"/> <ArrowUpRight className="w-4 h-4 ml-2"/></Link>
         </div>
-      </CanvasScrubber>
+      </section>
 
       <section className="relative py-24 sm:py-28 overflow-hidden" aria-labelledby="services">
-        <LazyVideo mp4Src="/videos/cyberpunk.mp4" poster="/images/poster-cyberpunk.jpg" loop rootMargin="400px" pauseWhenHidden objectFit="cover" playbackRate={0.7} videoFilter="brightness(0.28) saturate(1.4) hue-rotate(-20deg)" className="absolute inset-0 w-full h-full" />
+        <div className="sv-live-surface" aria-hidden="true" />
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(to right, hsl(270 12% 4% / 0.85) 0%, hsl(270 12% 4% / 0.4) 50%, transparent 100%)' }} />
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, hsl(270 12% 4% / 0.6) 0%, transparent 25%, transparent 70%, hsl(270 12% 4% / 0.9) 100%)' }} />
         <div className="relative z-10 max-w-5xl mx-auto px-6">
