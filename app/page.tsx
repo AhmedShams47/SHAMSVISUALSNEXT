@@ -28,7 +28,7 @@ export default function HomePage() {
     <>
       <DragonIntro />
       <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
-        <LivingScene scene="dragon" image="/frames/cinematic-square/frame-001.jpg" />
+        <LivingScene scene="dragon" image="/images/poster-square.jpg" />
 
 
         <div className="relative z-10 w-full max-w-7xl mx-auto">
