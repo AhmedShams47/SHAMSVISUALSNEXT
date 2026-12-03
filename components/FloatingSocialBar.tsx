@@ -47,12 +47,12 @@ const FloatingSocialBar = () => (
         transition={{ duration: 0.4, delay: 1.2 + i * 0.1, ease: 'easeOut' }}
         whileHover={{ scale: 1.12, y: -2 }}
         whileTap={{ scale: 0.95 }}
-        className={`p-2.5 sm:p-3 rounded-2xl text-white bg-gradient-to-br ${s.gradient} shadow-lg ${s.shadow} hover:shadow-xl transition-shadow duration-300 relative group`}
+        className="sv-social-glass relative group"
       >
         <s.icon className="w-4 h-4 sm:w-5 sm:h-5" />
 
         {/* Tooltip */}
-        <span className="absolute right-full mr-3 px-3 py-1.5 text-xs font-display font-medium bg-[hsl(270_12%_8%)] text-foreground rounded-xl opacity-0 pointer-events-none translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-250 whitespace-nowrap border border-white/8 shadow-xl hidden sm:block">
+        <span className="absolute right-full top-1/2 -translate-y-1/2 mr-3 px-3 py-1.5 text-xs font-display font-medium bg-[#21152e] text-foreground rounded-xl opacity-0 pointer-events-none translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-250 whitespace-nowrap border border-white/8 shadow-xl hidden sm:block">
           {s.label}
         </span>
       </motion.a>
