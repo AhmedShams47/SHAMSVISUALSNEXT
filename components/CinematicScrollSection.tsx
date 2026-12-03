@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useTransform, useSpring } from 'framer-motion';
+import T from '@/components/T';
 import CanvasScrubber from '@/components/CanvasScrubber';
 
 /**
@@ -59,7 +59,7 @@ const CinematicScrollSection = () => {
         <div className="flex items-center gap-3 mb-6">
           <div className="h-px w-8 bg-sky-400/50" />
           <span className="text-sky-400/70 text-[0.55rem] font-display tracking-[0.6em] uppercase">
-            Chapter 02 — The Vision
+            <T k="v3.vision.kicker"/>
           </span>
         </div>
 
@@ -68,7 +68,7 @@ const CinematicScrollSection = () => {
           className="font-display font-bold leading-[0.88] tracking-tight text-white mb-6"
           style={{ fontSize: 'clamp(2.6rem, 6vw, 6rem)' }}
         >
-          Where Craft
+          <T k="v3.vision.title1"/>
           <br />
           <span
             className="bg-clip-text text-transparent"
@@ -77,12 +77,12 @@ const CinematicScrollSection = () => {
                 'linear-gradient(135deg, hsl(200 80% 72%) 0%, hsl(220 85% 68%) 40%, hsl(258 78% 72%) 100%)',
             }}
           >
-            Meets Vision.
+            <T k="v3.vision.title2"/>
           </span>
         </h2>
 
         <p className="text-white/50 text-sm md:text-base leading-relaxed max-w-xs">
-          Scroll to reveal the cinematic universe behind every Shams Visuals creation.
+          <T k="v3.vision.desc"/>
         </p>
       </div>
     </CanvasScrubber>
