@@ -1,3 +1,4 @@
+import LocalText from '@/components/LocalText';
 import LivingScene from '@/components/LivingScene';
 import { projects } from '@/lib/projects-data';
 
@@ -15,17 +16,17 @@ export default function ProjectHero() {
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 30%, transparent 20%, hsl(270 12% 4% / 0.78) 75%)' }} />
 
       <div className="max-w-5xl mx-auto text-center relative z-10">
-        <p className="hero-fade text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-8">Portfolio</p>
+        <p className="hero-fade text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-8"><LocalText text={"Portfolio"}/></p>
         <h1 id="projects-title" className="hero-rise font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-[0.95] tracking-tight" style={{ animationDelay: '0.08s' }}>
-          Selected works &amp; <span className="prime-text prime-glow">case studies</span>
+          <LocalText text="Selected works &"/> <span className="prime-text prime-glow"><LocalText text={"case studies"}/></span>
         </h1>
         <p className="hero-rise text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed" style={{ animationDelay: '0.18s' }}>
-          I design and develop independent digital concepts to explore how different businesses can communicate, present products and turn interest into action. Explore the individual case studies to see the brief, design decisions and features behind each build.
+          <LocalText text={"I design and develop independent digital concepts to explore how different businesses can communicate, present products and turn interest into action. Explore the individual case studies to see the brief, design decisions and features behind each build."}/>
         </p>
         <dl className="hero-rise flex flex-wrap justify-center gap-8 sm:gap-12 md:gap-20 mt-10" style={{ animationDelay: '0.28s' }}>
           {stats.map((s) => (
             <div key={s.label} className="text-center flex flex-col-reverse">
-              <dt className="text-xs text-muted-foreground font-display tracking-[0.18em] uppercase mt-1">{s.label}</dt>
+              <dt className="text-xs text-muted-foreground font-display tracking-[0.18em] uppercase mt-1"><LocalText text={s.label}/></dt>
               <dd className="font-display text-4xl md:text-5xl font-bold prime-text">{s.value}</dd>
             </div>
           ))}
