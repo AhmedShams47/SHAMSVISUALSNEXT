@@ -1,4 +1,5 @@
 'use client';
+import LocalText from '@/components/LocalText';
 
 import { useState, useMemo } from 'react';
 import IndustryFilter from './IndustryFilter';
@@ -13,7 +14,7 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
     <section className="py-16 px-6" aria-labelledby="all-projects">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
-          <h2 id="all-projects" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8">All <span className="text-primary">projects</span></h2>
+          <h2 id="all-projects" className="font-display text-2xl md:text-3xl font-bold text-foreground mb-8"><LocalText text={"All"}/> <span className="text-primary"><LocalText text={"projects"}/></span></h2>
           <IndustryFilter activeCategory={active} onCategoryChange={setActive} />
         </div>
         <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10 p-0">
