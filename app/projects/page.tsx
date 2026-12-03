@@ -1,5 +1,5 @@
 import ProjectHero from '@/components/projects/ProjectHero';
-import ProjectMarquee from '@/components/projects/ProjectMarquee';
+import ScrollShowcase from '@/components/ScrollShowcase';
 import ProjectsGrid from '@/components/projects/ProjectsGrid';
 import HowIBuild from '@/components/projects/HowIBuild';
 import ProjectsCTA from '@/components/projects/ProjectsCTA';
@@ -15,7 +15,7 @@ export default function ProjectsPage() {
   return (
     <>
       <ProjectHero />
-      <ProjectMarquee />
+      <ScrollShowcase />
       <ProjectsGrid projects={projects} />
       <HowIBuild />
       <ProjectsCTA />
