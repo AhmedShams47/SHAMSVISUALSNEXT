@@ -6,6 +6,7 @@ export const translations: Record<string, Entry> = {
   'location.kicker': { en: 'Based in Bangladesh', bn: 'বাংলাদেশ থেকে কাজ করি' },
   'location.title': { en: 'Rooted in Dhaka. Connected everywhere.', bn: 'ঢাকায় অবস্থান। বিশ্বজুড়ে সংযোগ।' },
   'location.desc': { en: 'Independent creative work from Dhaka, available for remote projects.', bn: 'ঢাকা থেকে স্বাধীন সৃজনশীল কাজ, দূরবর্তী প্রজেক্টের জন্যও প্রস্তুত।' },
+  'location.approx': { en: 'Nearby area shown; exact building pin is not yet verified.', bn: 'আশপাশের এলাকা দেখানো হয়েছে; ভবনের সঠিক পিন এখনো যাচাই করা হয়নি।' },
   'location.open': { en: 'Explore the map', bn: 'ম্যাপ দেখুন' },
   'nav.home': { en: 'Home', bn: 'হোম' },
   'nav.about': { en: 'About', bn: 'পরিচিতি' },
