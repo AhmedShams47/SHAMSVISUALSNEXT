@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import LazyVideo from '@/components/LazyVideo';
 import styles from './LivingScene.module.css';
 
 type Scene = 'dragon' | 'portrait' | 'gallery' | 'studio' | 'contact' | 'case';
@@ -43,13 +42,12 @@ export default function LivingScene({ scene, poster, image }: { scene: Scene; po
     parent?.addEventListener('pointerleave',reset);
     return () => {observer.disconnect();media.removeEventListener('change',update);parent?.removeEventListener('pointermove',move);parent?.removeEventListener('pointerleave',reset);cancelAnimationFrame(frame);};
   },[]);
-  const [video, fallback] = scenes[scene];
+  const [, fallback] = scenes[scene];
   return (
     <div ref={root} aria-hidden="true" className={`${styles.scene} ${styles[scene]}`} data-active={enabled && visible ? 'true' : 'false'}>
       <div className={styles.media}>
         {image && <img src={image} alt="" className={styles.art} />}
         {!image && <img src={poster || fallback} alt="" className={styles.art} fetchPriority={scene === 'dragon' ? 'high' : 'auto'} />}
-        {enabled && !image && <LazyVideo mp4Src={video} poster={poster || fallback} rootMargin="0px" loop pauseWhenHidden playbackRate={0.85} className="absolute inset-0 w-full h-full" />}
       </div>
       <div className={styles.space}><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.glint}/></div>
       <div className={styles.shade}/>
