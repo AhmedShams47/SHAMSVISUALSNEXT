@@ -3,6 +3,7 @@ import { ArrowUpRight, Palette, Share2, Globe, Sparkles } from 'lucide-react';
 import { Reveal, FadeIn } from '@/components/motion/Reveal';
 import T from '@/components/T';
 import LivingScene from '@/components/LivingScene';
+import DragonIntro from '@/components/DragonIntro';
 import CinematicScrollSection from '@/components/CinematicScrollSection';
 import ScrollShowcase from '@/components/ScrollShowcase';
 import LazyVideo from '@/components/LazyVideo';
@@ -25,6 +26,7 @@ const services = ['web', 'ui', 'brand', 'motion'];
 export default function HomePage() {
   return (
     <>
+      <DragonIntro />
       <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
         <LivingScene scene="dragon" />
 
