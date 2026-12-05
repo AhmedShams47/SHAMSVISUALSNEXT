@@ -91,8 +91,8 @@ export default function CanvasScrubber({
       }
       if (best < 0 || best === drawn) return;
       const img = frames[best]!;
-      if (!sized) { canvas.width = img.naturalWidth; canvas.height = img.naturalHeight; sized = true; }
-      ctx.drawImage(img, 0, 0);
+      if (!sized) { const scale = Math.min(1, (lowEnd ? 1024 : 1920) / img.naturalWidth); canvas.width = Math.round(img.naturalWidth * scale); canvas.height = Math.round(img.naturalHeight * scale); sized = true; }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       drawn = best;
     };
 
@@ -159,7 +159,7 @@ export default function CanvasScrubber({
       <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
         {!isReady && poster && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={poster} alt="" aria-hidden="true" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+          <img src={poster} alt="" aria-hidden="true" fetchPriority="high" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
         )}
         <canvas
           ref={canvasRef}

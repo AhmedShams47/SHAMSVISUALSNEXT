@@ -33,20 +33,20 @@ export default function Navbar() {
       className="nav-enter fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 py-3 sm:py-4"
       aria-label="Primary"
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
-        <Link href="/" aria-label="Shams Visuals — home" className="px-3 sm:px-4 py-2 sm:py-2.5 flex items-center gap-3 rounded-2xl group shrink-0" style={pill}>
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-nowrap">
+        <Link href="/" aria-label="Shams Visuals — home" className="px-1.5 sm:px-4 py-2 sm:py-2.5 flex items-center gap-3 rounded-2xl group shrink-0" style={pill}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={shamsLogoNav.src} alt="" width={40} height={40} className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-cover border border-primary/20" />
           <span className="font-display text-sm font-semibold tracking-[0.15em] text-foreground hidden sm:block group-hover:text-primary transition-colors duration-300">SHAMS VISUALS</span>
         </Link>
 
-        <div className="order-3 sm:order-none w-full sm:w-auto justify-center px-1 sm:px-3 py-1.5 sm:py-2.5 flex items-center gap-0 sm:gap-0.5 rounded-2xl min-w-0" style={pill}>
+        <div className="flex-1 sm:flex-none justify-center px-1 sm:px-3 py-1.5 sm:py-2.5 flex items-center gap-0 sm:gap-0.5 rounded-2xl min-w-0" style={pill}>
           {navItems.map((item) => (
             <Link
               key={item.key}
               href={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={`relative px-2.5 sm:px-5 py-3 text-[13px] sm:text-sm font-semibold rounded-xl whitespace-nowrap transition-colors duration-300  ${isActive(item.path) ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`${item.hideOnMobile ? "hidden sm:block" : ""} relative px-1.5 sm:px-5 py-3 text-[13px] sm:text-sm font-semibold rounded-xl whitespace-nowrap transition-colors duration-300  ${isActive(item.path) ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
             >
               {isActive(item.path) && (
                 <motion.div layoutId="navbar-active" className="absolute inset-0 rounded-xl" style={{ background: 'linear-gradient(145deg, rgba(107,65,155,.9), rgba(48,24,73,.9))', boxShadow: '0 0 20px hsl(var(--prime) / 0.3)' }} transition={{ type: 'spring', stiffness: 380, damping: 28 }} />

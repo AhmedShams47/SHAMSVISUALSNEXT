@@ -479,3 +479,10 @@ main h1, main h2, main h3 { text-shadow: 0 2px 1px #160a20, 0 6px 16px #07030b80
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .cinematic-btn-glass:hover, .cinematic-btn-primary:hover { transform: perspective(500px) translateY(-3px) rotateX(4deg); }
 }
+@media (max-width: 639px) {
+  nav.nav-enter {
+    animation: none;
+    padding-top: max(4px, env(safe-area-inset-top));
+    padding-inline: max(6px, env(safe-area-inset-left)) max(6px, env(safe-area-inset-right));
+  }
+}

@@ -1,3 +1,4 @@
+import CinematicScrollSection from '@/components/CinematicScrollSection';
 import Link from 'next/link';
 import { ArrowUpRight, Palette, Share2, Globe, Sparkles } from 'lucide-react';
 import { Reveal, FadeIn } from '@/components/motion/Reveal';
@@ -23,8 +24,9 @@ const services = ['web', 'ui', 'brand', 'motion'];
 export default function HomePage() {
   return (
     <>
-      <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
-        <LivingScene scene="dragon" image="/images/portrait-home.webp" />
+      <CinematicScrollSection>
+      <section className="relative isolate h-full flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
 
 
         <div className="relative z-10 w-full max-w-7xl mx-auto">
@@ -61,6 +63,7 @@ export default function HomePage() {
           <div className="w-px h-10 bg-gradient-to-b from-primary/70 to-transparent" />
         </FadeIn>
       </section>
+      </CinematicScrollSection>
 
 
       <section className="py-24 sm:py-28 px-6" aria-labelledby="disciplines">

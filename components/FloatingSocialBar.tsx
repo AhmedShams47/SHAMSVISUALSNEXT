@@ -32,7 +32,7 @@ const FloatingSocialBar = () => (
     initial={{ opacity: 0, x: 24 }}
     animate={{ opacity: 1, x: 0 }}
     transition={{ duration: 0.6, delay: 1.2, ease: 'easeOut' }}
-    className="fixed bottom-5 right-4 sm:bottom-7 sm:right-6 z-40 flex flex-col gap-2.5"
+    className="fixed bottom-5 right-4 sm:bottom-7 sm:right-6 z-40 hidden md:flex flex-col gap-2.5"
   >
     {socials.map((s, i) => (
       <motion.a
