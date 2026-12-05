@@ -445,16 +445,7 @@ main p.text-sm{font-size:clamp(.95rem,1.2vw,1.05rem);line-height:1.7}main p.text
 .cinematic-btn-primary,.cinematic-btn-glass,.sv-social-glass{border:1px solid rgba(196,153,239,.32);background:linear-gradient(145deg,rgba(88,48,123,.80),rgba(20,13,32,.92));box-shadow:0 9px 26px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(14px);color:#f5ecff;font-weight:600;letter-spacing:.02em}.cinematic-btn-glass,.sv-social-glass{background:linear-gradient(145deg,rgba(60,41,83,.77),rgba(13,10,21,.91))}.sv-social-glass{display:grid;place-items:center;min-width:44px;min-height:44px;border-radius:14px}.sv-social-glass:hover{border-color:#b78ce2;box-shadow:0 8px 25px rgba(110,62,165,.4)}
 @media(max-width:640px){main p.text-xs{font-size:.82rem}main p.text-sm{font-size:.95rem}.cinematic-btn-primary,.cinematic-btn-glass{font-size:.9rem;min-height:48px}.sv-social-glass{backdrop-filter:none}}
 
-.sv-dragon-intro{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;background:#10091a;display:grid;place-items:center;animation:sv-intro-out .5s ease both}
-.sv-dragon-intro img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65;animation:sv-intro-zoom .5s ease-out both}
-.sv-dragon-intro div{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent,#08050ee0);mix-blend-mode:multiply}
-.sv-dragon-intro span{position:relative;color:#fff;font-family:var(--font-cinzel),serif;font-size:clamp(1rem,4vw,3rem);letter-spacing:.18em;font-weight:700;text-shadow:0 0 25px #c397ff}
-@keyframes sv-intro-out{0%,35%{opacity:1}100%{opacity:0}}@keyframes sv-intro-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.sv-dragon-intro{display:none}}
 
-/* Short roar reveal: never delay the actual page or intercept interactions. */
-.sv-dragon-intro img,.sv-dragon-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;animation:sv-intro-zoom .5s ease-out both;opacity:.85}.sv-dragon-intro video{opacity:1}.sv-dragon-intro div{background:radial-gradient(ellipse at center,transparent 25%,rgba(9,5,17,.75));mix-blend-mode:normal}.sv-dragon-intro span{align-self:end;margin-bottom:clamp(2rem,8vh,5rem)}
-@media(min-width:900px){.sv-dragon-intro img,.sv-dragon-intro video{object-fit:contain;background:#0b0712}}
 @media(max-width:640px){main h1{overflow-wrap:normal}nav a{touch-action:manipulation}}
 
 /* V5 editorial contrast: keep the existing mobile and showcase layout. */
@@ -465,3 +456,26 @@ main h1,main h2{font-weight:750}main h3{font-weight:700}main p{font-weight:500}m
 .sv-light-badge{position:relative;display:flex;align-items:center;gap:.55rem;padding:.5rem .85rem;border:1px solid rgba(196,153,239,.32);border-radius:999px;background:linear-gradient(125deg,rgba(98,63,138,.28),rgba(12,9,20,.82));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 25px rgba(151,94,217,.12);max-width:100%}.sv-light-badge p{margin:0;line-height:1.45}.sv-badge-spark{color:#e2c5ff;font-size:1.1rem;text-shadow:0 0 12px #bf8dff;flex-shrink:0}
 @media(prefers-reduced-motion:no-preference){.sv-badge-spark{animation:sv-badge-light 4s ease-in-out infinite}@keyframes sv-badge-light{0%,100%{opacity:.75}50%{opacity:1;text-shadow:0 0 18px #dfb9ff}}}
 @media(max-width:640px){.sv-light-badge{padding:.35rem .6rem;gap:.4rem}.sv-light-badge p{font-size:.68rem}}
+.brand-intro[open] {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: #09050f;
+}
+.brand-intro::backdrop { background: #09050f; }
+.brand-intro video { width: 100%; height: 100%; object-fit: contain; }
+.brand-intro button { position: absolute; right: max(1.5rem, env(safe-area-inset-right)); bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+.glass-card, .cinematic-btn-glass, .cinematic-btn-primary {
+  box-shadow: inset 0 1px 0 #f3deff47, inset 0 -1px 0 #10071b99, 0 4px 0 #120a1c, 0 14px 34px #04020766;
+}
+.cinematic-btn-glass, .cinematic-btn-primary { min-height: 44px; text-shadow: 0 1px 2px #1a092a88; }
+main h1, main h2, main h3 { text-shadow: 0 2px 1px #160a20, 0 6px 16px #07030b80; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cinematic-btn-glass:hover, .cinematic-btn-primary:hover { transform: perspective(500px) translateY(-3px) rotateX(4deg); }
+}

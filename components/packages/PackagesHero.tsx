@@ -7,7 +7,7 @@ import { Shield } from 'lucide-react';
 export default function PackagesHero() {
   return (
     <section className="pt-40 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6 relative isolate overflow-hidden min-h-[65svh] flex flex-col justify-center" aria-labelledby="packages-title">
-      <LivingScene scene="studio" />
+      <LivingScene scene="studio" image="/images/portrait-packages.webp" />
       <SpatialLight />
       <div className="absolute top-20 right-1/4 w-96 h-96 rounded-full pointer-events-none" style={{ background: 'radial-gradient(circle, hsl(280 85% 50% / 0.08) 0%, transparent 70%)' }} />
 

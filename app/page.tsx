@@ -3,7 +3,6 @@ import { ArrowUpRight, Palette, Share2, Globe, Sparkles } from 'lucide-react';
 import { Reveal, FadeIn } from '@/components/motion/Reveal';
 import T from '@/components/T';
 import LivingScene from '@/components/LivingScene';
-import CinematicScrollSection from '@/components/CinematicScrollSection';
 import ScrollShowcase from '@/components/ScrollShowcase';
 import { SITE } from '@/lib/site';
 
@@ -25,7 +24,7 @@ export default function HomePage() {
   return (
     <>
       <section className="relative isolate min-h-[100svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
-        <LivingScene scene="dragon" image="/images/poster-square.jpg" />
+        <LivingScene scene="dragon" image="/images/portrait-home.webp" />
 
 
         <div className="relative z-10 w-full max-w-7xl mx-auto">
@@ -63,7 +62,6 @@ export default function HomePage() {
         </FadeIn>
       </section>
 
-      <CinematicScrollSection />
 
       <section className="py-24 sm:py-28 px-6" aria-labelledby="disciplines">
         <div className="max-w-5xl mx-auto">
@@ -116,6 +114,7 @@ export default function HomePage() {
 
       <section className="py-24 sm:py-28 px-6 relative overflow-hidden" aria-labelledby="contact-cta">
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 100%, hsl(280 85% 28% / 0.18) 0%, transparent 70%)' }} />
+        <LivingScene scene="contact" image="/images/dragon-face.jpg" />
         <div className="max-w-4xl mx-auto relative z-10">
           <Reveal className="glass-card p-10 sm:p-12 md:p-16 rounded-3xl text-center">
             <p className="text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-6"><T k="cta.kicker" /></p>

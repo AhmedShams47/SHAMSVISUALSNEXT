@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Toaster as Sonner } from '@/components/ui/sonner';
 import { LanguageProvider } from '@/lib/language-context';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
+import DragonIntro from '@/components/DragonIntro';
 import GrainOverlay from '@/components/GrainOverlay';
 import ScrollProgressBar from '@/components/ScrollProgressBar';
 
@@ -14,6 +15,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
   return (
     <LanguageProvider>
       <TooltipProvider>
+        <DragonIntro />
         <GrainOverlay />
         <ScrollProgressBar />
         <Toaster />

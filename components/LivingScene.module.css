@@ -41,3 +41,9 @@
 
 /* V5: one living eye, desktop scroll-controlled camera; keep mobile framing. */
 @media(min-width:768px) and (prefers-reduced-motion:no-preference){.dragon .media{transform:translate3d(calc(var(--sx)*-8px),calc(var(--sy)*-6px),0) scale(var(--eye-zoom,1));transform-origin:64% 48%;transition:transform .12s linear;opacity:var(--eye-alpha,1)}.dragon .media .art{filter:blur(var(--eye-blur,0px));transition:filter .12s linear}.dragon .media{will-change:transform;}}
+.dragon .media .art { object-fit: contain; object-position: 76% center; }
+.portrait .media .art, .gallery .media .art { object-position: 85% center; }
+@media (max-width: 767px) {
+  .dragon .media .art { object-position: center top; height: 75%; }
+  .portrait .media .art, .gallery .media .art { object-position: center top; }
+}

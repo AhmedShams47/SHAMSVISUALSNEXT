@@ -1,3 +1,4 @@
+import CinematicScrollSection from '@/components/CinematicScrollSection';
 import ProjectHero from '@/components/projects/ProjectHero';
 import ProjectStage from '@/components/projects/ProjectStage';
 import ProjectsGrid from '@/components/projects/ProjectsGrid';
@@ -16,6 +17,12 @@ export default function ProjectsPage() {
     <>
       <ProjectHero />
       <ProjectStage />
+      <CinematicScrollSection />
+      <figure className="mx-auto max-w-5xl px-5 py-12">
+        <video className="glass-card aspect-video w-full rounded-3xl bg-black" controls
+          playsInline preload="none" poster="/images/poster-cyberpunk.jpg"
+          src="/videos/cyberpunk.mp4" aria-label="Cyberpunk motion study" />
+      </figure>
       <ProjectsGrid projects={projects} />
       <HowIBuild />
       <ProjectsCTA />

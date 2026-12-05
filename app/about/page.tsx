@@ -38,7 +38,7 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden min-h-[68svh] md:min-h-[78svh] flex items-end justify-center pt-40 pb-16 px-6"><LivingScene scene="portrait" image="/images/poster-hero.jpg" />
+      <section className="relative isolate overflow-hidden min-h-[68svh] md:min-h-[78svh] flex items-end justify-center pt-40 pb-16 px-6"><LivingScene scene="portrait" image="/images/portrait-about.webp" />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <Reveal trigger="hero">
             <p className="text-primary text-xs font-display tracking-[0.35em] mb-4 uppercase"><LocalText text={"About"}/></p>
@@ -66,7 +66,7 @@ export default function AboutPage() {
 
           <Reveal delay={0.1} className="w-full max-w-sm mx-auto lg:mx-0 lg:w-80 xl:w-96 flex-shrink-0">
             <div className="relative rounded-3xl overflow-hidden border border-white/8" style={{ aspectRatio: '9/16' }}>
-              <LazyVideo mp4Src="/videos/hero-loop.mp4" poster="/images/poster-hero.jpg" loop={false} rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
+              <LazyVideo mp4Src="/videos/particle-transition.mp4" poster="/images/portrait-about.webp" loop={false} rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                 <p className="font-display text-sm font-bold text-white">Visual Verse</p>
                 <p className="text-[0.65rem] text-white/60 tracking-[0.2em]"><LocalText text={"CREATIVE MOTION STUDY"}/></p>

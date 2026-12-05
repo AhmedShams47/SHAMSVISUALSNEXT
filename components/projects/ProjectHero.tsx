@@ -12,7 +12,7 @@ const stats = [
 export default function ProjectHero() {
   return (
     <section className="pt-40 sm:pt-32 pb-14 sm:pb-16 px-4 sm:px-6 relative isolate overflow-hidden min-h-[75svh] flex flex-col justify-center" aria-labelledby="projects-title">
-      <LivingScene scene="gallery" />
+      <LivingScene scene="gallery" image="/images/portrait-projects.webp" />
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse 80% 60% at 50% 30%, transparent 20%, hsl(270 12% 4% / 0.78) 75%)' }} />
 
       <div className="max-w-5xl mx-auto text-center relative z-10">
