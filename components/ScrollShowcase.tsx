@@ -1,9 +1,11 @@
 'use client';
 
+import { useSceneReducedMotion } from '@/hooks/use-scene-reduced-motion';
+
 import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import T from '@/components/T';
 import StonePassage from '@/components/StonePassage';
 import { projects, type Project } from '@/lib/projects-data';
@@ -21,7 +23,7 @@ function Preview({project,index,progress}:{project:Project;index:number;progress
 export default function ScrollShowcase(){
   const ref=useRef<HTMLElement>(null);
   const {scrollYProgress}=useScroll({target:ref,offset:['start start','end end']});
-  const reduced=useReducedMotion();
+  const reduced=useSceneReducedMotion();
   return <section ref={ref} aria-labelledby="selected-work" className="stone-track">
     <div className="stone-sticky">
       <div className="stone-halo"/>

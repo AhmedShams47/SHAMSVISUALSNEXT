@@ -1,7 +1,9 @@
 'use client';
 
+import { useSceneReducedMotion } from '@/hooks/use-scene-reduced-motion';
+
 import { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import StonePassage from '@/components/StonePassage';
@@ -28,7 +30,7 @@ const briefs = [
 
 function Chapter({project, index}: {project: Project; index: number}) {
   const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = useSceneReducedMotion();
   const {lang} = useLanguage();
   const bn = lang === 'bn';
   const {scrollYProgress} = useScroll({target:ref, offset:['start end','start start']});

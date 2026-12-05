@@ -1,6 +1,8 @@
 'use client';
 
-import { motion, type MotionValue, useReducedMotion, useTransform } from 'framer-motion';
+import { useSceneReducedMotion } from '@/hooks/use-scene-reduced-motion';
+
+import { motion, type MotionValue, useTransform } from 'framer-motion';
 import styles from './StonePassage.module.css';
 
 const stones = [
@@ -24,7 +26,7 @@ function Rock({i,progress,reduced}:{i:number; progress:MotionValue<number>; redu
 }
 
 export default function StonePassage({progress,dragon=false}:{progress:MotionValue<number>;dragon?:boolean}){
-  const reduced=!!useReducedMotion();
+  const reduced=!!useSceneReducedMotion();
   const drift=useTransform(progress,[0,1],['translateX(7%) scale(.82)','translateX(-6%) scale(1.14)']);
   return <div aria-hidden="true" className={styles.field}>
     {dragon && <motion.img className={styles.guardian} src="/images/dragon-face.jpg" alt="" loading="lazy" style={{transform:reduced?'none':drift}}/>}
