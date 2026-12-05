@@ -32,6 +32,9 @@ function Chapter({project, index}: {project: Project; index: number}) {
   const bn = lang === 'bn';
   const {scrollYProgress} = useScroll({target:ref, offset:['start end','start start']});
   const zoom = useTransform(scrollYProgress,[0,1],[1.16,1]);
+  const recoil = useTransform(scrollYProgress,[.15,.85],['0%','-110%']);
+  const lift = useTransform(scrollYProgress,[.15,.85],['0%','-80%']);
+  const twist = useTransform(scrollYProgress,[.15,.85],[0,19]);
   const split = useTransform(scrollYProgress,[0.15,.85],['0%','110%']);
   const fade = useTransform(scrollYProgress,[.2,.85],[.68,0]);
   return <article ref={ref} id={'chapter-'+project.id} className="work-chapter" style={{backgroundImage:'radial-gradient(ellipse at 50% 45%, '+tones[index]+', transparent 73%)'}}>
@@ -40,7 +43,11 @@ function Chapter({project, index}: {project: Project; index: number}) {
         <motion.div className="absolute inset-0" style={{scale:reduced?1:zoom}}>
           <Image src={project.image} alt={project.title} fill sizes="(min-width: 900px) 55vw, 95vw" className="object-cover" />
         </motion.div>
-        {!reduced && <motion.span aria-hidden="true" className="glass-splinter" style={{x:split,opacity:fade}}/>}
+        {!reduced && <div className="shards" aria-hidden="true">
+          <motion.i style={{x:split,rotate:twist,opacity:fade}}/>
+          <motion.i style={{x:recoil,opacity:fade}}/>
+          <motion.i style={{y:lift,rotate:twist,opacity:fade}}/>
+        </div>}
       </Link>
       <div className="work-copy">
         <p className="text-xs tracking-widest uppercase">{String(index+1).padStart(2,'0')} / {projects.length} · {bn?names[index]:project.industry}</p>
@@ -69,5 +76,9 @@ export default function ProjectStage(){
       <a className="inline-block p-3 underline" href="#all-projects">{lang==='bn'?'সব প্রজেক্ট দেখুন':'Browse the project index'}</a>
     </header>
     {projects.map((project,index)=><Chapter key={project.id} project={project} index={index}/>)}
+    <div className="tour-signature">
+      <img src="/images/portrait-home.webp" alt="Ahmed Shams" loading="lazy" width={192} height={192}/>
+      <Link href="/about" className="cinematic-btn-glass">{lang==='bn'?'আহমেদ শামসের পরিচয়':'Meet Ahmed Shams'} →</Link>
+    </div>
   </section>;
 }

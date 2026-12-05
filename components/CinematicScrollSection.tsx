@@ -8,6 +8,7 @@ const CinematicScrollSection = ({ children }: { children: ReactNode }) => {
 
   return (
     <CanvasScrubber
+      className="landing-film"
       frameCount={70}
       framePath="/frames/cinematic-4k/frame"
       frameExt="jpg"

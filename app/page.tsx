@@ -1,3 +1,4 @@
+import ReplayIntro from '@/components/ReplayIntro';
 import CinematicScrollSection from '@/components/CinematicScrollSection';
 import Link from 'next/link';
 import { ArrowUpRight, Palette, Share2, Globe, Sparkles } from 'lucide-react';
@@ -53,6 +54,7 @@ export default function HomePage() {
                   <T k="hero.viewProjects" /> <ArrowUpRight className="w-4 h-4 ml-1.5 opacity-80" aria-hidden="true" />
                 </Link>
                 <Link href="/packages" className="cinematic-btn-glass" data-cursor="hover"><T k="hero.start" /></Link>
+                <ReplayIntro />
               </div>
             </Reveal>
           </div>
