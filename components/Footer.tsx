@@ -53,7 +53,7 @@ const Footer = () => {
               <img
                 src={shamsLogoNav.src}
                 alt="Shams Visuals"
-                className="w-10 h-10 rounded-xl object-cover border border-primary/20"
+                className="w-10 h-10 rounded-full object-cover border border-primary/20"
                 style={{ boxShadow: '0 0 12px hsl(268 87% 64% / 0.2)' }}
               />
               <span className="font-display text-sm font-semibold tracking-[0.15em] text-foreground group-hover:text-primary transition-colors duration-300">
