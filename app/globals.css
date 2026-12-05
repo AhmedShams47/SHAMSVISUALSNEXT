@@ -522,3 +522,13 @@ main h1, main h2, main h3 { text-shadow: 0 2px 1px #160a20, 0 6px 16px #07030b80
 .shards i:nth-child(3){clip-path:polygon(0 0,100% 0,51% 43%)}
 .tour-signature { position:relative; display:grid; justify-items:center; gap:2rem; padding:5rem 1rem; background:radial-gradient(ellipse closest-side at 50% 42%,#854dc08c,transparent 95%); }
 .tour-signature img { width:clamp(8rem,23vw,12rem); aspect-ratio:1; object-fit:cover; object-position:center 25%; border-radius:50%; border:1px solid #ddbcff9c; box-shadow:0 0 20px #b78cdf66,0 0 80px #905bdb44; }
+.stone-track { position:relative; min-height:190svh; background:#0b0910; }
+.stone-sticky { position:sticky; top:0; height:100svh; isolation:isolate; overflow:hidden; display:grid; place-items:center; }
+.stone-halo { position:absolute; inset:0; background:radial-gradient(ellipse at 52% 44%,#65418477,transparent 62%); }
+.work-entry.stone-entry { display:block; width:min(100%,100rem); height:min(82svh,55rem); border:0; border-radius:0; background:transparent; }
+.stone-screen { position:absolute; inset:9% 18% 18%; overflow:hidden; border:1px solid #e5cfff4d; border-radius:2rem; background:#17121d; box-shadow:0 0 60px #a572cf33,0 35px 70px #000b; }
+.stone-screen::after {content:"";position:absolute;inset:0;background:linear-gradient(to top,#100b18a6,transparent 58%);}
+.stone-title { position:absolute; bottom:7%; width:100%; text-align:center; padding:0 1rem; text-shadow:0 .2rem .8rem #000; }
+.work-window { isolation:isolate; background:radial-gradient(ellipse,#44324f,#100d16 80%); }
+@media(max-width:650px){.stone-track{min-height:170svh}.stone-screen{inset:21% 8% 23%;border-radius:1.4rem}.stone-title{bottom:12%}}
+@media(prefers-reduced-motion:reduce){.stone-track{min-height:0}.stone-sticky{position:relative;height:min(80svh,44rem)}}

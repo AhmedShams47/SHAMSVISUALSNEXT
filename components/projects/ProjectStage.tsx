@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
+import StonePassage from '@/components/StonePassage';
 import { projects, type Project } from '@/lib/projects-data';
 import { useLanguage } from '@/lib/language-context';
 
@@ -31,7 +32,7 @@ function Chapter({project, index}: {project: Project; index: number}) {
   const {lang} = useLanguage();
   const bn = lang === 'bn';
   const {scrollYProgress} = useScroll({target:ref, offset:['start end','start start']});
-  const zoom = useTransform(scrollYProgress,[0,1],[1.16,1]);
+  const zoom = useTransform(scrollYProgress,[0,1],[.84,1.04]);
   const recoil = useTransform(scrollYProgress,[.15,.85],['0%','-110%']);
   const lift = useTransform(scrollYProgress,[.15,.85],['0%','-80%']);
   const twist = useTransform(scrollYProgress,[.15,.85],[0,19]);
@@ -43,6 +44,7 @@ function Chapter({project, index}: {project: Project; index: number}) {
         <motion.div className="absolute inset-0" style={{scale:reduced?1:zoom}}>
           <Image src={project.image} alt={project.title} fill sizes="(min-width: 900px) 55vw, 95vw" className="object-cover" />
         </motion.div>
+        <StonePassage progress={scrollYProgress} dragon={index===0 || index===6 || index===12}/>
         {!reduced && <div className="shards" aria-hidden="true">
           <motion.i style={{x:split,rotate:twist,opacity:fade}}/>
           <motion.i style={{x:recoil,opacity:fade}}/>

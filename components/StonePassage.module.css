@@ -1,0 +1,4 @@
+.field { position:absolute; inset:0; overflow:hidden; pointer-events:none; container-type:size; }
+.rock { position:absolute; left:50%; top:50%; height:auto; max-height:70%; object-fit:contain; filter:drop-shadow(0 .55rem .55rem #050309a8); }
+.guardian { position:absolute; left:-4%; top:16%; width:26%; height:53%; object-fit:contain; mix-blend-mode:screen; opacity:.9; mask-image:radial-gradient(ellipse,#000 38%,transparent 72%); }
+@media(max-width:650px){.guardian{left:-7%;width:36%;top:8%;height:40%}}
