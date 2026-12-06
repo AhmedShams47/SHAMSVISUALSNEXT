@@ -500,12 +500,6 @@ main h1, main h2, main h3 { text-shadow: 0 2px 1px #160a20, 0 6px 16px #07030b80
 .glass-splinter { pointer-events:none; position:absolute; inset:0; background:linear-gradient(63deg,transparent 18%,#e6d7ff75 19%,transparent 20%,#dbcaff28 55%,white 55.2%,transparent 56%); clip-path:polygon(0 0,98% 0,60% 34%,100% 92%,48% 58%,5% 100%,30% 56%); }
 @media(min-width:900px){.work-panel{grid-template-columns:1.22fr 1fr}.work-window{aspect-ratio:1.15}}
 .about-orbit-hero { background: radial-gradient(ellipse at 50% 40%,#342041,transparent 62%); }
-.portrait-orbit { --radius:clamp(5.4rem,18vw,8.4rem); position:relative; width:calc(2 * var(--radius)); aspect-ratio:1; margin:1rem auto 2rem; perspective:700px; transform-style:preserve-3d; }
-.portrait-lens { width:100%; height:100%; object-fit:cover; object-position:center 20%; border-radius:50%; padding:5px; border:1px solid #ebd6ff99; background:linear-gradient(135deg,#d9abf999,#2c1d3d); box-shadow:0 0 30px #bc81ff22,inset 0 2px 4px #fff6; }
-.dragon-flight { position:absolute; inset:0; transform-style:preserve-3d; pointer-events:none; animation:dragon-orbit 10s linear infinite; }
-.orbit-dragon { position:absolute; width:44%; left:28%; top:38%; transform:translateZ(calc(var(--radius) + 18px)) rotateY(12deg); filter:drop-shadow(0 2px 4px #2a0f43); }
-@keyframes dragon-orbit { from { transform:rotateZ(-13deg) rotateX(12deg) rotateY(0deg) } to { transform:rotateZ(-13deg) rotateX(12deg) rotateY(360deg) } }
-@media(prefers-reduced-motion:reduce){.dragon-flight{animation:none;transform:rotateY(55deg)}}
 .brand-intro[open] { display:grid; grid-template-rows:minmax(0,1fr) auto; justify-items:center; overflow:hidden; height:100dvh; padding: max(.75rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left)); }
 .brand-intro video { min-height:0; min-width:0; }
 .brand-intro button { position:static; margin:.65rem auto .25rem; }
@@ -532,3 +526,28 @@ main h1, main h2, main h3 { text-shadow: 0 2px 1px #160a20, 0 6px 16px #07030b80
 .work-window { isolation:isolate; background:radial-gradient(ellipse,#44324f,#100d16 80%); }
 @media(max-width:650px){.stone-track{min-height:170svh}.stone-screen{inset:21% 8% 23%;border-radius:1.4rem}.stone-title{bottom:12%}}
 @media(prefers-reduced-motion:reduce){.stone-track{min-height:0}.stone-sticky{position:relative;height:min(80svh,44rem)}}
+.brand-glass-mark { display:block; aspect-ratio:1; flex-shrink:0; border-radius:50%; overflow:hidden; object-fit:cover; border:1px solid #d9b9f976; background:radial-gradient(circle at 28% 18%,#61536e,#110c19 66%); padding:2px; box-shadow:inset 0 1px 3px #f3dfff77,0 3px 7px #03010599,0 0 15px #a273d730; clip-path:circle(50%); }
+.portrait-orbit { --diameter:clamp(9rem,22vw,16rem); position:relative; isolation:isolate; flex:none; width:var(--diameter); height:var(--diameter); margin:1.5rem auto 2.8rem; }
+.portrait-glass { position:absolute; inset:0; border-radius:50%; overflow:hidden; z-index:2; border:3px solid transparent; background:linear-gradient(140deg,#ede1ff,#6c5686 28%,#292236 66%,#b48acb) border-box; box-shadow:0 14px 32px #05020991,0 0 35px #a981cf2b; }
+.portrait-glass img { display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover; }
+.portrait-glass::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 1px 2px 7px #e9d2ff47; }
+.wyvern-path { position:absolute; width:63%; aspect-ratio:2; left:18.5%; top:39%; pointer-events:none; animation:wyvern-flight-path 9s linear infinite; }
+.wyvern-body { width:100%;height:100%; background:url('/images/wyvern-flight.webp') 0 0 / 400% 100% no-repeat; animation:wyvern-wings .85s steps(1) infinite; }
+@keyframes wyvern-wings { 0%,100%{background-position:0 0}25%{background-position:33.333% 0}50%{background-position:66.667% 0}75%{background-position:100% 0} }
+@keyframes wyvern-flight-path {
+  0%,100%{transform:translate(-99%,1%) scale(.88,.88) rotate(-8deg);z-index:3}
+  12.5%{transform:translate(-68%,42%) scale(1.04) rotate(8deg);z-index:3}
+  25%{transform:translate(0,64%) scale(1.13) rotate(-2deg);z-index:3}
+  37.5%{transform:translate(76%,31%) scale(.95) rotate(-17deg);z-index:3}
+  50%{transform:translate(108%,-5%) scale(.47,.8) rotate(-19deg);z-index:3}
+  56%{transform:translate(102%,-22%) scale(-.56,.75);z-index:1}
+  75%{transform:translate(0,-63%) scale(-.72,.72);z-index:1}
+  91%{transform:translate(-88%,-34%) scale(-.69,.76);z-index:1}
+  96%{transform:translate(-106%,-15%) scale(.37,.81);z-index:3}
+}
+.work-entry.stone-entry { width:100%; height:100%; }
+.stone-screen { inset:0; border:0; border-radius:0; box-shadow:none; mask-image:linear-gradient(180deg,transparent,#000 17%,#000 77%,transparent); }
+.stone-screen::after { background:linear-gradient(90deg,#100b184d,transparent 35%,transparent 66%,#100b1870),linear-gradient(0deg,#0b0910cf,transparent 54%); }
+.stone-title { bottom:max(9%,env(safe-area-inset-bottom)); }
+.tour-signature img { height:auto; overflow:hidden; clip-path:circle(50%); }
+@media(prefers-reduced-motion:reduce){.wyvern-path,.wyvern-body{animation:none}.wyvern-path{z-index:3;transform:translate(87%,27%) rotate(-10deg)}}

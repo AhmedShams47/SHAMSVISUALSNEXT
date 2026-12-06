@@ -33,7 +33,7 @@ export default function HomePage() {
         <div className="relative z-10 w-full max-w-7xl mx-auto">
           <Reveal trigger="hero" delay={0.08}>
             <div className="flex items-center gap-3 mb-7">
-              <img src="/images/v-logo.webp" alt="" width={42} height={42} className="w-10 h-10 rounded-full object-cover" />
+              <img src="/images/v-logo.webp" alt="" width={42} height={42} className="brand-glass-mark w-10 h-10 rounded-full object-cover" />
               <div className="sv-light-badge"><span className="sv-badge-spark" aria-hidden="true">✦</span><p className="text-primary text-xs font-display tracking-[0.16em] sm:tracking-[0.25em] uppercase">Ahmed Shams · Shams Visuals</p></div>
             </div>
           </Reveal>
