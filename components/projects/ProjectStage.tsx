@@ -42,17 +42,19 @@ function Chapter({project, index}: {project: Project; index: number}) {
   const fade = useTransform(scrollYProgress,[.2,.85],[.68,0]);
   return <article ref={ref} id={'chapter-'+project.id} className="work-chapter" style={{backgroundImage:'radial-gradient(ellipse at 50% 45%, '+tones[index]+', transparent 73%)'}}>
     <div className="work-panel">
+      <div className="work-art-stage">
       <Link href={'/projects/'+project.id} className="work-window" aria-label={(bn?'কেস স্টাডি দেখুন · ':'Open case study · ')+project.title}>
         <motion.div className="absolute inset-0" style={{scale:reduced?1:zoom}}>
           <Image src={project.image} alt={project.title} fill sizes="(min-width: 900px) 55vw, 95vw" className="object-cover" />
         </motion.div>
-        <StonePassage progress={scrollYProgress} dragon={index===0 || index===6 || index===12}/>
         {!reduced && <div className="shards" aria-hidden="true">
           <motion.i style={{x:split,rotate:twist,opacity:fade}}/>
           <motion.i style={{x:recoil,opacity:fade}}/>
           <motion.i style={{y:lift,rotate:twist,opacity:fade}}/>
         </div>}
       </Link>
+        <StonePassage progress={scrollYProgress} dragon={index===0 || index===6 || index===12}/>
+      </div>
       <div className="work-copy">
         <p className="text-xs tracking-widest uppercase">{String(index+1).padStart(2,'0')} / {projects.length} · {bn?names[index]:project.industry}</p>
         <h3 className="font-display text-3xl md:text-5xl">{bn?names[index]:project.title}</h3>
