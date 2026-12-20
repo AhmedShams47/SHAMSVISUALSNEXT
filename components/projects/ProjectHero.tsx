@@ -21,7 +21,7 @@ export default function ProjectHero() {
           <LocalText text="Selected works &"/> <span className="prime-text prime-glow"><LocalText text={"case studies"}/></span>
         </h1>
         <p className="hero-rise text-lg sm:text-xl font-medium text-muted-foreground max-w-2xl mx-auto leading-relaxed" style={{ animationDelay: '0.18s' }}>
-          <LocalText text={"I design and develop independent digital concepts to explore how different businesses can communicate, present products and turn interest into action. Explore the individual case studies to see the brief, design decisions and features behind each build."}/>
+          <LocalText text={"I built these websites to explore how people find a home, choose a product or book a service. Open a project to see my decisions and try the live demo."}/>
         </p>
         <dl className="hero-rise flex flex-wrap justify-center gap-8 sm:gap-12 md:gap-20 mt-10" style={{ animationDelay: '0.28s' }}>
           {stats.map((s) => (

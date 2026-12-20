@@ -7,7 +7,7 @@ import { projects } from '@/lib/projects-data';
 
 export const metadata = {
   title: 'Projects',
-  description: 'Thirteen self-directed web design and development builds across nine industries — real estate, beauty, luxury, fashion, healthcare, fitness, technology, automotive and creative — each with a live demo and case study.',
+  description: 'Thirteen independent web design and development builds across nine industries · real estate, beauty, luxury, fashion, healthcare, fitness, technology, automotive and creative · each with a live demo and case study.',
   alternates: { canonical: '/projects' },
 };
 

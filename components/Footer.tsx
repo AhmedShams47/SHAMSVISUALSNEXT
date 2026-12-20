@@ -57,7 +57,7 @@ const Footer = () => {
                 style={{ boxShadow: '0 0 12px hsl(268 87% 64% / 0.2)' }}
               />
               <span className="font-display text-sm font-semibold tracking-[0.15em] text-foreground group-hover:text-primary transition-colors duration-300">
-                SHAMS VISUALS
+                Shams Visuals
               </span>
             </Link>
             <p className="py-2.5 text-sm text-muted-foreground leading-relaxed">
@@ -104,7 +104,7 @@ const Footer = () => {
                   className="py-2.5 text-sm text-muted-foreground hover:text-green-400 transition-colors duration-300 flex items-center gap-2.5"
                 >
                   <Phone className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span>+880 1629-580476</span>
+                  <span>+880 1629 580476</span>
                 </a>
               </li>
               <li>
@@ -151,7 +151,7 @@ const Footer = () => {
           className="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3"
         >
           <p className="text-xs text-muted-foreground/50">
-            © {year} Shams Visuals — Ahmed Shams. All rights reserved.
+            © {year} Shams Visuals · Ahmed Shams. All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground/35">
             Designed with passion. Built to convert.

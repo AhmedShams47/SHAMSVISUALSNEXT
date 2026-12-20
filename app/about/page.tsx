@@ -9,14 +9,14 @@ import { SITE } from '@/lib/site';
 
 export const metadata = {
   title: 'About',
-  description: 'Ahmed Shams is the web developer and designer behind Shams Visuals in Dhaka, Bangladesh. How I work: clear communication, fixed milestones and organised delivery — plus how to reach me.',
+  description: 'Ahmed Shams is the web developer and designer behind Shams Visuals in Dhaka, Bangladesh. How I work: clear communication, fixed milestones and organised delivery · plus how to reach me.',
   alternates: { canonical: '/about' },
 };
 
 const steps = [
   { n: '01', t: 'Discovery', d: 'We talk on WhatsApp or a call: your brand, your audience, what the site or visual has to achieve.' },
   { n: '02', t: 'Plan', d: 'I map the structure, content and milestones, and agree scope and timing before any design starts.' },
-  { n: '03', t: 'Design', d: 'Layouts, type and visual direction — shared with you as work-in-progress, not a surprise at the end.' },
+  { n: '03', t: 'Design', d: 'I share layouts and type choices early so you can tell me what feels right.' },
   { n: '04', t: 'Build', d: 'Developed responsively, with media optimised so pages open quickly on mobile data.' },
   { n: '05', t: 'Launch', d: 'Testing, small fixes, going live, and a handover so you know how everything works.' },
 ];
@@ -57,7 +57,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-lg font-medium leading-relaxed text-muted-foreground mb-6"><T k="about.who.p1" /></p>
             <p className="text-lg font-medium leading-relaxed text-muted-foreground"><T k="about.who.p2" /></p>
-            <p className="mt-6 text-lg font-medium leading-relaxed text-muted-foreground"><LocalText text={"My work begins with understanding what a brand needs to communicate. I bring together interface design, responsive development, visual storytelling and motion so that the experience feels coherent from the first impression to the final interaction."}/></p><p className="mt-4 text-lg font-medium leading-relaxed text-muted-foreground"><LocalText text={"I use Figma for interface exploration, React and Next.js for development, and motion tools to make ideas tangible. The portfolio includes independent concept projects that show my approach to different industries."}/></p><dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
+            <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
               {facts.map(([k, v]) => (
                 <div key={k}><dt className="text-[0.6rem] font-display tracking-[0.3em] uppercase text-muted-foreground mb-1"><LocalText text={k}/></dt><dd className="text-foreground"><LocalText text={v}/></dd></div>
               ))}

@@ -1,10 +1,10 @@
 import { Reveal } from '@/components/motion/Reveal';
 
 const points = [
-  { t: 'Design and code, one person', d: 'The person who designs the layout also builds it, so nothing gets lost between a mock-up and the finished page.' },
-  { t: 'Phones first', d: 'Most Bangladeshi visitors arrive on a phone. Layouts are designed for small screens first and scaled up, not the other way round.' },
+  { t: 'Design and code, one person', d: 'I design the layout and write the code, so you can work with me from the first sketch to launch.' },
+  { t: 'Phones first', d: 'I start with the phone layout, then adjust the images, spacing and navigation for larger screens.' },
   { t: 'Light on mobile data', d: 'Images are sized properly and heavy video is only loaded when it scrolls into view, so pages open quickly on a normal connection.' },
-  { t: 'Contact in one tap', d: 'Buttons open WhatsApp directly — the channel customers already use — instead of burying a form three clicks deep.' },
+  { t: 'Contact in one tap', d: 'Visitors can ask a question on WhatsApp with one tap.' },
   { t: 'Findable by search', d: 'Clear headings, page titles, descriptions and structured data, so search engines and AI assistants can understand each page.' },
   { t: 'Clear milestones', d: 'Scope and timing are agreed before design starts, and you see work in progress along the way.' },
 ];
@@ -16,7 +16,7 @@ export default function HowIBuild() {
         <Reveal className="lg:sticky lg:top-32 self-start">
           <p className="text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-4">Approach</p>
           <h2 id="how-i-build" className="font-display text-3xl md:text-4xl font-bold text-foreground leading-tight mb-4">How I <span className="prime-text">build</span></h2>
-          <p className="text-muted-foreground leading-relaxed max-w-sm">The principles behind every project above — and the ones I&apos;d bring to yours.</p>
+          <p className="text-muted-foreground leading-relaxed max-w-sm">Here’s what I check before a site goes live.</p>
         </Reveal>
         <ol className="p-0">
           {points.map((p, i) => (

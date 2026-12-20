@@ -591,3 +591,15 @@ main h1, main h2, main h3 { text-shadow: 0 2px 1px #160a20, 0 6px 16px #07030b80
 }
 .work-chapter { scroll-margin-top: 6rem; }
 #all-projects { scroll-margin-top: 7rem; }
+
+/* Use the studio's initial capitals while preserving contact addresses. */
+body, body :is(main,footer,nav,dialog) :is(a,button,p,span,li,dt,dd,th,td,h1,h2,h3,h4,h5,h6,.uppercase) {
+  text-transform: capitalize;
+}
+body a[href^="mailto:"] { text-transform: none; }
+html[lang="en"] main :is(h1,h2,h3) { text-wrap: balance; letter-spacing: -.018em; }
+html[lang="en"] :is(main,footer) p { text-wrap: pretty; line-height: 1.65; }
+html[lang="en"] main .font-display:is(h1,h2,h3) { font-family: var(--font-cormorant), Georgia, serif; font-weight: 700; }
+html[lang="en"] main h1.font-display { line-height: 1.04; }
+html[lang="en"] main h2.font-display { line-height: 1.12; }
+html[lang="en"] main .sv-light-badge p { letter-spacing: .1em; line-height: 1.35; }

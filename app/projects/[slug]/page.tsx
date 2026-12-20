@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const project = projects.find((p) => p.id === slug);
   if (!project) return {};
-  const title = `${project.title} — ${project.industry} website case study`;
-  const description = `${project.caseStudy.problem} A self-directed ${project.industry.toLowerCase()} website build by Ahmed Shams.`;
+  const title = `${project.title} · ${project.industry} website case study`;
+  const description = `${project.caseStudy.problem} An independent ${project.industry.toLowerCase()} website build by Ahmed Shams.`;
   return {
     title,
     description,
@@ -78,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 
       <div className="px-6">
         <div className="max-w-5xl mx-auto relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/8">
-          <Image src={project.image} alt={`${project.title} — ${project.industry} website design`} fill priority sizes="(max-width: 1024px) 100vw, 1024px" className="object-cover" />
+          <Image src={project.image} alt={`${project.title} · ${project.industry} website design`} fill priority sizes="(max-width: 1024px) 100vw, 1024px" className="object-cover" />
         </div>
       </div>
 
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
               <div><dt className={label}>Built for</dt><dd className="text-foreground">{project.caseStudy.clientType}</dd></div>
               <div><dt className={label}>Type</dt><dd className="text-foreground">Independent concept project, not a client commission</dd></div>
               <div><dt className={label}>My role</dt><dd className="text-foreground">Design and development</dd></div>
-              <div><dt className={label}>Live demo</dt><dd><a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">{project.demoUrl.replace('https://', '')}</a></dd></div>
+              <div><dt className={label}>Live demo</dt><dd><a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline break-all">Open Website ↗</a></dd></div>
             </dl>
           </Reveal>
 

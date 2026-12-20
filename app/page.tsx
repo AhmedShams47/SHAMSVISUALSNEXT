@@ -9,8 +9,8 @@ import ScrollShowcase from '@/components/ScrollShowcase';
 import { SITE } from '@/lib/site';
 
 export const metadata = {
-  title: { absolute: 'Shams Visuals — Ahmed Shams | Web Developer & UI/UX Designer in Dhaka' },
-  description: 'Ahmed Shams (Shams Visuals) designs and builds premium websites, brand identities and motion work for brands in Bangladesh — web development, UI/UX, branding and social media.',
+  title: { absolute: 'Shams Visuals · Ahmed Shams | Web Developer & UI/UX Designer in Dhaka' },
+  description: 'Ahmed Shams (Shams Visuals) designs and builds premium websites, brand identities and motion work for brands in Bangladesh · web development, UI/UX, branding and social media.',
   alternates: { canonical: '/' },
 };
 

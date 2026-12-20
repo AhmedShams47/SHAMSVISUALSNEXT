@@ -6,7 +6,7 @@ export const SITE = {
   jobTitle: 'Web Developer & UI/UX Designer',
   location: 'Dhaka, Bangladesh',
   email: 'shamsvisuals@gmail.com',
-  phoneDisplay: '+880 1629-580476',
+  phoneDisplay: '+880 1629 580476',
   instagram: 'https://www.instagram.com/k_0_p_a/',
   facebook: 'https://www.facebook.com/profile.php?id=61570747318790',
   whatsapp: 'https://wa.me/8801629580476',

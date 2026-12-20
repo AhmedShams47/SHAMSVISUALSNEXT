@@ -23,18 +23,18 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} — ${SITE.person} | ${SITE.jobTitle}`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name} · ${SITE.person} | ${SITE.jobTitle}`, template: `%s | ${SITE.name}` },
   description: 'Ahmed Shams (Shams Visuals) is a web developer and UI/UX designer in Dhaka, Bangladesh, building premium, cinematic websites, brand identities and motion work.',
   applicationName: SITE.name,
   authors: [{ name: SITE.person, url: SITE.url }],
   creator: SITE.person,
   openGraph: {
     type: 'website', locale: 'en_US', url: SITE.url, siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.person}`,
+    title: `${SITE.name} · ${SITE.person}`,
     description: 'Web development, UI/UX design and brand work from Dhaka, Bangladesh.',
-    images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: 'Ahmed Shams — Shams Visuals: web developer and UI/UX designer in Dhaka' }],
+    images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: 'Ahmed Shams · Shams Visuals: web developer and UI/UX designer in Dhaka' }],
   },
-  twitter: { card: 'summary_large_image', title: `${SITE.name} — ${SITE.person}`, description: 'Web developer and UI/UX designer based in Dhaka, Bangladesh.', images: ['/images/og.jpg'] },
+  twitter: { card: 'summary_large_image', title: `${SITE.name} · ${SITE.person}`, description: 'Web developer and UI/UX designer based in Dhaka, Bangladesh.', images: ['/images/og.jpg'] },
   robots: { index: true, follow: true },
 };
 

@@ -34,10 +34,10 @@ export default function Navbar() {
       aria-label="Primary"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-nowrap">
-        <Link href="/" aria-label="Shams Visuals — home" className="px-1.5 sm:px-4 py-2 sm:py-2.5 flex items-center gap-3 rounded-2xl group shrink-0" style={pill}>
+        <Link href="/" aria-label="Shams Visuals · home" className="px-1.5 sm:px-4 py-2 sm:py-2.5 flex items-center gap-3 rounded-2xl group shrink-0" style={pill}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={shamsLogoNav.src} alt="" width={40} height={40} className="brand-glass-mark w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover border border-primary/20" />
-          <span className="font-display text-sm font-semibold tracking-[0.15em] text-foreground hidden sm:block group-hover:text-primary transition-colors duration-300">SHAMS VISUALS</span>
+          <span className="font-display text-sm font-semibold tracking-[0.15em] text-foreground hidden sm:block group-hover:text-primary transition-colors duration-300">Shams Visuals</span>
         </Link>
 
         <div className="flex-1 sm:flex-none justify-center px-1 sm:px-3 py-1.5 sm:py-2.5 flex items-center gap-0 sm:gap-0.5 rounded-2xl min-w-0" style={pill}>

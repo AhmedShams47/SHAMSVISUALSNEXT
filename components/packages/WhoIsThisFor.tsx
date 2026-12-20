@@ -7,7 +7,7 @@ import { Rocket, ShoppingBag, Store, Users, User } from 'lucide-react';
 const audiences = [
   { icon: Rocket, label: 'Startups' },
   { icon: Store, label: 'Retail Businesses' },
-  { icon: ShoppingBag, label: 'E-commerce Brands' },
+  { icon: ShoppingBag, label: 'Ecommerce Brands' },
   { icon: Users, label: 'Agencies' },
   { icon: User, label: 'Personal Brands' },
 ];
