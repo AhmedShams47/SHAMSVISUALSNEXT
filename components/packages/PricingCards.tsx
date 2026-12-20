@@ -1,4 +1,6 @@
 'use client';
+import { useState } from 'react';
+import ProjectBrief from './ProjectBrief';
 import LocalText from '@/components/LocalText';
 
 import { motion } from 'framer-motion';
@@ -57,10 +59,13 @@ const plans = [
 ];
 
 const PricingCards = () => {
+  const [selection,setSelection] = useState({plan:''});
   return (
-    <section className="py-12 sm:py-16 px-4 sm:px-6">
+    <>
+    <ProjectBrief selection={selection} />
+    <section id="pricing" className="py-12 sm:py-16 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
@@ -74,13 +79,13 @@ const PricingCards = () => {
               }}
               className={`relative glass-card rounded-3xl p-6 sm:p-8 flex flex-col transition-all duration-500 group hover:border-primary/60 ${
                 plan.popular
-                  ? 'border-primary/50 ring-1 ring-primary/20 md:scale-105 md:-my-4 shadow-[0_0_40px_hsl(var(--prime)/0.15)]'
+                  ? 'border-primary/50 ring-1 ring-primary/20 lg:scale-105 lg:-my-4 shadow-[0_0_40px_hsl(var(--prime)/0.15)]'
                   : ''
               }`}
             >
               {/* Badge */}
               {plan.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                <div className="absolute whitespace-nowrap -top-3 left-1/2 -translate-x-1/2">
                   <span className="px-4 py-1.5 text-xs font-display tracking-widest metallic-prime text-primary-foreground rounded-full shadow-[0_0_20px_hsl(var(--prime)/0.3)]">
                     <LocalText text={plan.badge}/>
                   </span>
@@ -133,18 +138,16 @@ const PricingCards = () => {
               </div>
 
               {/* CTA */}
-              <a
-                href={`https://wa.me/8801629580476?text=Hi%20Ahmed!%20I'm%20interested%20in%20the%20${plan.name}%20package.%20Can%20you%20share%20more%20details?`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => setSelection({plan:plan.name})}
                 className={`w-full text-center py-4 rounded-2xl font-display font-bold transition-all duration-300 hover:-translate-y-0.5 ${
                   plan.popular
                     ? 'metallic-prime text-primary-foreground hover:shadow-[0_0_30px_hsl(var(--prime)/0.4)]'
                     : 'glass-card text-primary border border-primary/30 hover:border-primary/60'
                 }`}
               >
-                <LocalText text={"Get Started"}/>
-              </a>
+                <LocalText text={"Choose Package"}/>
+              </button>
             </motion.div>
           ))}
         </div>
@@ -171,6 +174,7 @@ const PricingCards = () => {
         </motion.div>
       </div>
     </section>
+    </>
   );
 };
 

@@ -2,10 +2,11 @@
 import LocalText from '@/components/LocalText';
 
 import { motion } from 'framer-motion';
-import { Palette, Search, Settings, FileText, Megaphone } from 'lucide-react';
+import { Palette, Search, Settings, FileText, Film, Megaphone } from 'lucide-react';
 
 const addOns = [
   { icon: Palette, name: 'Logo Design', desc: 'Professional brand identity design' },
+  { icon: Film, name: 'Video Editing', desc: 'Reels and product demos' },
   { icon: Search, name: 'SEO Setup', desc: 'On page optimization & structure' },
   { icon: Settings, name: 'Monthly Maintenance', desc: 'Ongoing updates & technical support' },
   { icon: FileText, name: 'Content Writing', desc: 'Website copy & product descriptions' },

@@ -26,6 +26,7 @@ const words: Record<string,string> = {
   "Analytics integration": "অ্যানালিটিক্স ইন্টিগ্রেশন",
   "Dedicated support": "বিশেষায়িত সাপোর্ট",
   "Starting from": "শুরু হচ্ছে",
+  "Choose Package": "প্যাকেজ বাছুন",
   "Get Started": "শুরু করুন",
   "Need something custom?": "কাস্টম কিছু প্রয়োজন?",
   "Request a tailored quote →": "আপনার প্রয়োজন অনুযায়ী কোটেশন নিন →",
@@ -59,6 +60,8 @@ const words: Record<string,string> = {
   "Long term partnership": "দীর্ঘমেয়াদি সহযোগিতা",
   "Built on": "ভিত্তি হলো",
   "Trust": "বিশ্বাস",
+  "Video Editing": "ভিডিও এডিটিং",
+  "Reels and product demos": "রিল ও পণ্যের ডেমো",
   "Logo Design": "লোগো ডিজাইন",
   "Professional brand identity design": "পেশাদার ব্র্যান্ড আইডেন্টিটি ডিজাইন",
   "SEO Setup": "এসইও সেটআপ",
@@ -120,4 +123,4 @@ const words: Record<string,string> = {
   "Tell me what you're building. WhatsApp is the fastest way; every message comes straight to me.": "আপনি কী তৈরি করছেন জানান। WhatsApp-এ সরাসরি আমার সঙ্গে দ্রুত যোগাযোগ করতে পারবেন।",
   "View packages": "প্যাকেজ দেখুন"
 };
-export default function LocalText({text}:{text:string}){const {lang}=useLanguage();return <>{(lang==='bn'?(words[text]||text):text).replace(/\s+[—–]\s+/g, ', ')}</>}
+export default function LocalText({text}:{text:string}){const {lang}=useLanguage();return <>{(lang==='bn'?(words[text]||text):text).replace(/^[A-Z ]+$/, s => ['SEO','UI','UX','BDT'].includes(s) ? s : s.toLowerCase()).replace(/\s+[—–]\s+/g, ', ')}</>}

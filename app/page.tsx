@@ -1,7 +1,7 @@
 import ReplayIntro from '@/components/ReplayIntro';
 import CinematicScrollSection from '@/components/CinematicScrollSection';
 import Link from 'next/link';
-import { ArrowUpRight, Palette, Share2, Globe, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Palette, MessagesSquare, PanelsTopLeft, Rocket } from 'lucide-react';
 import { Reveal, FadeIn } from '@/components/motion/Reveal';
 import T from '@/components/T';
 import LivingScene from '@/components/LivingScene';
@@ -15,12 +15,12 @@ export const metadata = {
 };
 
 const skills = [
-  { icon: Palette, k: 'skills.branding' },
-  { icon: Share2, k: 'skills.social' },
-  { icon: Globe, k: 'skills.web' },
-  { icon: Sparkles, k: 'skills.motion' },
+  { icon: MessagesSquare, k: 'skills.plan' },
+  { icon: Palette, k: 'skills.design' },
+  { icon: PanelsTopLeft, k: 'skills.build' },
+  { icon: Rocket, k: 'skills.launch' },
 ];
-const services = ['web', 'ui', 'brand', 'motion'];
+const services = ['web', 'ui', 'brand', 'motion', 'social', 'video'];
 
 export default function HomePage() {
   return (
@@ -53,7 +53,7 @@ export default function HomePage() {
                 <Link href="/projects" className="cinematic-btn-primary" data-cursor="hover">
                   <T k="hero.viewProjects" /> <ArrowUpRight className="w-4 h-4 ml-1.5 opacity-80" aria-hidden="true" />
                 </Link>
-                <Link href="/packages" className="cinematic-btn-glass" data-cursor="hover"><T k="hero.start" /></Link>
+                <Link href="/packages#brief" className="cinematic-btn-glass" data-cursor="hover"><T k="hero.start" /></Link>
                 <ReplayIntro />
               </div>
             </Reveal>
@@ -81,7 +81,7 @@ export default function HomePage() {
               <li key={s.k} className="list-none">
                 <Reveal delay={i * 0.08} className="glass-card h-full p-6 group">
                   <div className="mb-4 inline-flex p-3 rounded-xl bg-primary/10 border border-primary/20 text-primary"><s.icon className="w-5 h-5" aria-hidden="true" /></div>
-                  <h3 className="font-display text-xs font-semibold tracking-[0.12em] uppercase text-foreground mb-2 group-hover:text-primary transition-colors duration-300"><T k={s.k} /></h3>
+                  <h3 className="font-display text-lg font-semibold uppercase text-foreground mb-2 group-hover:text-primary transition-colors duration-300"><T k={s.k} /></h3>
                   <p className="text-sm text-muted-foreground leading-relaxed"><T k={`${s.k}.note`} /></p>
                 </Reveal>
               </li>
@@ -104,12 +104,12 @@ export default function HomePage() {
               <T k="services.title1" /> <span className="prime-text prime-glow"><T k="services.title2" /></span>
             </h2>
           </Reveal>
-          <ul className="grid sm:grid-cols-2 gap-5 p-0">
+          <ul className="service-deck grid sm:grid-cols-2 gap-5 p-0">
             {services.map((s, i) => (
               <li key={s} className="list-none">
                 <Reveal delay={i * 0.09} className="glass-card h-full p-7 rounded-2xl group">
-                  <h3 className="font-display text-base font-bold text-foreground mb-2 group-hover:text-primary transition-colors duration-300"><T k={`services.${s}.t`} /></h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed"><T k={`services.${s}.d`} /></p>
+                  <Link href={`/packages?service=${s}#brief`} className="block"><ArrowUpRight className="float-right text-primary" aria-hidden="true" /><h3 className="font-display text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors duration-300"><T k={`services.${s}.t`} /></h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed"><T k={`services.${s}.d`} /></p></Link>
                 </Reveal>
               </li>
             ))}
@@ -127,7 +127,7 @@ export default function HomePage() {
             <p className="mb-10 max-w-md mx-auto text-muted-foreground leading-relaxed"><T k="cta.desc" /></p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="cinematic-btn-primary" data-cursor="hover"><T k="cta.whatsapp" /> <ArrowUpRight className="w-4 h-4 ml-1.5 opacity-80" aria-hidden="true" /></a>
-              <Link href="/packages" className="cinematic-btn-glass" data-cursor="hover"><T k="cta.packages" /></Link>
+              <Link href="/packages#brief" className="cinematic-btn-glass" data-cursor="hover"><T k="cta.packages" /></Link>
             </div>
           </Reveal>
         </div>

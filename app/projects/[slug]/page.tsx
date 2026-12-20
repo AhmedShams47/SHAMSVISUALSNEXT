@@ -122,7 +122,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </ul>
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4">
             <Link href={`/projects/${next.id}`} className="cinematic-btn-glass" data-cursor="hover">Next: {next.title} <ArrowUpRight className="w-4 h-4 ml-1.5" aria-hidden="true" /></Link>
-            <Link href="/packages" className="cinematic-btn-primary" data-cursor="hover">Start your project</Link>
+            <Link href="/packages#brief" className="cinematic-btn-primary" data-cursor="hover">Start your project</Link>
           </div>
         </div>
       </section>

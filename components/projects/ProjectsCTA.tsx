@@ -27,7 +27,7 @@ const ProjectsCTA = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
               <Link
-                href="/packages"
+                href="/packages#brief"
                 className="px-8 sm:px-10 py-3.5 sm:py-4 metallic-prime text-primary-foreground font-display font-bold rounded-2xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_30px_hsl(var(--prime)/0.4)]"
               >
                 Start Your Project
