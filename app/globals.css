@@ -531,19 +531,31 @@ main h1, main h2, main h3 { text-shadow: 0 2px 1px #160a20, 0 6px 16px #07030b80
 .portrait-glass { position:absolute; inset:0; border-radius:50%; overflow:hidden; z-index:2; border:3px solid transparent; background:linear-gradient(140deg,#ede1ff,#6c5686 28%,#292236 66%,#b48acb) border-box; box-shadow:0 14px 32px #05020991,0 0 35px #a981cf2b; }
 .portrait-glass img { display:block; width:100%; height:100%; border-radius:inherit; object-fit:cover; }
 .portrait-glass::after { content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 1px 2px 7px #e9d2ff47; }
-.wyvern-path { position:absolute; width:63%; aspect-ratio:2; left:18.5%; top:39%; pointer-events:none; animation:wyvern-flight-path 9s linear infinite; }
-.wyvern-body { width:100%;height:100%; background:url('/images/wyvern-flight.webp') 0 0 / 400% 100% no-repeat; animation:wyvern-wings .85s steps(1) infinite; }
-@keyframes wyvern-wings { 0%,100%{background-position:0 0}25%{background-position:33.333% 0}50%{background-position:66.667% 0}75%{background-position:100% 0} }
-@keyframes wyvern-flight-path {
-  0%,100%{transform:translate(-99%,1%) scale(.88,.88) rotate(-8deg);z-index:3}
-  12.5%{transform:translate(-68%,42%) scale(1.04) rotate(8deg);z-index:3}
-  25%{transform:translate(0,64%) scale(1.13) rotate(-2deg);z-index:3}
-  37.5%{transform:translate(76%,31%) scale(.95) rotate(-17deg);z-index:3}
-  50%{transform:translate(108%,-5%) scale(.47,.8) rotate(-19deg);z-index:3}
-  56%{transform:translate(102%,-22%) scale(-.56,.75);z-index:1}
-  75%{transform:translate(0,-63%) scale(-.72,.72);z-index:1}
-  91%{transform:translate(-88%,-34%) scale(-.69,.76);z-index:1}
-  96%{transform:translate(-106%,-15%) scale(.37,.81);z-index:3}
+/* The portrait occludes the far half of the orbit. */
+.dragon-orbit {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  animation: circle-portrait 10s linear infinite;
+}
+.dragon-orbit img {
+  position: absolute;
+  width: 100%;
+  top: 65%;
+  transform: translateZ(calc(var(--diameter) * .69));
+  filter: drop-shadow(0 4px 6px #100921a8);
+}
+@keyframes circle-portrait {
+  from { transform: rotateZ(-9deg) rotateX(-13deg) rotateY(0turn); }
+  to { transform: rotateZ(-9deg) rotateX(-13deg) rotateY(1turn); }
+}
+.portrait-orbit { perspective: 850px; transform-style: preserve-3d; isolation: auto; }
+.portrait-glass { transform: translateZ(0); z-index: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .dragon-orbit { animation: none; transform: rotateY(22deg); }
+  .stone-track { min-height: 0; }
+  .landing-film { height: 100svh !important; }
 }
 .work-entry.stone-entry { width:100%; height:100%; overflow:visible; }
 .stone-track { z-index:1; }
@@ -553,4 +565,18 @@ main h1, main h2, main h3 { text-shadow: 0 2px 1px #160a20, 0 6px 16px #07030b80
 .stone-screen::after { background:linear-gradient(90deg,#100b184d,transparent 35%,transparent 66%,#100b1870),linear-gradient(0deg,#0b0910cf,transparent 54%); }
 .stone-title { bottom:max(9%,env(safe-area-inset-bottom)); }
 .tour-signature img { height:auto; overflow:hidden; clip-path:circle(50%); }
-@media(prefers-reduced-motion:reduce){.wyvern-path,.wyvern-body{animation:none}.wyvern-path{z-index:3;transform:translate(87%,27%) rotate(-10deg)}}
+
+.film-edge{position:absolute;inset:0;background:linear-gradient(0deg,#0b0910,transparent 20%,transparent 80%,#0b0910)}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){.landing-film{height:135svh!important}.stone-track{min-height:150svh}}
+.cinematic-btn-primary:active,.cinematic-btn-glass:active{translate:0 2px;box-shadow:inset 0 2px 5px #08031080}
+@media (max-width: 767px) {
+  .portrait-orbit { --diameter: clamp(8rem, 40vw, 12rem); }
+  .home-intro { padding-top: max(14rem, 35svh); padding-bottom: 2.5rem; }
+  .home-intro h1 { font-size: clamp(1.9rem, 9vw, 3.4rem) !important; margin-bottom: 1rem; }
+  .home-intro p { line-height: 1.45; }
+  .home-intro .cinematic-btn-glass, .home-intro .cinematic-btn-primary { padding-inline: .9rem; }
+  .work-art-stage { margin-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover:hover) {
+  .glass-card:hover { translate: 0 -4px; box-shadow: inset 0 1px 0 #f3deff55, 0 15px 42px #07040b88; }
+}

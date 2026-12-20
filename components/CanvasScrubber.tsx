@@ -133,7 +133,7 @@ export default function CanvasScrubber({
     const tick = () => {
       if (!visible || destroyed) return;
       const rect = container.getBoundingClientRect();
-      const track = container.offsetHeight - window.innerHeight;
+      const track = container.offsetHeight - canvas.clientHeight;
       const p = track > 0 ? Math.max(0, Math.min(1, -rect.top / track)) : 0;
       currentTarget = Math.round(p * (n - 1));
       draw(currentTarget);

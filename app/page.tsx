@@ -25,8 +25,8 @@ const services = ['web', 'ui', 'brand', 'motion'];
 export default function HomePage() {
   return (
     <>
-      <CinematicScrollSection>
-      <section className="relative isolate h-full flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
+      <section className="home-intro relative isolate min-h-[90svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
+        <LivingScene scene="dragon" image="/images/portrait-home.webp" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
 
 
@@ -65,7 +65,6 @@ export default function HomePage() {
           <div className="w-px h-10 bg-gradient-to-b from-primary/70 to-transparent" />
         </FadeIn>
       </section>
-      </CinematicScrollSection>
 
 
       <section className="py-24 sm:py-28 px-6" aria-labelledby="disciplines">
@@ -91,6 +90,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <CinematicScrollSection><div aria-hidden="true" className="film-edge"/></CinematicScrollSection>
       <ScrollShowcase />
 
       <section className="relative py-24 sm:py-28 overflow-hidden" aria-labelledby="services">
