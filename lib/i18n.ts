@@ -17,8 +17,8 @@ export const translations: Record<string, Entry> = {
   'hero.title1': { en: 'Your Vision,', bn: 'আপনার ভাবনা,' },
   'hero.title2': { en: 'My Craft.', bn: 'আমার কাজ।' },
   'hero.desc': {
-    en: "Assalamu Alaikum — I'm Ahmed Shams, a web developer and UI/UX designer in Dhaka. I design and build websites, brand identities and motion work for Bangladeshi businesses. Talk to me like a friend; expect clear milestones and finished work.",
-    bn: 'আসসালামু আলাইকুম — আমি আহমেদ শামস, ঢাকার একজন ওয়েব ডেভেলপার ও UI/UX ডিজাইনার। বাংলাদেশি ব্যবসার জন্য ওয়েবসাইট, ব্র্যান্ড আইডেন্টিটি ও মোশন ওয়ার্ক ডিজাইন ও তৈরি করি। বন্ধুর মতো কথা বলুন; পাবেন স্পষ্ট মাইলস্টোন আর সম্পূর্ণ কাজ।',
+    en: "I'm Ahmed Shams, a web developer and UI/UX designer in Dhaka. I build websites, brand identities and motion graphics for businesses.",
+    bn: 'আমি আহমেদ শামস, ঢাকার একজন ওয়েব ডেভেলপার ও UI/UX ডিজাইনার। ব্যবসার জন্য ওয়েবসাইট, ব্র্যান্ড পরিচিতি আর মোশন গ্রাফিক্স তৈরি করি।',
   },
   'hero.viewProjects': { en: 'View Projects', bn: 'প্রজেক্ট দেখুন' },
   'hero.start': { en: 'Start a Project', bn: 'প্রজেক্ট শুরু করুন' },

@@ -210,17 +210,17 @@ export const projects: Project[] = [
   },
   {
     id: 'automotive-showroom-visuals',
-    title: 'Automotive Showroom Visuals',
+    title: 'Abul Motors Works',
     industry: 'Automotive',
     category: 'Automotive',
     image: automotiveImg,
     demoUrl: 'https://lux-avenue-showcase.vercel.app',
     caseStudy: {
-      clientType: 'Automotive / Car Dealership',
-      problem: 'Dealerships need a premium digital showroom that matches the luxury and performance of their vehicle inventory.',
-      solution: 'A cinematic, high performance website with detailed vehicle pages and test drive booking. Built for car dealerships and automotive brands.',
-      features: ['Vehicle showcase', 'Comparison tools', 'WhatsApp booking', 'Finance calculator', 'Responsive design', 'Speed optimized'],
-      results: 'This sample shows how we position dealerships as premium destinations and capture qualified buyer leads.',
+      clientType: 'Car service and repair workshop',
+      problem: 'Drivers in Dhaka need to find a workshop, understand what it repairs and know how to get in touch.',
+      solution: 'I put the workshop’s services, Moghbazar location and contact options at the centre of the mobile experience.',
+      features: ['Repair services', 'Workshop location', 'Mobile contact options'],
+      results: 'The concept gives drivers a short path from identifying a service to contacting the workshop.',
     },
   },
   {
