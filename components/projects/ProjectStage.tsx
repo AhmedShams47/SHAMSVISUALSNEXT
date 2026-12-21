@@ -43,7 +43,7 @@ function Chapter({project, index}: {project: Project; index: number}) {
   const fade = useTransform(scrollYProgress,[.2,.85],[.68,0]);
   return <article ref={ref} id={'chapter-'+project.id} className="work-chapter" style={{backgroundImage:'radial-gradient(ellipse at 50% 45%, '+tones[index]+', transparent 73%)'}}>
     <div className="work-panel">
-      <div className="work-art-stage">
+      <div className="work-art-stage" data-flight="project">
       <Link href={'/projects/'+project.id} className="work-window" aria-label={(bn?'কেস স্টাডি দেখুন · ':'Open case study · ')+project.title}>
         <motion.div className="absolute inset-0" style={{scale:reduced?1:zoom}}>
           <Image src={project.image} alt={project.title} fill sizes="(min-width: 900px) 55vw, 95vw" className="object-cover" />
@@ -84,7 +84,7 @@ export default function ProjectStage(){
     </header>
     {projects.map((project,index)=><Chapter key={project.id} project={project} index={index}/>)}
     <div className="tour-signature">
-      <img src="/images/portrait-home.webp" alt="Ahmed Shams" loading="lazy" width={192} height={192}/>
+      <span className="relative" data-flight="portrait"><img src="/images/portrait-home.webp" alt="Ahmed Shams" loading="lazy" width={192} height={192}/></span>
       <Link href="/about" className="cinematic-btn-glass">{lang==='bn'?'আহমেদ শামসের পরিচয়':'Meet Ahmed Shams'} →</Link>
     </div>
   </section>;

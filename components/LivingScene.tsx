@@ -67,6 +67,7 @@ export default function LivingScene({ scene, poster, image }: { scene: Scene; po
       <div className={styles.space}><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.glint}/></div>
       <div className={styles.shade}/>
       <div className={styles.grid}/>
+      {image && ['dragon','gallery','studio'].includes(scene) && <div data-flight={scene} className="flight-anchor"/>}
     </div>
   );
 }
