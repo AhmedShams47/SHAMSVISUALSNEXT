@@ -23,6 +23,7 @@ function Preview({project,index,progress}:{project:Project;index:number;progress
 export default function ScrollShowcase(){
   const ref=useRef<HTMLElement>(null);
   const {scrollYProgress}=useScroll({target:ref,offset:['start start','end end']});
+  const {scrollYProgress:exit}=useScroll({target:ref,offset:['end end','end start']});
   const reduced=useSceneReducedMotion();
   return <section ref={ref} aria-labelledby="selected-work" className="stone-track">
     <div className="stone-sticky">
@@ -32,7 +33,7 @@ export default function ScrollShowcase(){
           {reduced?<Image src={projects[0].image} alt="" fill sizes="80vw" className="object-cover"/>:
            [projects[0],projects[1],projects[11]].map((p,i)=><Preview key={p.id} project={p} index={i} progress={scrollYProgress}/>)}
         </span>
-        <StonePassage progress={scrollYProgress} dragon/>
+        <StonePassage progress={scrollYProgress} exit={exit} dragon/>
         <div className="stone-title">
           <h2 id="selected-work" className="font-display text-4xl md:text-6xl"><T k="v3.work.title"/></h2>
           <span className="cinematic-btn-glass mt-4"><T k="hero.viewProjects"/> ↗</span>

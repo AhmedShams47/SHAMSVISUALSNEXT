@@ -9,7 +9,7 @@ import { useLanguage } from '@/lib/language-context';
 import { SITE } from '@/lib/site';
 
 const navItems = [
-  { key: 'nav.home', path: '/', hideOnMobile: true },
+  { key: 'nav.home', path: '/' },
   { key: 'nav.about', path: '/about' },
   { key: 'nav.projects', path: '/projects' },
   { key: 'nav.packages', path: '/packages' },
@@ -40,13 +40,13 @@ export default function Navbar() {
           <span className="font-display text-sm font-semibold tracking-[0.15em] text-foreground hidden sm:block group-hover:text-primary transition-colors duration-300">Shams Visuals</span>
         </Link>
 
-        <div className="flex-1 sm:flex-none justify-center px-1 sm:px-3 py-1.5 sm:py-2.5 flex items-center gap-0 sm:gap-0.5 rounded-2xl min-w-0" style={pill}>
+        <div className="nav-tabs flex-1 sm:flex-none justify-center px-1 sm:px-3 py-1.5 sm:py-2.5 flex items-center gap-0 sm:gap-0.5 rounded-2xl min-w-0" style={pill}>
           {navItems.map((item) => (
             <Link
               key={item.key}
               href={item.path}
               aria-current={isActive(item.path) ? 'page' : undefined}
-              className={`${item.hideOnMobile ? "hidden sm:block" : ""} relative px-1.5 sm:px-5 py-3 text-[13px] sm:text-sm font-semibold rounded-xl whitespace-nowrap transition-colors duration-300  ${isActive(item.path) ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`relative px-1.5 sm:px-5 py-3 text-[13px] sm:text-sm font-semibold rounded-xl whitespace-nowrap transition-colors duration-300  ${isActive(item.path) ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
             >
               {isActive(item.path) && (
                 <motion.div layoutId="navbar-active" className="absolute inset-0 rounded-xl" style={{ background: 'linear-gradient(145deg, rgba(107,65,155,.9), rgba(48,24,73,.9))', boxShadow: '0 0 20px hsl(var(--prime) / 0.3)' }} transition={{ type: 'spring', stiffness: 380, damping: 28 }} />

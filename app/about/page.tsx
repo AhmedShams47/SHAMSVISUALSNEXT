@@ -49,7 +49,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-10 px-6 max-w-6xl mx-auto" aria-labelledby="who">
+      <section className="studio-bio py-10 px-6 max-w-6xl mx-auto" aria-labelledby="who">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
           <Reveal className="flex-1 glass-card p-8 md:p-12 rounded-3xl">
             <h2 id="who" className="font-display text-3xl md:text-4xl font-bold text-foreground mb-6">
@@ -65,8 +65,8 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.1} className="w-full max-w-sm mx-auto lg:mx-0 lg:w-80 xl:w-96 flex-shrink-0">
-            <div className="relative rounded-3xl overflow-hidden border border-white/8" style={{ aspectRatio: '9/16' }}>
-              <LazyVideo mp4Src="/videos/particle-transition.mp4" poster="/images/poster-1080.jpg" loop={false} rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
+            <div className="visual-verse relative rounded-3xl overflow-hidden border border-white/8" style={{ aspectRatio: '9/16' }}>
+              <LazyVideo mp4Src="/videos/particle-transition.mp4" poster="/images/poster-1080.jpg" loop rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
               <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                 <p className="font-display text-sm font-bold text-white">Visual Verse</p>
                 <p className="text-[0.65rem] text-white/60 tracking-[0.2em]"><LocalText text={"CREATIVE MOTION STUDY"}/></p>
@@ -77,7 +77,7 @@ export default function AboutPage() {
       </section>
 
       <section className="relative py-24 md:py-36 min-h-[75svh] overflow-hidden" aria-labelledby="process">
-        <LazyVideo mp4Src="/videos/ambient-process.mp4" poster="/images/poster-1080.jpg" loop={false} rootMargin="0px" pauseWhenHidden playbackRate={0.8} objectFit="cover" videoFilter="brightness(0.6) saturate(0.95)" className="absolute inset-0 w-full h-full" />
+        <LazyVideo mp4Src="/videos/ambient-process.mp4" poster="/images/poster-1080.jpg" loop rootMargin="0px" pauseWhenHidden playbackRate={0.8} objectFit="cover" videoFilter="brightness(0.6) saturate(0.95)" className="absolute inset-0 w-full h-full" />
         <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(180deg, hsl(270 12% 4% / 0.92) 0%, hsl(270 12% 4% / 0.45) 30%, hsl(270 12% 4% / 0.45) 70%, hsl(270 12% 4% / 0.95) 100%)' }} />
         <div className="relative z-10 max-w-4xl mx-auto px-6">
           <Reveal className="mb-12">
@@ -106,10 +106,10 @@ export default function AboutPage() {
             <p className="text-muted-foreground mt-3"><T k="location.desc" /></p>
           </Reveal>
           <div className="glass-card p-3 md:p-5">
-            <iframe title="Shams Visuals map near Hatirjheel Link Road 1, Moghbazar" src="https://www.openstreetmap.org/export/embed.html?bbox=90.39965%2C23.75015%2C90.40225%2C23.75175&amp;layer=mapnik&amp;marker=23.75095%2C90.40095" loading="lazy" referrerPolicy="no-referrer" className="sv-dark-map w-full h-[340px] md:h-[460px] rounded-xl border-0" />
+            <iframe title="ShamsVisuals · Dilu Road, Moghbazar" src="https://www.openstreetmap.org/export/embed.html?bbox=90.40031%2C23.75016%2C90.40291%2C23.75176&amp;layer=mapnik&amp;marker=23.7509625%2C90.401609375" loading="lazy" referrerPolicy="no-referrer" className="sv-dark-map w-full h-[340px] md:h-[460px] rounded-xl border-0" />
             <div className="flex flex-wrap items-center justify-between gap-4 p-4">
-              <div><span className="font-semibold">Shams Visuals · Alauddin Dell, Dilu Road, Moghbazar, Dhaka</span><p className="text-sm text-muted-foreground"><T k="location.approx" /></p></div>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=23.75095%2C90.40095" target="_blank" rel="noopener noreferrer" className="cinematic-btn-glass"><T k="location.open" /></a>
+              <div><span className="font-semibold">Shams Visuals · Dilu Road, Moghbazar, Dhaka</span></div>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=23.7509625%2C90.401609375" target="_blank" rel="noopener noreferrer" className="cinematic-btn-glass"><T k="location.open" /></a>
             </div>
           </div>
         </div>

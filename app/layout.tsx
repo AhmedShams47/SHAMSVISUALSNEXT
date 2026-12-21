@@ -22,6 +22,7 @@ const cormorant = localFont({
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0A0512' };
 
 export const metadata: Metadata = {
+  icons: { icon: '/images/v-logo.webp' },
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} · ${SITE.person} | ${SITE.jobTitle}`, template: `%s | ${SITE.name}` },
   description: 'Ahmed Shams (Shams Visuals) is a web developer and UI/UX designer in Dhaka, Bangladesh, building premium, cinematic websites, brand identities and motion work.',

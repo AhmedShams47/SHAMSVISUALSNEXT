@@ -34,6 +34,7 @@ function Chapter({project, index}: {project: Project; index: number}) {
   const {lang} = useLanguage();
   const bn = lang === 'bn';
   const {scrollYProgress} = useScroll({target:ref, offset:['start end','start start']});
+  const {scrollYProgress:exit}=useScroll({target:ref,offset:['start start','end start']});
   const zoom = useTransform(scrollYProgress,[0,1],[.84,1.04]);
   const recoil = useTransform(scrollYProgress,[.15,.85],['0%','-110%']);
   const lift = useTransform(scrollYProgress,[.15,.85],['0%','-80%']);
@@ -53,7 +54,7 @@ function Chapter({project, index}: {project: Project; index: number}) {
           <motion.i style={{y:lift,rotate:twist,opacity:fade}}/>
         </div>}
       </Link>
-        <StonePassage progress={scrollYProgress} dragon={index===0 || index===6 || index===12}/>
+        <StonePassage progress={scrollYProgress} exit={exit} dragon={index===0 || index===6 || index===12}/>
       </div>
       <div className="work-copy">
         <p className="text-xs tracking-widest uppercase">{String(index+1).padStart(2,'0')} / {projects.length} · {bn?names[index]:project.industry}</p>
