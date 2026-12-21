@@ -16,9 +16,20 @@ export function mountDragon() {
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(0,1,1,0,1,3000);
   camera.position.z=1400;
-  const portrait=new T.Mesh(new T.CircleGeometry(1,80),new T.MeshBasicMaterial({colorWrite:false}));
-  portrait.renderOrder=-10;
-  scene.add(portrait);
+  // Traced in 240 x 300 image coordinates. The mesh and photo share a parent,
+  // including responsive resizing, camera zoom and pointer parallax.
+  const contours:Record<string,number[][]>={
+    dragon:[[24,300],[27,252],[37,226],[25,222],[37,169],[43,148],[54,138],[85,128],[94,122],[93,113],[86,99],[76,94],[69,79],[73,75],[67,54],[70,35],[88,21],[115,15],[135,18],[142,27],[139,56],[144,70],[148,76],[142,84],[142,112],[139,119],[147,126],[181,134],[194,143],[219,217],[210,220],[212,239],[205,259],[195,268],[182,267],[188,300]],
+    gallery:[[105,300],[90,259],[91,231],[101,188],[109,175],[121,168],[151,158],[151,153],[143,151],[142,145],[140,138],[134,133],[137,128],[134,123],[140,120],[142,112],[145,105],[152,99],[166,92],[182,90],[194,92],[209,96],[216,106],[210,120],[196,139],[187,145],[188,151],[222,167],[231,175],[240,195],[240,300]]
+  };
+  const occluders:Record<string,T.Mesh>={};
+  const depthOnly=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide});
+  for(const kind of ['portrait','signature','dragon','gallery']){
+    const outline=contours[kind];
+    const shape=outline ? new T.ShapeGeometry(new T.Shape(outline.map(([x,y])=>new T.Vector2(x/240-.5,.5-y/300)))) : new T.CircleGeometry(.5,96);
+    const mesh=new T.Mesh(shape,depthOnly);
+    mesh.renderOrder=-10;mesh.visible=false;occluders[kind]=mesh;scene.add(mesh);
+  }
   const shine=(c:number,power:number,x:number,y:number,z:number)=>{
     const light=new T.DirectionalLight(c,power);
     light.position.set(x,y,z); scene.add(light);
@@ -27,8 +38,21 @@ export function mountDragon() {
   shine(0xffe9da,2.35,-3,6,4);
   shine(0xff9349,3.8,2,-2,-1);
   shine(0xbd9cff,3.9,2,2,-3);
-  const enamel=(color:number,metalness=.4,roughness=.33)=>new T.MeshStandardMaterial({color,metalness,roughness});
-  const dusk=enamel(0x251033), violet=enamel(0x673372), silver=enamel(0xd2a060), bone=enamel(0xffdc90), coal=enamel(0x100617);
+  // Mottled patina breaks up the smooth highlights on the horns and scutes.
+  const grain=new Uint8Array(128*128);
+  let seed=1927;
+  for(let i=0;i<grain.length;i++){
+    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+    grain[i]=Math.min(255,Math.max(0,158+52*sin(i*.27)*cos((i>>7)*.32)+85*(seed/4294967296-.5)));
+  }
+  const bronze=new T.DataTexture(grain,128,128,T.RedFormat);
+  bronze.wrapS=bronze.wrapT=T.RepeatWrapping;
+  bronze.minFilter=T.LinearMipmapLinearFilter;bronze.magFilter=T.LinearFilter;
+  bronze.generateMipmaps=true;bronze.needsUpdate=true;
+  const enamel=(color:number,metalness=.43,roughness=.41)=>new T.MeshStandardMaterial({
+    color,metalness,roughness,bumpMap:bronze,bumpScale:.055
+  });
+  const dusk=enamel(0x251033), violet=enamel(0x572332), silver=enamel(0xbf894d), bone=enamel(0xe7c381), coal=enamel(0x100617);
   const fire=new T.MeshBasicMaterial({color:0xff5d18});
   const white=new T.MeshBasicMaterial({color:0xfff5db});
   const ball=new T.SphereGeometry(1,20,14);
@@ -166,7 +190,7 @@ export function mountDragon() {
   }));
   head.add(flame);
   const sparks=instances(new T.SphereGeometry(1,6,4),new T.MeshBasicMaterial({transparent:true,opacity:.74,blending:T.AdditiveBlending,depthWrite:false}),94);
-  const palette=[0x4a153e,0x993266,0x682574,0x50255f,0x89403a,0xefbd78,0xefbd78,0x89403a,0x50255f,0x682574,0x993266];
+  const palette=[0x401825,0x9c5030,0x6f3443,0x582437,0x996041,0xd4a862,0xdbad68,0x996041,0x582437,0x6f3443,0x9c5030];
   for(let i=0;i<count*lanes;i++){
     const tone=new T.Color(palette[i%lanes]);
     scales.setColorAt(i,tone.multiplyScalar(.76+.4*(.5+.5*sin(i*372.31))));
@@ -176,69 +200,56 @@ export function mountDragon() {
   const path=Array.from({length:count+1},()=>new V());
   let anchor:HTMLElement|null=null;
   let width=0,height=0,last=0,time=0,frame=0,aim=0,look=0,opacity=0;
-  const rectangle=new T.Mesh(new T.PlaneGeometry(),portrait.material);
-  rectangle.renderOrder=-10;scene.add(rectangle);
   const observer=new ResizeObserver(resize);
+  let size=0,cx=0,cy=0;
   function resize(){
     if(!anchor)return;
+    const kind=anchor.dataset.flight!;
     const w=anchor.clientWidth,h=anchor.clientHeight;
-    width=Math.ceil(w*1.96);height=Math.ceil(h*1.96);
-    renderer.setPixelRatio(Math.min(devicePixelRatio,1.75,Math.sqrt(1300000/(width*height))));
+    const full=!!contours[kind];
+    width=Math.ceil(w*(full?1.25:2.08));height=Math.ceil(h*(full?1:2.1));
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.sqrt(1580000/(width*height))));
     renderer.setSize(width,height);
     camera.right=width;camera.top=height;camera.updateProjectionMatrix();
-    portrait.position.set(width/2,height/2,0);portrait.scale.setScalar(w/2);
-    rectangle.position.copy(portrait.position);rectangle.scale.set(w,h,1);
-    portrait.visible=['portrait','dragon','gallery'].includes(anchor.dataset.flight||'');
-    if(anchor.dataset.flight!=='portrait'){
-      portrait.position.y+=h*.245;
-      portrait.scale.set(w*.44,h*.49,1);
-      portrait.position.z=2*h;
+    for(const [key,mesh] of Object.entries(occluders)){
+      mesh.visible=key===kind;
+      mesh.position.set(width/2,height/2,0);mesh.scale.set(w,h,1);
     }
-    rectangle.visible=['project','film'].includes(anchor.dataset.flight||'');
+    size=kind==='gallery'?w*.25:kind==='dragon'?w*.411:w*.68;
+    cx=width/2+(kind==='gallery'?w*.208:0);
+    cy=height/2+h*(kind==='gallery'?-.087:kind==='dragon'? .023:-.172);
   }
-  // The curve is evaluated in the local coordinates of the picture. The tail
-  // visits the same bends as the head with a delay, independent of page motion.
+  // A continuous horizontal helix around the neck. The world vertical
+  // stabilizes the spine even when the head travels directly toward us.
+  const vertical=new V(0,1,0);
   function draw(){
-    if(!anchor || !width || !height)return;
-    const kind=anchor.dataset.flight;
-    const card=rectangle.visible;
-    const hero=!card && kind!=='portrait';
-    const radius=width/3.92, ry=height/3.92;
-    const size=Math.min(radius,ry);
-    const unit=Math.min(17,size*(card? .066:hero? .084:.115));
-    const rate=card? .43:.51;
-    const phase=time*rate-2.1;
+    if(!anchor || !size)return;
+    const kind=anchor.dataset.flight!;
+    const hero=!!contours[kind];
+    const unit=Math.min(19,size*(hero ? .068 : .081));
+    const phase=time*.475-.91;
     look+=(aim-look)*.08;
-    const bend=(n:number)=>card ? n*(1.37-.37*n*n) : n;
     for(let i=0;i<=count;i++){
       const u=i/count;
-      const past=time-u*(card?6.1:8.75);
-      const a=past*rate-2.1+.23*sin(past*.91)+.1*sin(past*1.47);
-      const ripple=sin(a*3-time*1.37)*(.055+u*.05);
-      const roll=.24*sin(past*.4)+.07*cos(past);
-
-      // Reverse on alternate laps in the concealed portion of the orbit.
-      const turnBlend=kind==='portrait' ? Math.tanh(6*sin((PI/2-a)*.5)) : 1;
-      const x=bend(cos(a))*turnBlend*(card? .99:hero?1.11:1.34)+ripple*.62;
-      const y=bend(sin(a))*(card? .99:hero? .86:.98)+ripple*.81
-        -(kind==='portrait' ? .38*smooth((sin(a)-.44)/.56) : 0);
-      const depth=-sin(a+.44*sin(past*.49))+.21*cos(a*2+time*.56);
-      const sweep=kind==='portrait' ? .33*sin(2*a+past*.21)*smooth(sin(a)) : 0;
-      const perspective=1+depth*.088;
-      path[i].set(width/2+radius*(x-y*roll*.5)*perspective,
-        height/2+ry*(y+x*roll*(card? .23:.83)-(card?0:.085))*perspective,
-        size*(depth*.79+sweep));
+      const a=phase-u*4.46;
+      const angle=a+.105*sin(1.8*a+.32*time);
+      const depth=cos(angle);
+      const wave=sin(2.45*a-time*.94);
+      const reach=1+.024*wave+.019*sin(a*2+.65*time);
+      const x=sin(angle)*reach;
+      const y=-(hero ? .34 : .41)*depth+.095*wave*depth+.155*x*sin(time*.46)
+        +.042*sin(3.6*a-time*.73)*depth;
+      path[i].set(cx+size*x*(1+depth*.045),cy+size*y,size*depth*.87);
     }
     for(let i=0;i<count;i++){
       const u=i/count, p=path[i];
-      const r=unit*(.81+.22*sin(PI*u*1.45))*(1-pow(u,2.1))*(1+.16*p.z/size)+.12;
+      const r=unit*(.8+.25*sin(PI*u*1.45))*(1-pow(u,2.1))*(1+.16*p.z/size)+.12;
       tangent.subVectors(p,path[i+1]).normalize();
-      normal.set(0,0,1).cross(tangent).normalize();
-      up.crossVectors(tangent,normal);
+      up.crossVectors(tangent,vertical).normalize();
+      normal.crossVectors(up,tangent).normalize();
       basis.makeBasis(tangent,normal,up);
       // Bank the back toward the outside of the turn and roll as the head dives.
-      const bank=.38*sin(time*1.13-u*5.3)+.31*sin(time*.51-u*3.7)
-        +(kind==='portrait' ? PI*smooth(.5-3*sin((PI/2-((time-u*8.75)*rate-2.1))*.5)) : 0);
+      const bank=.19*sin(time*1.13-u*5.3)+.15*sin(time*.51-u*3.7);
       basis.multiply(turn.makeRotationX(bank));
       normal.setFromMatrixColumn(basis,1);up.setFromMatrixColumn(basis,2);
       for(const {index,side,leg,foot} of limbs){
@@ -276,7 +287,7 @@ export function mountDragon() {
         scratch.updateMatrix();scales.setMatrixAt(i*lanes+j,scratch.matrix);
       }
     }
-    const burst=kind==='portrait' ? smooth((cos(phase+1.71)-.925)/.066) : 0;
+    const burst=kind==='portrait' ? smooth((cos(phase+.15)-.925)/.066) : 0;
     const blink=.05+.95*smooth((1-cos(time*1.96))/.044);
     eyes.forEach((eye,i)=>{
       eye.scale.y=(i%2 ? .13 : .165)*blink;
@@ -288,12 +299,12 @@ export function mountDragon() {
     flame.material.uniforms.clock.value=time;
     flame.material.uniforms.heat.value=burst;
     flame.position.set(2.34+2.3*burst,-.62-.42*burst,0);
-    flame.rotation.z=-.14;
+    flame.rotation.z=.08;
     flame.scale.set(4.6*burst,2.55*burst,1);
     if(sparks.visible){
       for(let i=0;i<sparks.count;i++){
         const u=(i*.617+time*1.78)%1, reach=u*burst;
-        scratch.position.set(3+reach*4.8,-.86-.75*reach+reach*sin(i*73+time*7),reach*cos(i*29));
+        scratch.position.set(3+reach*4.8,-.86+.12*reach+reach*sin(i*73+time*7),reach*cos(i*29));
         scratch.position.applyMatrix4(head.matrixWorld);
         scratch.scale.setScalar(unit*burst*(1-u)*(.025+.038*(i%3)));
         scratch.updateMatrix();sparks.setMatrixAt(i,scratch.matrix);
@@ -301,7 +312,7 @@ export function mountDragon() {
     }
     for(const m of [spine,scales,crest,mane,sparks])m.instanceMatrix.needsUpdate=true;
     opacity=Math.min(1,opacity+.065);
-    canvas.style.opacity=String(smooth(opacity)*(kind==='studio' ? .22 : hero? .66:card? .84:1));
+    canvas.style.opacity=String(smooth(opacity)*(hero ? .94 : 1));
     renderer.render(scene,camera);
   }
   function tick(now:number){
@@ -324,6 +335,6 @@ export function mountDragon() {
   return {focus,dispose(){
     focus(null);window.removeEventListener('pointermove',pointer);
     scene.traverse(m=>{if(m instanceof T.Mesh){m.geometry.dispose();m.material.dispose();if(m instanceof T.InstancedMesh)m.dispose();}});
-    renderer.dispose();
+    bronze.dispose();renderer.dispose();
   }};
 }

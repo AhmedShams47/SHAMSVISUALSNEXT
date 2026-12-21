@@ -1,35 +1,36 @@
 'use client';
 
 import { useSceneReducedMotion } from '@/hooks/use-scene-reduced-motion';
-
 import { motion, type MotionValue, useTransform } from 'framer-motion';
 import styles from './StonePassage.module.css';
 
-const stones = [
-  { x:-45, y:-32, size:20, speed:.83, angle:31 },
-  { x:43, y:-25, size:12, speed:.63, angle:-42 },
-  { x:-32, y:34, size:16, speed:.72, angle:-14 },
-  { x:46, y:30, size:26, speed:1.1, angle:53 },
-  { x:22, y:-44, size:8, speed:.50, angle:-64 },
-  { x:-46, y:9, size:9, speed:.54, angle:12 },
-  { x:8, y:46, size:7, speed:.44, angle:81 },
+type Track = {progress:MotionValue<number>;exit:MotionValue<number>};
+const positions = [
+  [-45,-32,18], [43,-25,12], [-34,37,15], [46,32,21],
+  [22,-44,8], [-46,9,9], [8,46,7],
 ];
 
-function Rock({i,progress,exit,reduced}:{i:number; exit:MotionValue<number>; progress:MotionValue<number>; reduced:boolean}){
-  const rock=stones[i];
+function Rock({i,progress,exit,reduced,variant}:{i:number;reduced:boolean;variant:number} & Track){
+  const [x,y,size]=positions[(i+variant*3)%positions.length];
+  const seed=variant*1.83+i*2.39;
+  const speed=.52+.38*(1+Math.sin(seed))/2;
+  const angle=seed*39;
+  const sign=variant%2?-1:1;
   const transform=useTransform([progress,exit],([p,out]:number[])=>{
-    const distance=.48+rock.speed*p;
-    return 'translate(-50%, -50%) translate('+rock.x*(distance+out*.47)+'cqw,'+(rock.y*distance+out*rock.speed*45)+'cqh) rotate('+(rock.angle+(32*p+out*85)*rock.speed)+'deg) scale('+(.42+distance*.63+out*.32)+')';
+    const wave=Math.sin(p*Math.PI+seed)*Math.sin(p*Math.PI);
+    const distance=.65+speed*p*.62;
+    const dx=sign*(x*(distance+out*.36)+wave*8);
+    const dy=y*distance+out*speed*38+wave*5;
+    const turn=angle+(p*48+out*63)*Math.cos(seed);
+    return 'translate(-50%,-50%) translate('+dx+'cqw,'+dy+'cqh) rotate('+turn+'deg) scale('+(.45+distance*.54+out*.16)+')';
   });
-  return <motion.img className={styles.rock} src={'/images/minerals/basalt-'+(1+i%4)+'.webp'} alt="" loading="lazy"
-    style={{width:rock.size+'%',transform: reduced?'translate(-50%, -50%) translate('+rock.x+'cqw,'+rock.y+'cqh) rotate('+rock.angle+'deg)':transform}}/>;
+  return <motion.img className={styles.rock} src={'/images/minerals/basalt-'+(1+(i+variant)%4)+'.webp'} alt="" loading="lazy"
+    style={{width:size*(variant ? .66 : .84)+'%',transform: reduced?'translate(-50%,-50%) translate('+sign*x+'cqw,'+y+'cqh) rotate('+angle+'deg)':transform}}/>;
 }
 
-export default function StonePassage({progress,exit,dragon=false}:{exit:MotionValue<number>;progress:MotionValue<number>;dragon?:boolean}){
+export default function StonePassage({progress,exit,variant=0}:Track & {variant?:number}){
   const reduced=!!useSceneReducedMotion();
-  const drift=useTransform(progress,[0,1],['translateX(7%) scale(.82)','translateX(-6%) scale(1.14)']);
   return <div aria-hidden="true" className={styles.field}>
-    {dragon && <motion.img className={styles.guardian} src="/images/dragon-face.jpg" alt="" loading="lazy" style={{transform:reduced?'none':drift}}/>}
-    {stones.map((_,i)=><Rock key={i} i={i} exit={exit} progress={progress} reduced={reduced}/>)}
+    {positions.slice(0,variant ? 3+variant%2 : 5).map((_,i)=><Rock key={i} i={i} variant={variant} exit={exit} progress={progress} reduced={reduced}/>)}
   </div>;
 }

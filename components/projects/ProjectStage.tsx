@@ -43,10 +43,10 @@ function Chapter({project, index}: {project: Project; index: number}) {
   const fade = useTransform(scrollYProgress,[.2,.85],[.68,0]);
   return <article ref={ref} id={'chapter-'+project.id} className="work-chapter" style={{backgroundImage:'radial-gradient(ellipse at 50% 45%, '+tones[index]+', transparent 73%)'}}>
     <div className="work-panel">
-      <div className="work-art-stage" data-flight="project">
+      <div className="work-art-stage">
       <Link href={'/projects/'+project.id} className="work-window" aria-label={(bn?'কেস স্টাডি দেখুন · ':'Open case study · ')+project.title}>
         <motion.div className="absolute inset-0" style={{scale:reduced?1:zoom}}>
-          <Image src={project.image} alt={project.title} fill sizes="(min-width: 900px) 55vw, 95vw" className="object-cover" />
+          <Image src={project.image} alt={project.title} fill quality={89} sizes="(min-width: 900px) 64vw, 100vw" className="object-cover" />
         </motion.div>
         {!reduced && <div className="shards" aria-hidden="true">
           <motion.i style={{x:split,rotate:twist,opacity:fade}}/>
@@ -54,7 +54,7 @@ function Chapter({project, index}: {project: Project; index: number}) {
           <motion.i style={{y:lift,rotate:twist,opacity:fade}}/>
         </div>}
       </Link>
-        <StonePassage progress={scrollYProgress} exit={exit} dragon={index===0 || index===6 || index===12}/>
+        <StonePassage progress={scrollYProgress} exit={exit} variant={index+1}/>
       </div>
       <div className="work-copy">
         <p className="text-xs tracking-widest uppercase">{String(index+1).padStart(2,'0')} / {projects.length} · {bn?names[index]:project.industry}</p>
@@ -84,7 +84,7 @@ export default function ProjectStage(){
     </header>
     {projects.map((project,index)=><Chapter key={project.id} project={project} index={index}/>)}
     <div className="tour-signature">
-      <span className="relative" data-flight="portrait"><img src="/images/portrait-home.webp" alt="Ahmed Shams" loading="lazy" width={192} height={192}/></span>
+      <span className="relative" data-flight="signature"><img src="/images/portrait-home.webp" alt="Ahmed Shams" loading="lazy" width={192} height={192}/></span>
       <Link href="/about" className="cinematic-btn-glass">{lang==='bn'?'আহমেদ শামসের পরিচয়':'Meet Ahmed Shams'} →</Link>
     </div>
   </section>;

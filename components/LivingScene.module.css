@@ -47,3 +47,33 @@
   .dragon .media .art { object-position: center top; height: 75%; }
   .portrait .media .art, .gallery .media .art { object-position: center top; }
 }
+
+/* Keep the depth mesh in exactly the same coordinate space as each photograph. */
+.dragon .media, .gallery .media { container-type:size; }
+.portraitFrame {
+  position:absolute;
+  width:min(100cqw,80.0285cqh);
+  aspect-ratio:1122/1402;
+  top:50%;
+  left:76%;
+  transform:translate(-76%,-50%);
+  isolation:isolate;
+}
+.gallery .portraitFrame { left:85%; transform:translate(-85%,-50%); }
+.scene .media .portraitFrame .art { width:100%; height:100%; object-fit:fill; }
+@media(max-width:767px){
+  .portraitFrame,.gallery .portraitFrame { top:0; left:50%; transform:translateX(-50%); }
+  .dragon .portraitFrame { width:min(100cqw,60.0214cqh); }
+}
+.gallery .shade { background:linear-gradient(90deg,#0b0910 12%, #0b0910ab 45%,transparent 72%),linear-gradient(0deg,#0b0910,transparent 19%); }
+.gallery .media { opacity:1; }
+.gallery .portraitFrame { left:90%; transform:translate(-90%,-50%); }
+.scene .portraitFrame canvas { filter:drop-shadow(0 5px 5px #04010acc) brightness(1.23); }
+.gallery .portraitFrame img.art { filter:brightness(1.14) contrast(.94) saturate(.88) blur(.36px); mask-image:linear-gradient(90deg,transparent,#000 26%,#000 96%,transparent); }
+.dragon .shade { background:linear-gradient(90deg,#0b0910 0%,rgba(11,9,16,.86) 25%,transparent 62%),linear-gradient(0deg,#0b0910,transparent 26%); }
+@media(max-width:767px) {
+  .gallery .portraitFrame { left:50%; transform:translateX(-50%); width:min(100cqw,390px); }
+  .gallery .portraitFrame img.art { mask-image:linear-gradient(0deg,transparent,#000 25%); }
+  .gallery .shade { background:linear-gradient(0deg,#0b0910 calc(100% - 375px),transparent calc(100% - 278px)); }
+  .dragon .shade { background:linear-gradient(0deg,#0b0910 0%,#0b0910db 43%,transparent 68%); }
+}

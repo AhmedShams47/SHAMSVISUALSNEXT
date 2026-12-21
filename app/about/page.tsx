@@ -65,13 +65,13 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.1} className="w-full max-w-sm mx-auto lg:mx-0 lg:w-80 xl:w-96 flex-shrink-0">
-            <div className="relative" data-flight="film"><div className="visual-verse relative rounded-3xl overflow-hidden border border-white/8" style={{ aspectRatio: '9/14' }}>
+            <div className="visual-verse relative rounded-3xl overflow-hidden border border-white/8" style={{ aspectRatio: '9/14' }}>
               <LazyVideo mp4Src="/videos/particle-transition.mp4" poster="/images/portrait-home.webp" loop rootMargin="0px" pauseWhenHidden objectFit="cover" playbackRate={0.8} videoFilter="brightness(0.85) contrast(1.05) saturate(1.1)" className="absolute inset-0 w-full h-full" />
               <div className="absolute z-[6] bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                 <p className="font-display text-sm font-bold text-white">Visual Verse</p>
                 <p className="text-[0.65rem] text-white/60 tracking-[0.2em]"><LocalText text={"CREATIVE MOTION STUDY"}/></p>
               </div>
-            </div></div>
+            </div>
           </Reveal>
         </div>
       </section>

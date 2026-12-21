@@ -27,7 +27,7 @@ export default function HomePage() {
     <>
       <section className="home-intro relative isolate min-h-[90svh] flex flex-col justify-end px-6 sm:px-10 md:px-14 lg:px-20 pb-20 pt-40 sm:pt-28 overflow-hidden" aria-label="Introduction">
         <LivingScene scene="dragon" image="/images/portrait-home.webp" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
 
 
         <div className="relative z-10 w-full max-w-7xl mx-auto">

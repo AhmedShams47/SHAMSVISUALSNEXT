@@ -60,14 +60,17 @@ export default function LivingScene({ scene, poster, image }: { scene: Scene; po
   return (
     <div ref={root} aria-hidden="true" className={`${styles.scene} ${styles[scene]}`} data-active={enabled && visible ? 'true' : 'false'}>
       <div className={styles.media}>
-        {image && <img src={image} alt="" className={styles.art} />}
+        {image && (scene === 'dragon' || scene === 'gallery' ?
+          <div data-flight={scene} className={styles.portraitFrame}>
+            <img src={image} alt="" className={styles.art} />
+          </div> : <img src={image} alt="" className={styles.art} />)}
         {!image && <img src={poster || (scene === 'dragon' ? '/images/poster-1080.jpg' : fallback)} alt="" className={styles.art} fetchPriority={scene === 'dragon' ? 'high' : 'auto'} />}
         {scene === 'dragon' && enabled && !image && <LazyVideo mp4Src={video} poster={poster || '/images/poster-1080.jpg'} loop={false} rootMargin="0px" pauseWhenHidden playbackRate={0.85} className="absolute inset-0 w-full h-full" />}
       </div>
       <div className={styles.space}><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.glint}/></div>
       <div className={styles.shade}/>
       <div className={styles.grid}/>
-      {image && ['dragon','gallery','studio'].includes(scene) && <div data-flight={scene} className="flight-anchor"/>}
+
     </div>
   );
 }
