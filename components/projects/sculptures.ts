@@ -43,7 +43,7 @@ function sculpture(id:string) {
       box(w,h,.055,c,-r*Math.sin(a),r*Math.cos(a),z,.015).rotation.z=a+tilt;
     }
   }
-  let animate = (t:number) => root.rotation.set(.22, t*4-.25, -.18);
+  let animate: (t:number) => void = (t:number) => root.rotation.set(.22, t*4-.25, -.18);
   switch(id) {
     case 'real-estate-visuals': {
       // A cutaway tower opens floor by floor.
@@ -98,7 +98,7 @@ function sculpture(id:string) {
         [minute,hour].forEach((m,i)=>{
           const angle=i?1+t*.75:-.8+t*9;
           m.rotation.z=angle;
-          m.position.set(-Math.sin(angle)*(i?.2:.285),Math.cos(angle)*(i?.2:.285),i?.23:.26);
+          m.position.set(-Math.sin(angle)*(i ? .2 : .285),Math.cos(angle)*(i ? .2 : .285),i ? .23 : .26);
         });
       };
       break;
@@ -280,7 +280,7 @@ export function mount(canvas:HTMLCanvasElement,stage:HTMLElement,id:string,rever
     previous=p;
     const t=p-.5;
     const side=reverse?-1:1;
-    const dx=side*(22*Math.sin(pi*2*p)-9);
+    const dx=side*(13*Math.sin(pi*2*p)-9);
     const dy=-86*t+8*Math.sin(pi*4*t);
     const scale=.78+.27*Math.cos(pi*t);
     canvas.style.transform='translate3d('+dx+'%,'+dy+'%,0) scale('+scale+')';
