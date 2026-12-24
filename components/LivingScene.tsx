@@ -33,9 +33,8 @@ export default function LivingScene({ scene, poster, image }: { scene: Scene; po
       scrollFrame = requestAnimationFrame(() => {
         const rect = parent.getBoundingClientRect();
         const p = media.matches ? 0 : Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height * .8)));
-        el.style.setProperty('--eye-zoom', String(1 + p * .38));
-        el.style.setProperty('--eye-blur', `${p * p * 8}px`);
-        el.style.setProperty('--eye-alpha', String(1 - p * .58));
+        el.style.setProperty('--eye-zoom', String(1 + p * .12));
+        el.style.setProperty('--eye-alpha', String(1 - p * .36));
       });
     };
     if (scene === 'dragon') { window.addEventListener('scroll', scroll, {passive:true}); window.addEventListener('resize',scroll); media.addEventListener('change',scroll); scroll(); }
@@ -61,15 +60,15 @@ export default function LivingScene({ scene, poster, image }: { scene: Scene; po
     <div ref={root} aria-hidden="true" className={`${styles.scene} ${styles[scene]}`} data-active={enabled && visible ? 'true' : 'false'}>
       <div className={styles.media}>
         {image && (scene === 'dragon' || scene === 'gallery' ?
-          <div data-flight={scene} className={styles.portraitFrame}>
-            <img src={image} alt="" className={styles.art} />
+          <div className={styles.portraitFrame}>
+            <img src={image} alt="" fetchPriority="high" width={1122} height={1402} className={styles.art} />
           </div> : <img src={image} alt="" className={styles.art} />)}
         {!image && <img src={poster || (scene === 'dragon' ? '/images/poster-1080.jpg' : fallback)} alt="" className={styles.art} fetchPriority={scene === 'dragon' ? 'high' : 'auto'} />}
         {scene === 'dragon' && enabled && !image && <LazyVideo mp4Src={video} poster={poster || '/images/poster-1080.jpg'} loop={false} rootMargin="0px" pauseWhenHidden playbackRate={0.85} className="absolute inset-0 w-full h-full" />}
       </div>
-      <div className={styles.space}><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.glint}/></div>
+      {scene !== 'dragon' && scene !== 'gallery' && <div className={styles.space}><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.orbit}/><div className={styles.glint}/></div>}
       <div className={styles.shade}/>
-      <div className={styles.grid}/>
+      
 
     </div>
   );

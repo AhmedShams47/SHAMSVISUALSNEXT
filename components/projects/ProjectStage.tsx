@@ -1,12 +1,8 @@
 'use client';
 
-import { useSceneReducedMotion } from '@/hooks/use-scene-reduced-motion';
-
-import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import StonePassage from '@/components/StonePassage';
+import KineticObject from './KineticObject';
 import { projects, type Project } from '@/lib/projects-data';
 import { useLanguage } from '@/lib/language-context';
 
@@ -28,47 +24,49 @@ const briefs = [
  'মোটরসাইকেলের নকশা এবং মডেলগুলো ঘুরে দেখার অভিজ্ঞতা।'
 ];
 
+const summaries = [
+  'A property gallery pairs each home with its floor plan so visitors can check the layout before making an enquiry.',
+  'Fragrance notes and close-up photography guide shoppers from the collection to a single bottle.',
+  'Large product portraits put the metalwork and stone settings in focus, with an enquiry link beside each piece.',
+  'A dark dial against a quiet backdrop draws attention to the hands, markers and finish of each watch.',
+  'An editorial lookbook leads from full outfits to the individual pieces in the collection.',
+  'A clear product directory helps people find medicine information and contact the right team.',
+  'Visitors can compare membership options, choose a training programme and book a session.',
+  'Product photos lead into side-by-side specs so buyers can compare devices before getting in touch.',
+  'Close-ups show how each formula looks and feels, with ingredients alongside the product.',
+  'A bold collection grid lets shoppers move from the latest drop to a closer look at each shoe.',
+  'A project-led portfolio introduces the team through its work and gives prospective clients a place to start a brief.',
+  'Drivers in Moghbazar can check repair services, locate the workshop and call from the same page.',
+  'Riders can explore each bike, compare technical details and request a test ride.'
+];
+
 function Chapter({project, index}: {project: Project; index: number}) {
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useSceneReducedMotion();
   const {lang} = useLanguage();
   const bn = lang === 'bn';
-  const {scrollYProgress} = useScroll({target:ref, offset:['start end','start start']});
-  const {scrollYProgress:exit}=useScroll({target:ref,offset:['start start','end start']});
-  const zoom = useTransform(scrollYProgress,[0,1],[.84,1.04]);
-  const recoil = useTransform(scrollYProgress,[.15,.85],['0%','-110%']);
-  const lift = useTransform(scrollYProgress,[.15,.85],['0%','-80%']);
-  const twist = useTransform(scrollYProgress,[.15,.85],[0,19]);
-  const split = useTransform(scrollYProgress,[0.15,.85],['0%','110%']);
-  const fade = useTransform(scrollYProgress,[.2,.85],[.68,0]);
-  return <article ref={ref} id={'chapter-'+project.id} className="work-chapter" style={{backgroundImage:'radial-gradient(ellipse at 50% 45%, '+tones[index]+', transparent 73%)'}}>
+  const words = project.title.replace(/ Visuals$/, '').split(' ');
+  const last = words.pop();
+  const url = '/projects/' + project.id;
+  return <article id={'chapter-'+project.id} className="work-chapter"
+    style={{backgroundImage:'radial-gradient(ellipse at '+(index%2?'74%':'26%')+' 48%, '+tones[index]+'58, transparent 60%)'}}>
     <div className="work-panel">
       <div className="work-art-stage">
-      <Link href={'/projects/'+project.id} className="work-window" aria-label={(bn?'কেস স্টাডি দেখুন · ':'Open case study · ')+project.title}>
-        <motion.div className="absolute inset-0" style={{scale:reduced?1:zoom}}>
-          <Image src={project.image} alt={project.title} fill quality={89} sizes="(min-width: 900px) 64vw, 100vw" className="object-cover" />
-        </motion.div>
-        {!reduced && <div className="shards" aria-hidden="true">
-          <motion.i style={{x:split,rotate:twist,opacity:fade}}/>
-          <motion.i style={{x:recoil,opacity:fade}}/>
-          <motion.i style={{y:lift,rotate:twist,opacity:fade}}/>
-        </div>}
-      </Link>
-        <StonePassage progress={scrollYProgress} exit={exit} variant={index+1}/>
+        <Link href={url} className="work-window" aria-label={(bn?'কেস স্টাডি দেখুন · ':'Open case study · ')+project.title}>
+          <Image src={project.image} alt={project.title} fill quality={86} sizes="(min-width: 960px) 52vw, 92vw" className="object-cover" />
+        </Link>
+        <KineticObject id={project.id} reverse={index%2===1}/>
       </div>
       <div className="work-copy">
-        <p className="text-xs tracking-widest uppercase">{String(index+1).padStart(2,'0')} / {projects.length} · {bn?names[index]:project.industry}</p>
-        <h3 className="font-display text-3xl md:text-5xl">{bn?names[index]:project.title}</h3>
-        <p>{bn?briefs[index]:project.caseStudy.problem}</p>
-        <p>{bn?null:project.caseStudy.solution.split('. ')[0]+'.'}</p>
-        <ul className="work-features">{project.caseStudy.features.slice(0,3).map(f=><li key={f}>{f}</li>)}</ul>
-        <div className="flex flex-wrap justify-center gap-3">
-          <Link href={'/projects/'+project.id} className="cinematic-btn-primary">{bn?'কেস স্টাডি দেখুন':'Explore case study'} ↗</Link>
+        <p className="work-number"><span>{String(index+1).padStart(2,'0')}</span> / {projects.length} &nbsp; {bn?'স্বতন্ত্র প্রজেক্ট':'Independent concept'}</p>
+        <h3 className="font-display">{bn ? names[index] : <>{words.join(' ')} <em>{last}</em></>}</h3>
+        <p className="work-summary">{bn ? briefs[index] : summaries[index]}</p>
+        <div className="work-actions">
+          <Link href={url} className="cinematic-btn-primary">{bn?'কেস স্টাডি':'Case study'} ↗</Link>
           <a href={project.demoUrl} target="_blank" rel="noreferrer" className="cinematic-btn-glass">{bn?'ওয়েবসাইট দেখুন':'Visit website'} ↗</a>
         </div>
-        <nav aria-label={bn?'প্রজেক্ট পরিবর্তন':'Browse chapters'} className="flex flex-wrap justify-center items-center gap-5">
+        <nav aria-label={bn?'প্রজেক্ট পরিবর্তন':'Browse chapters'}>
           {index>0 && <a href={'#chapter-'+projects[index-1].id}>← {bn?'আগের কাজ':'Previous'}</a>}
           {index<projects.length-1 && <a href={'#chapter-'+projects[index+1].id}>{bn?'পরের কাজ':'Next project'} →</a>}
+          <a href="#all-projects">{bn?'সব কাজ':'Index'} ↓</a>
         </nav>
       </div>
     </div>
@@ -78,13 +76,13 @@ function Chapter({project, index}: {project: Project; index: number}) {
 export default function ProjectStage(){
   const {lang}=useLanguage();
   return <section id="project-tour" className="work-tour" aria-labelledby="tour-title">
-    <header className="text-center px-6 pt-14">
-      <h2 id="tour-title" className="font-display text-4xl md:text-6xl">{lang==='bn'?'গতিশীল ডিজাইন':'Design in motion'}</h2>
+    <header className="text-center px-6 py-14">
+      <h2 id="tour-title" className="font-display text-4xl md:text-6xl">{lang==='bn'?'গতিশীল ডিজাইন':<>Design in <em>motion</em></>}</h2>
       <a className="inline-block p-3 underline" href="#all-projects">{lang==='bn'?'সব প্রজেক্ট দেখুন':'Browse the project index'}</a>
     </header>
     {projects.map((project,index)=><Chapter key={project.id} project={project} index={index}/>)}
     <div className="tour-signature">
-      <span className="relative" data-flight="signature"><img src="/images/portrait-home.webp" alt="Ahmed Shams" loading="lazy" width={192} height={192}/></span>
+      <span className="relative"><img src="/images/portrait-home.webp" alt="Ahmed Shams" loading="lazy" width={192} height={192}/></span>
       <Link href="/about" className="cinematic-btn-glass">{lang==='bn'?'আহমেদ শামসের পরিচয়':'Meet Ahmed Shams'} →</Link>
     </div>
   </section>;

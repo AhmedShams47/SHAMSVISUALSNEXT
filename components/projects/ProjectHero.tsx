@@ -16,9 +16,9 @@ export default function ProjectHero() {
       <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(0deg,#0b0910,transparent 23%)' }} />
 
       <div className="project-intro max-w-5xl mx-auto text-center relative z-10">
-        <div className="hero-fade flex flex-col items-center gap-3 mb-8"><img src="/images/v-logo.webp" alt="" width={72} height={72} className="brand-glass-mark w-14 h-14 md:w-[72px] md:h-[72px] object-contain"/><p className="text-primary text-xs font-display font-bold tracking-[0.24em] uppercase">Shams Visuals <span aria-hidden="true">/</span> <LocalText text={"Portfolio"}/></p></div>
+        <p className="studio-label hero-fade">Shams Visuals <span aria-hidden="true">/</span> <LocalText text="Portfolio"/></p>
         <h1 id="projects-title" className="hero-rise font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-[0.95] tracking-tight" style={{ animationDelay: '0.08s' }}>
-          <LocalText text="Selected works &"/> <span className="prime-text prime-glow"><LocalText text={"case studies"}/></span>
+          <LocalText text="Selected works &"/> <em><LocalText text={"case studies"}/></em>
         </h1>
         <p className="hero-rise text-lg sm:text-xl font-medium text-muted-foreground max-w-2xl mx-auto leading-relaxed" style={{ animationDelay: '0.18s' }}>
           <LocalText text={"I built these websites to explore how people find a home, choose a product or book a service. Open a project to see my decisions and try the live demo."}/>
