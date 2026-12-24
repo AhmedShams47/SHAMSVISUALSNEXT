@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Languages } from 'lucide-react';
+import { Languages, ArrowUpRight } from 'lucide-react';
 import shamsLogoNav from '@/assets/shams-logo-nav.jpg';
 import { useLanguage } from '@/lib/language-context';
 import { SITE } from '@/lib/site';
@@ -35,7 +35,7 @@ export default function Navbar() {
           <button onClick={toggleLang} aria-label={lang === 'en' ? 'Switch to Bangla' : 'Switch to English'}>
             <Languages size={17} aria-hidden="true" /> {lang === 'en' ? 'BN' : 'EN'}
           </button>
-          <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">{t('nav.connect')} ↗</a>
+          <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">{t('nav.connect')} <ArrowUpRight size={15} aria-hidden="true"/></a>
         </div>
       </div>
     </nav>

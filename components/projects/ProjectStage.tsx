@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import KineticObject from './KineticObject';
@@ -60,8 +61,8 @@ function Chapter({project, index}: {project: Project; index: number}) {
         <h3 className="font-display">{bn ? names[index] : <>{words.join(' ')} <em>{last}</em></>}</h3>
         <p className="work-summary">{bn ? briefs[index] : summaries[index]}</p>
         <div className="work-actions">
-          <Link href={url} className="cinematic-btn-primary">{bn?'কেস স্টাডি':'Case study'} ↗</Link>
-          <a href={project.demoUrl} target="_blank" rel="noreferrer" className="cinematic-btn-glass">{bn?'ওয়েবসাইট দেখুন':'Visit website'} ↗</a>
+          <Link href={url} className="cinematic-btn-primary">{bn?'কেস স্টাডি':'Case study'} <ArrowUpRight size={16} aria-hidden="true"/></Link>
+          <a href={project.demoUrl} target="_blank" rel="noreferrer" className="cinematic-btn-glass">{bn?'ওয়েবসাইট দেখুন':'Visit website'} <ArrowUpRight size={16} aria-hidden="true"/></a>
         </div>
         <nav aria-label={bn?'প্রজেক্ট পরিবর্তন':'Browse chapters'}>
           {index>0 && <a href={'#chapter-'+projects[index-1].id}>← {bn?'আগের কাজ':'Previous'}</a>}

@@ -14,7 +14,6 @@
 .orbit:nth-child(2){width:min(52vw,650px);animation-duration:31s;animation-delay:-10s;border-style:dashed;opacity:.5}
 .orbit:nth-child(3){width:min(72vw,880px);animation-duration:40s;animation-direction:reverse;opacity:.25}
 .glint{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 42%,rgba(var(--tone),.17),transparent 54%);animation:sv-breathe 9s ease-in-out infinite;animation-play-state:paused}
-.grid{position:absolute;inset:0;opacity:.1;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,transparent,#000)}
 .scene[data-active=true] .orbit,.scene[data-active=true] .glint{animation-play-state:running}
 @keyframes sv-orbit{from{transform:translate(-50%,-50%) rotateX(64deg) rotateY(18deg) rotateZ(0)}to{transform:translate(-50%,-50%) rotateX(64deg) rotateY(18deg) rotateZ(360deg)}}
 @keyframes sv-breathe{0%,100%{opacity:.5;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
@@ -24,11 +23,12 @@
 .dragon .media,.gallery .media,.portrait .media { inset:0; opacity:1; transform:none; }
 .portrait .art { object-fit:contain; }
 .portraitFrame {
-  position:absolute; inset:0 0 0 auto; width:56%;
+  position:absolute; inset:calc(68px + env(safe-area-inset-top)) 0 0 auto; width:56%; container-type:size;
   mask-image:linear-gradient(90deg,transparent,#000 24%,#000 86%,transparent);
 }
 .scene .portraitFrame .art {
-  width:100%; height:100%; object-fit:contain; object-position:center bottom;
+  width:min(100%,80cqh); height:100%; margin:auto; object-fit:contain; object-position:center bottom;
+  mask-image:linear-gradient(90deg,transparent,#000 14%,#000 85%,transparent);
 }
 .dragon .shade,.gallery .shade {
   background:linear-gradient(90deg,#0b0910 5%,#0b09109c 43%,transparent 68%),linear-gradient(0deg,#0b0910,transparent 24%);
@@ -40,11 +40,12 @@
     transition:transform .16s ease-out;
   }
 }
+@media(min-width:768px) and (max-width:850px){ .portraitFrame { top:98px; } }
 @media(max-width:767px){
   .portraitFrame {
-    inset:64px 0 auto; width:100%; height:clamp(290px,86vw,406px);
+    inset:calc(96px + env(safe-area-inset-top)) 0 auto; width:100%; height:clamp(290px,86vw,406px);
     mask-image:linear-gradient(0deg,transparent,#000 29%);
   }
-  .scene .portraitFrame .art { object-position:center 32%; object-fit:cover; max-width:430px; margin:auto; }
+  .scene .portraitFrame .art { width:100%; object-position:center top; object-fit:cover; max-width:430px; margin:auto; }
   .dragon .shade,.gallery .shade { background:linear-gradient(0deg,#0b0910 0%,transparent 50%); }
 }

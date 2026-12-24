@@ -2,6 +2,7 @@
 
 import { useSceneReducedMotion } from '@/hooks/use-scene-reduced-motion';
 
+import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -36,7 +37,7 @@ export default function ScrollShowcase(){
         <StonePassage progress={scrollYProgress} exit={exit}/>
         <div className="stone-title">
           <h2 id="selected-work" className="font-display text-4xl md:text-6xl"><T k="v3.work.title"/></h2>
-          <span className="cinematic-btn-glass mt-4"><T k="hero.viewProjects"/> ↗</span>
+          <span className="cinematic-btn-glass mt-4"><T k="hero.viewProjects"/> <ArrowUpRight size={16} aria-hidden="true"/></span>
         </div>
       </Link>
     </div>
