@@ -80,7 +80,7 @@ export const translations: Record<string, Entry> = {
   "v3.packages.kicker": {"en":"Packages","bn":"প্যাকেজ"},
   "v3.packages.title1": {"en":"Choose the plan that fits","bn":"বেছে নিন উপযুক্ত প্যাকেজ"},
   "v3.packages.title2": {"en":"your business","bn":"আপনার ব্যবসার জন্য"},
-  "v3.packages.desc": {"en": "Choose Your Services And Style. Review Your Brief, Compare Website Prices Or Ask Me For A Custom Quote.", "bn": "সার্ভিস ও স্টাইল বেছে নিন। ব্রিফ দেখে ওয়েবসাইটের দাম তুলনা করুন অথবা আলাদা প্রস্তাব চান।"},
+  "v3.packages.desc": {"en": "Compare website packages from ৳25,000, or build a brief for a custom design quote.", "bn": "২৫,০০০ টাকা থেকে ওয়েবসাইটের প্যাকেজ তুলনা করুন অথবা নিজের কাজের বিবরণ দিয়ে খরচ জেনে নিন।"},
   "v3.packages.price": {"en":"Clear pricing","bn":"স্পষ্ট মূল্য"},
   "v3.packages.fees": {"en":"No hidden charges","bn":"গোপন চার্জ নেই"},
   "v3.packages.scope": {"en":"Defined deliverables","bn":"নির্ধারিত ডেলিভারি"},

@@ -3,7 +3,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import KineticObject from './KineticObject';
+import ProjectStones from './ProjectStones';
 import { projects, type Project } from '@/lib/projects-data';
 import { useLanguage } from '@/lib/language-context';
 
@@ -54,7 +54,7 @@ function Chapter({project, index}: {project: Project; index: number}) {
         <Link href={url} className="work-window" aria-label={(bn?'কেস স্টাডি দেখুন · ':'Open case study · ')+project.title}>
           <Image src={project.image} alt={project.title} fill quality={86} sizes="(min-width: 960px) 52vw, 92vw" className="object-cover" />
         </Link>
-        <KineticObject id={project.id} reverse={index%2===1}/>
+        <ProjectStones index={index} />
       </div>
       <div className="work-copy">
         <p className="work-number"><span>{String(index+1).padStart(2,'0')}</span> / {projects.length} &nbsp; {bn?'স্বতন্ত্র প্রজেক্ট':'Independent concept'}</p>

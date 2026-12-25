@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, ArrowLeft, Check } from 'lucide-react';
-import KineticObject from '@/components/projects/KineticObject';
+import ProjectStones from '@/components/projects/ProjectStones';
 import LivingScene from '@/components/LivingScene';
 import { Reveal } from '@/components/motion/Reveal';
 import { projects } from '@/lib/projects-data';
@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <div className="px-6">
         <div className="max-w-5xl mx-auto relative aspect-[16/9] case-preview">
           <Image src={project.image} alt={`${project.title} · ${project.industry} website design`} fill priority sizes="(max-width: 1024px) 100vw, 1024px" className="object-cover rounded-2xl" />
-          <KineticObject id={project.id} />
+          <ProjectStones index={index} />
         </div>
       </div>
 

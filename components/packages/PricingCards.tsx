@@ -140,11 +140,7 @@ const PricingCards = () => {
               {/* CTA */}
               <button
                 onClick={() => setSelection({plan:plan.name})}
-                className={`w-full text-center py-4 rounded-2xl font-display font-bold transition-all duration-300 hover:-translate-y-0.5 ${
-                  plan.popular
-                    ? 'metallic-prime text-primary-foreground hover:shadow-[0_0_30px_hsl(var(--prime)/0.4)]'
-                    : 'glass-card text-primary border border-primary/30 hover:border-primary/60'
-                }`}
+                className={plan.popular ? 'w-full cinematic-btn-primary' : 'w-full cinematic-btn-glass'}
               >
                 <LocalText text={"Choose Package"}/>
               </button>
