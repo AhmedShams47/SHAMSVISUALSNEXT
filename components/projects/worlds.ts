@@ -7,4 +7,4 @@ export const worlds = [
  ['Oberon',1,'#97afff',1],
 ] as const;
 export const wrap=(n:number)=>(n%worlds.length+worlds.length)%worlds.length;
-export type Flight = { yaw:number; pitch:number; goal:number; zoom:boolean; held:boolean; free:boolean };
+export type Flight = { yaw:number; pitch:number; goal:number; zoom:boolean; held:boolean; free:boolean; pick?:(x:number,y:number)=>number };
