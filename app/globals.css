@@ -824,3 +824,16 @@ main :is(.cinematic-btn-primary,.cinematic-btn-glass,.brief-option):active,.stud
   .work-window:hover img { transform:none; }
   .studio-actions a { transition:none; }
 }
+
+.guide-link { display:inline-flex;align-items:center;gap:.55rem;color:#d9bbff;font-size:.93rem;min-height:44px;line-height:1.4;margin-top:.6rem; }
+.guide-link:hover { color:white;text-decoration:underline;text-underline-offset:.3rem; }
+.service-guide { width:min(90%,74rem);margin:auto;padding:7rem 0 5rem; }
+.guide-grid,.guide-answers { display:grid;grid-template-columns:1.05fr 1fr;gap:6vw;align-items:center;padding:3rem 0 4rem; }
+.guide-grid h1 { font-size:clamp(3rem,5vw,5.65rem);margin-bottom:1.4rem; }
+.service-guide p:not(.studio-label) { color:#d8cfdf;max-width:55ch; }
+.guide-answers { align-items:start;border-top:var(--hair); }
+.guide-answers h2 { font-size:clamp(1.8rem,2.6vw,2.6rem);margin-bottom:1rem; }
+@media(max-width:899px){
+  .guide-grid,.guide-answers { grid-template-columns:1fr;gap:2.5rem;padding:2rem 0; }
+  .guide-grid h1 { font-size:clamp(2.5rem,10vw,4rem); }
+}

@@ -1,9 +1,15 @@
 import type { MetadataRoute } from 'next';
 import { projects } from '@/lib/projects-data';
+import { services } from '@/lib/services';
 import { SITE } from '@/lib/site';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const pages = ['', '/about', '/projects', '/packages'].map((p) => ({ url: `${SITE.url}${p}`, lastModified: now, changeFrequency: 'monthly' as const, priority: p === '' ? 1 : 0.8 }));
-  const work = projects.map((p) => ({ url: `${SITE.url}/projects/${p.id}`, lastModified: now, changeFrequency: 'yearly' as const, priority: 0.6 }));
-  return [...pages, ...work];
+  return [
+    {url:SITE.url+'/',images:[SITE.url+'/images/portrait-home.webp']},
+    {url:SITE.url+'/about',images:[SITE.url+'/images/portrait-orbit.webp']},
+    {url:SITE.url+'/projects'},
+    {url:SITE.url+'/packages'},
+    ...services.map(s=>({url:SITE.url+'/services/'+s.slug})),
+    ...projects.map(p=>({url:SITE.url+'/projects/'+p.id,images:[new URL(p.image.src,SITE.url).href]})),
+  ];
 }

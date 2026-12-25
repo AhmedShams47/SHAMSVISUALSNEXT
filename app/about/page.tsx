@@ -1,3 +1,4 @@
+import { pageMeta, Schema, pageGraph, person } from '@/lib/seo';
 import LocalText from '@/components/LocalText';
 import Link from 'next/link';
 import { Instagram, Facebook, Mail, Phone } from 'lucide-react';
@@ -7,11 +8,7 @@ import PortraitOrbit from '@/components/PortraitOrbit';
 import LazyVideo from '@/components/LazyVideo';
 import { SITE } from '@/lib/site';
 
-export const metadata = {
-  title: 'About',
-  description: 'Ahmed Shams is the web developer and designer behind Shams Visuals in Dhaka, Bangladesh. How I work: clear communication, fixed milestones and organised delivery · plus how to reach me.',
-  alternates: { canonical: '/about' },
-};
+export const metadata = pageMeta('/about',"Ahmed Shams, Web Designer & Developer in Dhaka","Meet Ahmed Shams, founder of Shams Visuals. See his design process, development tools and how to discuss a project in English or Bangla.");
 
 const steps = [
   { n: '01', t: 'Discovery', d: 'We talk on WhatsApp or a call: your brand, your audience, what the site or visual has to achieve.' },
@@ -38,6 +35,7 @@ const facts = [
 export default function AboutPage() {
   return (
     <>
+      <Schema items={pageGraph('/about','About Ahmed Shams','ProfilePage',{mainEntity:person})}/>
       <section className="relative isolate overflow-hidden min-h-[68svh] md:min-h-[78svh] flex flex-col items-center justify-center pt-32 pb-14 px-6 about-orbit-hero"><PortraitOrbit />
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <Reveal trigger="hero">

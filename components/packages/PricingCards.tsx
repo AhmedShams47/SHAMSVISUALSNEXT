@@ -1,4 +1,5 @@
 'use client';
+import { plans as rates } from '@/lib/plans';
 import { useState } from 'react';
 import ProjectBrief from './ProjectBrief';
 import LocalText from '@/components/LocalText';
@@ -9,7 +10,7 @@ import { Sparkles, Rocket, Crown, CheckCircle2 } from 'lucide-react';
 const plans = [
   {
     name: 'Starter',
-    price: '25,000',
+    price: rates[0].amount.toLocaleString('en-IN'),
     currency: 'BDT',
     tagline: 'For small or local businesses',
     icon: Sparkles,
@@ -24,7 +25,7 @@ const plans = [
   },
   {
     name: 'Growth',
-    price: '65,000',
+    price: rates[1].amount.toLocaleString('en-IN'),
     currency: 'BDT',
     tagline: 'For growing companies ready to scale',
     icon: Rocket,
@@ -41,7 +42,7 @@ const plans = [
   },
   {
     name: 'Premium',
-    price: '1,50,000',
+    price: rates[2].amount.toLocaleString('en-IN'),
     currency: 'BDT',
     startingFrom: true,
     tagline: 'For brands that want authority and advanced systems',

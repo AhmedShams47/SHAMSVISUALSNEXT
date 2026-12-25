@@ -1,3 +1,5 @@
+import { pageMeta, Schema, personId, studioId } from '@/lib/seo';
+import { services as guides } from '@/lib/services';
 import ReplayIntro from '@/components/ReplayIntro';
 import CinematicScrollSection from '@/components/CinematicScrollSection';
 import Link from 'next/link';
@@ -8,11 +10,7 @@ import LivingScene from '@/components/LivingScene';
 import ScrollShowcase from '@/components/ScrollShowcase';
 import { SITE } from '@/lib/site';
 
-export const metadata = {
-  title: { absolute: 'Shams Visuals · Ahmed Shams | Web Developer & UI/UX Designer in Dhaka' },
-  description: 'Ahmed Shams (Shams Visuals) designs and builds premium websites, brand identities and motion work for brands in Bangladesh · web development, UI/UX, branding and social media.',
-  alternates: { canonical: '/' },
-};
+export const metadata = pageMeta('/',"Web Developer & UI/UX Designer in Dhaka","Ahmed Shams builds websites and designs interfaces, brand identities and motion graphics in Dhaka, Bangladesh. Explore his work and website packages from ৳25,000.");
 
 const skills = [
   { icon: MessagesSquare, k: 'skills.plan' },
@@ -25,6 +23,7 @@ const services = ['web', 'ui', 'brand', 'motion', 'social', 'video'];
 export default function HomePage() {
   return (
     <>
+      <Schema items={[{'@type':'WebPage','@id':SITE.url+'/#page',url:SITE.url+'/',name:SITE.name,isPartOf:{'@id':SITE.url+'/#website'},about:{'@id':studioId},author:{'@id':personId}}]}/>
       <section className="home-intro relative isolate flex flex-col justify-center overflow-hidden" aria-label="Introduction">
         <LivingScene scene="dragon" image="/images/portrait-home.webp" />
 
@@ -106,6 +105,7 @@ export default function HomePage() {
                 <Reveal delay={i * 0.09} className="glass-card h-full p-7 rounded-2xl group">
                   <Link href={`/packages?service=${s}#brief`} className="block"><ArrowUpRight className="float-right text-primary" aria-hidden="true" /><h3 className="font-display text-2xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors duration-300"><T k={`services.${s}.t`} /></h3>
                   <p className="text-sm text-muted-foreground leading-relaxed"><T k={`services.${s}.d`} /></p></Link>
+                  <Link className="guide-link" href={'/services/'+guides[i].slug}><T k="service.details" /> →</Link>
                 </Reveal>
               </li>
             ))}

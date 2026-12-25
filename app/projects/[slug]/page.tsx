@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -21,15 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const project = projects.find((p) => p.id === slug);
   if (!project) return {};
-  const title = `${project.title} · ${project.industry} website case study`;
-  const description = `${project.caseStudy.problem} An independent ${project.industry.toLowerCase()} website build by Ahmed Shams.`;
-  return {
-    title,
-    description,
-    alternates: { canonical: `/projects/${project.id}` },
-    openGraph: { type: 'article', url: `${SITE.url}/projects/${project.id}`, title, description, images: [{ url: project.image.src, width: project.image.width, height: project.image.height, alt: project.title }] },
-    twitter: { card: 'summary_large_image', title, description, images: [project.image.src] },
-  };
+  return pageMeta('/projects/'+project.id,project.headline,project.summary,project.image,'article');
 }
 
 const label = 'text-[0.6rem] font-display tracking-[0.3em] uppercase text-muted-foreground mb-1';
@@ -47,7 +40,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'CreativeWork', '@id': `${url}#work`, name: project.title, url, description: project.caseStudy.problem, genre: project.industry, image: `${SITE.url}${project.image.src}`, creator: { '@id': `${SITE.url}/#person` }, sameAs: project.demoUrl, isPartOf: { '@id': `${SITE.url}/#website` } },
+      { '@type': 'CreativeWork', '@id': `${url}#work`, name: project.headline, url, description: project.summary, genre: project.industry, image: `${SITE.url}${project.image.src}`, creator: { '@id': `${SITE.url}/#person` }, workExample: { '@type': 'WebSite', url: project.demoUrl }, isPartOf: { '@id': `${SITE.url}/#website` } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
         { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE.url}/projects` },
@@ -67,8 +60,8 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </nav>
           <Reveal trigger="hero">
             <p className="text-primary text-[0.6rem] font-display tracking-[0.5em] uppercase mb-4">{project.industry} · Independent concept</p>
-            <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-[0.95] mb-6">{project.title}</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">{project.caseStudy.solution}</p>
+            <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground leading-[0.95] mb-6">{project.headline}</h1>
+            <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">{project.summary}</p>
           </Reveal>
           <Reveal trigger="hero" delay={0.15} className="flex flex-wrap gap-3 mt-8">
             <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="cinematic-btn-primary" data-cursor="hover">Open live demo <ArrowUpRight className="w-4 h-4 ml-1.5" aria-hidden="true" /></a>

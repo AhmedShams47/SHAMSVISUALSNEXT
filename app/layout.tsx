@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Schema, identity } from '@/lib/seo';
 import Providers from './providers';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -29,34 +30,7 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   authors: [{ name: SITE.person, url: SITE.url }],
   creator: SITE.person,
-  openGraph: {
-    type: 'website', locale: 'en_US', url: SITE.url, siteName: SITE.name,
-    title: `${SITE.name} · ${SITE.person}`,
-    description: 'Web development, UI/UX design and brand work from Dhaka, Bangladesh.',
-    images: [{ url: '/images/og.jpg', width: 1200, height: 630, alt: 'Ahmed Shams · Shams Visuals: web developer and UI/UX designer in Dhaka' }],
-  },
-  twitter: { card: 'summary_large_image', title: `${SITE.name} · ${SITE.person}`, description: 'Web developer and UI/UX designer based in Dhaka, Bangladesh.', images: ['/images/og.jpg'] },
-  robots: { index: true, follow: true },
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person', '@id': `${SITE.url}/#person`, name: SITE.person, alternateName: SITE.name, url: SITE.url,
-      jobTitle: SITE.jobTitle, email: `mailto:${SITE.email}`,
-      address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
-      knowsAbout: ['Web development', 'UI/UX design', 'Branding', 'Digital marketing', 'Motion graphics'],
-      sameAs: [SITE.instagram, SITE.facebook],
-    },
-    { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { '@id': `${SITE.url}/#person` }, inLanguage: 'en' },
-    {
-      '@type': 'ProfessionalService', '@id': `${SITE.url}/#service`, name: SITE.name, url: SITE.url,
-      founder: { '@id': `${SITE.url}/#person` }, areaServed: 'Bangladesh',
-      address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
-      serviceType: ['Web design and development', 'UI/UX design', 'Brand identity', 'Motion and 3D graphics'],
-    },
-  ],
+  robots: { index:true, follow:true, googleBot:{ index:true,follow:true,'max-image-preview':'large','max-snippet':-1,'max-video-preview':-1 } },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -66,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{`[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <Schema items={identity} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10000] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-primary focus:text-primary-foreground">Skip to content</a>
         <Providers>
           <ParticleBackground />

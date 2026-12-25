@@ -30,6 +30,7 @@ export const translations: Record<string, Entry> = {
   'skills.build.note': {"en": "Try the main screens on your phone and share feedback.", "bn": "ফোনে মূল স্ক্রিনগুলো দেখে মতামত দিন।"},
   'skills.launch': {"en": "04 · Launch", "bn": "০৪ · লঞ্চ"},
   'skills.launch.note': {"en": "I check the links, forms and mobile layout before we go live.", "bn": "লাইভ করার আগে লিংক, ফর্ম ও মোবাইল লেআউট পরীক্ষা করি।"},
+  'service.details': {en:'What’s included',bn:'বিস্তারিত দেখুন'},
   'services.kicker': {"en": "Services", "bn": "সার্ভিস"},
   'services.title1': {"en": "What can I", "bn": "আপনার জন্য"},
   'services.title2': {"en": "create for you?", "bn": "কী বানাব?"},

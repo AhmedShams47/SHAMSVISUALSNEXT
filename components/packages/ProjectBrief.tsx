@@ -42,7 +42,7 @@ export default function ProjectBrief({selection}:{selection:{plan:string}}) {
   const faq = [
     [l('What does a website cost?','ওয়েবসাইটের দাম কত?'),l('Starter is ৳25,000. Growth is ৳65,000. Premium starts at ৳150,000. Other services are quoted separately.','স্টার্টার ২৫ হাজার, গ্রোথ ৬৫ হাজার এবং প্রিমিয়াম ১ লাখ ৫০ হাজার টাকা থেকে শুরু। অন্য সার্ভিসের দাম আলাদা।')],
     [l('Can I book one service?','শুধু একটি সার্ভিস নিতে পারি?'),l('Yes. Select the service above and request a quote without choosing a website package.','হ্যাঁ। উপরে সার্ভিস বেছে নিন। ওয়েবসাইটের প্যাকেজ নিতে হবে না।')],
-    [l('How do I get support?','কীভাবে সহায়তা পাব?'),l('Choose fix a problem in your brief. Include your website link and a screenshot in your email.','ব্রিফে সমস্যার সমাধান বাছুন। ইমেইলে সাইটের লিংক ও স্ক্রিনশট দিন।')]
+    [l('How do I get support?','কীভাবে সহায়তা পাব?'),l('Choose “Fix a problem” in your brief. Include your website link and a screenshot in your email.','ব্রিফে সমস্যার সমাধান বাছুন। ইমেইলে সাইটের লিংক ও স্ক্রিনশট দিন।')]
   ];
   return <section id="brief" className="mx-auto max-w-5xl px-4 py-6">
     <div className="brief-panel rounded-3xl p-5 sm:p-10">

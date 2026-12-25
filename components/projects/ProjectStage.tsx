@@ -25,21 +25,6 @@ const briefs = [
  'মোটরসাইকেলের নকশা এবং মডেলগুলো ঘুরে দেখার অভিজ্ঞতা।'
 ];
 
-const summaries = [
-  'A property gallery pairs each home with its floor plan so visitors can check the layout before making an enquiry.',
-  'Fragrance notes and close-up photography guide shoppers from the collection to a single bottle.',
-  'Large product portraits put the metalwork and stone settings in focus, with an enquiry link beside each piece.',
-  'A dark dial against a quiet backdrop draws attention to the hands, markers and finish of each watch.',
-  'An editorial lookbook leads from full outfits to the individual pieces in the collection.',
-  'A clear product directory helps people find medicine information and contact the right team.',
-  'Visitors can compare membership options, choose a training programme and book a session.',
-  'Product photos lead into side-by-side specs so buyers can compare devices before getting in touch.',
-  'Close-ups show how each formula looks and feels, with ingredients alongside the product.',
-  'A bold collection grid lets shoppers move from the latest drop to a closer look at each shoe.',
-  'A project-led portfolio introduces the team through its work and gives prospective clients a place to start a brief.',
-  'Drivers in Moghbazar can check repair services, locate the workshop and call from the same page.',
-  'Riders can explore each bike, compare technical details and request a test ride.'
-];
 
 function Chapter({project, index}: {project: Project; index: number}) {
   const {lang} = useLanguage();
@@ -59,7 +44,7 @@ function Chapter({project, index}: {project: Project; index: number}) {
       <div className="work-copy">
         <p className="work-number"><span>{String(index+1).padStart(2,'0')}</span> / {projects.length} &nbsp; {bn?'স্বতন্ত্র প্রজেক্ট':'Independent concept'}</p>
         <h3 className="font-display">{bn ? names[index] : <>{words.join(' ')} <em>{last}</em></>}</h3>
-        <p className="work-summary">{bn ? briefs[index] : summaries[index]}</p>
+        <p className="work-summary">{bn ? briefs[index] : project.summary}</p>
         <div className="work-actions">
           <Link href={url} className="cinematic-btn-primary">{bn?'কেস স্টাডি':'Case study'} <ArrowUpRight size={16} aria-hidden="true"/></Link>
           <a href={project.demoUrl} target="_blank" rel="noreferrer" className="cinematic-btn-glass">{bn?'ওয়েবসাইট দেখুন':'Visit website'} <ArrowUpRight size={16} aria-hidden="true"/></a>
