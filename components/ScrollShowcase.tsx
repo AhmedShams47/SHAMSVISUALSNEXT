@@ -29,7 +29,7 @@ export default function ScrollShowcase(){
   return <section ref={ref} aria-labelledby="selected-work" className="stone-track">
     <div className="stone-sticky">
       <div className="stone-halo"/>
-      <Link href="/projects#project-tour" className="stone-entry work-entry">
+      <Link href="/projects" className="stone-entry work-entry">
         <span className="stone-screen" aria-hidden="true">
           {reduced?<Image src={projects[0].image} alt="" fill sizes="80vw" className="object-cover"/>:
            [projects[0],projects[1],projects[11]].map((p,i)=><Preview key={p.id} project={p} index={i} progress={scrollYProgress}/>)}

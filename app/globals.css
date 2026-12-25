@@ -837,3 +837,21 @@ main :is(.cinematic-btn-primary,.cinematic-btn-glass,.brief-option):active,.stud
   .guide-grid,.guide-answers { grid-template-columns:1fr;gap:2.5rem;padding:2rem 0; }
   .guide-grid h1 { font-size:clamp(2.5rem,10vw,4rem); }
 }
+
+/* Page tints share a common ink, edge highlight and three shadow levels. */
+body { --tint:204 119 241; --wash:#efc7ea; --edge:#ce97e5; }
+body:has(#projects-title,.case-preview) { --tint:117 136 255; --wash:#c8dfff; --edge:#b3a2fb; --accent:#c7bdff; --signal:#a7c6ff; }
+body:has(.about-orbit-hero) { --tint:240 140 115; --wash:#ffcfb7; --edge:#dea8df; --accent:#f2bedd; --signal:#ffad8b; }
+body:has(#brief,.service-guide) { --tint:91 192 196; --wash:#b1eddf; --edge:#b3aff1; --accent:#aadfde; --signal:#88e1d9; }
+body {
+ --glass-depth:inset 0 1px 1px #fff2, inset 0 -2px 4px #16091d40,0 2px 4px #050311b3,0 9px 17px -8px #030107df,0 18px 36px -20px rgb(var(--tint)/.42);
+ --key-depth:inset 0 1px 2px #fffc,inset 0 -2px 4px #431b6544,0 2px 4px #0007,0 8px 18px -9px #000b,0 14px 28px -12px rgb(var(--tint)/.59);
+ --panel-depth:inset 0 1px 1px #fff1,0 3px 8px #04030969,0 16px 30px -13px #03020cd9,0 34px 74px -42px rgb(var(--tint)/.43);
+ --glass-surface:linear-gradient(153deg,rgb(var(--tint)/.31),#372747a8 45%,#151022cf);
+}
+main .cinematic-btn-primary,main .brief-option[aria-pressed=true]{background:linear-gradient(152deg,#f6edff,var(--wash) 45%,var(--edge));}
+.studio-tabs [aria-current]{color:var(--wash)}
+main :is(.glass-card,.project-tile,.brief-panel),.service-deck .glass-card {background:linear-gradient(148deg,rgb(var(--tint)/.13),#1b1425e6 47%,#110e18e8)}
+main :is(.case-preview,.work-window){box-shadow:var(--panel-depth)}
+html:has(dialog[open]){overflow:hidden}
+html[lang=bn] main #projects-title{line-height:1.25}
