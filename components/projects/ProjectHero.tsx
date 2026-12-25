@@ -18,7 +18,7 @@ export default function ProjectHero() {
  const {lang}=useLanguage(), bn=lang==='bn';
  const [index,select]=useState(0),[ready,setReady]=useState(false);
  const [free,look]=useState(false),[flying,fly]=useState(false);
- const canvas=useRef<HTMLCanvasElement>(null), rail=useRef<HTMLDivElement>(null), dialog=useRef<HTMLDialogElement>(null);
+ const backdrop=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null), rail=useRef<HTMLDivElement>(null), dialog=useRef<HTMLDialogElement>(null);
  const flight=useRef<Flight>({yaw:0,pitch:0,goal:0,zoom:false,held:false,free:false});
  const pointer=useRef({x:0,y:0,yaw:0,pitch:0,id:-1});
  const timer=useRef(0);
@@ -27,7 +27,7 @@ export default function ProjectHero() {
  useEffect(()=>{
    let done=false, stop:(()=>void)|undefined;
    import('./orbit').then(({orbit})=>{
-     if(!done&&canvas.current)stop=orbit(canvas.current,flight.current,setReady);
+     if(!done&&canvas.current&&backdrop.current)stop=orbit(canvas.current,flight.current,backdrop.current,setReady);
    }).catch(()=>{if(!done)setReady(false)});
    return ()=>{done=true;stop?.();clearTimeout(timer.current)};
  },[]);
@@ -82,6 +82,9 @@ export default function ProjectHero() {
    const box=e.currentTarget.getBoundingClientRect();
    const x=(e.clientX-box.left)/box.width-(box.width<820?.37:.5);
    if(e.type==='pointerup'&&Math.hypot(p.x-e.clientX,p.y-e.clientY)<9){
+     const hit=f.pick?.((e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height)??-1;
+     if(hit===index)return enter();
+     if(hit>=0)return go(hit);
      if(Math.abs(x)<(box.width<820?.23:.15)&&Math.abs(e.clientY-box.top-box.height/2)<box.height*.31){
        if(Math.abs(f.pitch)>.25)aim(f.goal);
        else enter();
@@ -99,7 +102,7 @@ export default function ProjectHero() {
      if(e.key==='Escape'&&free)toggle();
    }}>
    <div className={s.stage}>
-    <div className={s.nebula}/>
+    <div ref={backdrop} className={s.nebula}/>
     <div className={s.scene} onPointerDown={start} onPointerMove={move} onPointerUp={finish} onPointerCancel={finish} onLostPointerCapture={finish}>
      {!ready&&<span className={s.fallback} style={globe(index)}/>}
      <canvas ref={canvas} aria-hidden="true" style={{opacity:ready?1:0}}/>
